@@ -1045,6 +1045,14 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
 .pubMeta span{display:block;font-size:12px;opacity:.8;margin-top:2px}
 .pubRow .btn{flex:none;padding:8px 12px;font-size:13px}
 #pubMsg{min-height:18px;margin:0 0 4px}
+/* ===== v23: phone wardrobe = one touch scroller sized to the visible screen (dvh), list never clipped ===== */
+@media (max-width:600px){
+  #mInv{max-height:none;overflow:visible;padding:6px 6px 0}
+  #mInv .card{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding-bottom:30px}
+  #mInv .wgrid{max-height:none;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:18px}
+  #mInv .wtile,#mInv .wfhead{touch-action:pan-y}
+}
+#aUse[data-k23="cams"]{border-color:#7fd3ff;box-shadow:0 0 14px #7fd3ffaa}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -1058,7 +1066,6 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
     <div id="roleTag"></div>
     <div id="taskBarWrap"><div id="taskBar"></div><span>TOTAL TASKS COMPLETED</span></div>
     <div id="taskList"></div>
-    <div id="snowLine" class="hidden"></div>
     <div id="ny17Line" class="hidden"></div>
   </div>
   <div id="topRight"><canvas id="minimap" width="220" height="130" title="Map (M)"></canvas><div style="display:flex;flex-direction:column;gap:6px"><button class="sqbtn" id="pauseBtn" title="Pause (Esc)">⏸</button><button class="sqbtn hidden" id="staffHudBtn" title="Panel (F8)">⚙</button><button class="sqbtn" id="mapBtn" title="Map (M)">🗺️</button><button class="sqbtn" id="phoBtn" type="button" title="Photo mode" aria-label="Photo mode">📷</button><button class="sqbtn hidden" id="fpvBtn" type="button" title="First person (V)" aria-label="First person view">👁</button><button class="sqbtn hidden" id="emoteBtn" title="Emotes (B)">😀</button><button class="sqbtn hidden" id="sabTop" title="Sabotage map (R)">⚠️</button><button class="sqbtn hidden" id="impBtn" title="Impostor chat (T)">💬<span id="impBadge" class="hidden">!</span></button></div></div>
@@ -1255,7 +1262,6 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
     </h1>
     <div class="sub">There is an Impostor among us...</div>
     <div id="ny17Bar" class="hidden"></div>
-    <button type="button" id="winterBadge" class="winterBadge hidden">❄️ WINTER EVENT <small>Snowflake Hunter · winter items</small></button>
     <div id="menuProg" class="pchip" role="button" tabindex="0" title="Progress"></div>
     <div id="dailyCard" class="dcard">
       <div class="dhead"><b>📅 Daily Rewards</b><span id="dStreak"></span></div>
@@ -1305,7 +1311,7 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
   <div id="mProg" class="panel hidden"><div class="card progcard"><h2>PROGRESS</h2>
     <div id="progHead"></div>
     <div id="progBadges" class="pbadges"></div>
-    <div class="wtabs" id="progTabs"><button type="button" data-pt="ach" class="sel">🏆 Achievements</button><button type="button" data-pt="rw">🎁 Level Rewards</button><button type="button" data-pt="winter">❄️ Winter</button></div>
+    <div class="wtabs" id="progTabs"><button type="button" data-pt="ach" class="sel">🏆 Achievements</button><button type="button" data-pt="rw">🎁 Level Rewards</button></div>
     <div id="progBody" class="progbody"></div>
     <div class="snote">XP: task +10 · game +20 · win +50 · kill +15 · correct vote +10 · Coins: 10-30 per game, +20 for a win</div>
     <div style="text-align:center;margin-top:8px"><button class="btn sm" data-go="mMain">◀ BACK</button></div></div></div>
@@ -1466,7 +1472,6 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
  </div>
  <div id="spGame" class="sp hidden">
   <div class="ssec" id="admHns"><h3>🙈 Hide and Seek</h3><div class="snote" id="admHnsNote"></div><div class="srow"><select id="admSeekerSel" class="ain"></select><button type="button" class="abtn go" data-act="hnsPick">👹 Pick seeker</button></div><div class="tgrid"><button type="button" class="abtn green" data-act="hnsTimeAdd" data-ig="1">⏱ Add 30s</button><button type="button" class="abtn red" data-act="hnsTimeSub" data-ig="1">⏱ Remove 30s</button></div></div>
-  <div class="ssec"><h3>🎆 Events</h3><button type="button" class="tog wide" id="admNy17">🎆 Force New Year event <i>OFF</i></button><div class="snote">Auto: on Dec 20 – Jan 7. Forcing applies from the next game.</div></div>
   <div class="ssec needgame"><h3>⏩ Game speed</h3><div class="srng"><span>Speed</span><input type="range" id="admGS" min="0.5" max="2" step="0.25" value="1"><b id="admGSV">1x</b></div></div>
   <div class="ssec needgame"><h3>🚨 Meeting</h3><div class="tgrid"><button type="button" class="abtn" data-act="callMeeting">📢 Call meeting</button><button type="button" class="abtn" data-act="endMeeting">⏹ End meeting</button></div></div>
   <div class="ssec needgame"><h3>⚠ Sabotage</h3><div class="tgrid"><button type="button" class="abtn" data-act="sabLights">💡 Lights</button><button type="button" class="abtn red" data-act="sabReactor">☢ Reactor</button><button type="button" class="abtn red" data-act="sabO2">🫁 O2</button><button type="button" class="abtn" data-act="sabComms">📡 Comms</button><button type="button" class="abtn" data-act="sabDoors">🚪 Close doors</button><button type="button" class="abtn green" data-act="fixAll">🔧 Fix all</button><button type="button" class="abtn" data-act="openDoors">🚪 Open all doors</button></div><div class="admSub">🚪 Doors per room (tap to close / open)</div><div class="tgrid" id="admDoors"></div></div>
@@ -1935,7 +1940,8 @@ const OUTFIT_DEFS = [
 ];
 const HATS = HAT_DEFS.map(({ id, name, icon }) => ({ id, name, icon }));
 const OUTFITS = OUTFIT_DEFS.map(({ id, name, icon }) => ({ id, name, icon }));
-const HAT_POOL = HATS.filter(h => h.id !== 'none' && h.id !== 'snow_crown' && !isFounderItem(h.id)), OUTFIT_POOL = OUTFITS.filter(o => o.id !== 'none' && !isFounderItem(o.id));
+const EVENT_GONE23 = new Set(['hat:santa', 'pet:snowman_pet', 'badge:winter']);
+const HAT_POOL = HATS.filter(h => h.id !== 'none' && h.id !== 'snow_crown' && h.id !== 'santa' && !isFounderItem(h.id)), OUTFIT_POOL = OUTFITS.filter(o => o.id !== 'none' && !isFounderItem(o.id));
 
 const SB_FLOORS = [], SB_LABELS = {};   // v15 Snow Base theme hooks
 const ROOMS = [
@@ -2267,9 +2273,9 @@ function renderProgress() {
   const P = progLoad(), L = levelOf(P.xp), f = progFounder();
   $('progHead').innerHTML = progBarHTML();
   document.querySelectorAll('#progTabs button').forEach(b => b.classList.toggle('sel', b.dataset.pt === progTab));
-  const badges = BADGES.filter(b => itemOwned('badge:' + b.id) || P.owned.includes('badge:' + b.id));
+  const badges = BADGES.filter(b => (b.id !== 'winter' || P.owned.includes('badge:winter')) && (itemOwned('badge:' + b.id) || P.owned.includes('badge:' + b.id)));
   $('progBadges').innerHTML = badges.length ? badges.map(b => `<span class="pbadge b-${b.id}">${b.icon} ${b.name}</span>`).join('') : '<span class="snote">Badges you earn show up here.</span>';
-  if (progTab === 'winter') { $('progBody').innerHTML = winterTabHTML(); return; }
+  if (progTab === 'winter') progTab = 'ach';
   if (progTab === 'ach') {
     const n = ACH_DEFS.filter(d => P.ach[d.id]).length;
     $('progBody').innerHTML = `<div class="snote">${n} / ${ACH_DEFS.length} unlocked</div><div class="achgrid">` + ACH_DEFS.map(d => { const v = achProgress(P, d), ok = !!P.ach[d.id];
@@ -3395,7 +3401,7 @@ const PET_DEFS = [
     k.anim((t, mv) => { head.rotation.z = Math.sin(t * 2) * 0.12; g.rotation.z = mv ? Math.sin(t * 14) * 0.08 : 0; }); } },
 ];
 const PETS = PET_DEFS.map(({ id, name, icon }) => ({ id, name, icon }));
-const PET_POOL = PETS.filter(p => p.id !== 'none' && !isFounderItem(p.id));
+const PET_POOL = PETS.filter(p => p.id !== 'none' && p.id !== 'snowman_pet' && !isFounderItem(p.id));
 function buildPet(id, hex) {
   const d = PET_DEFS.find(x => x.id === id); if (!d || id === 'none') return null;
   const root = new THREE.Group(), hopper = new THREE.Group(), body = new THREE.Group(); root.add(hopper); hopper.add(body);
@@ -3817,7 +3823,7 @@ $('bSingle').onclick = () => { ensureAudio(); enterLobby(); };
 $('bOnline').onclick = () => { ensureAudio(); goMenu('mOnline'); };
 document.querySelectorAll('#progTabs button').forEach(b => b.onclick = () => { progTab = b.dataset.pt; SFX.click(); renderProgress(); });
 $('menuProg').onclick = () => goMenu('mProg');
-$('winterBadge').onclick = () => { progTab = 'winter'; goMenu('mProg'); };
+
 document.querySelectorAll('.volRange').forEach(r => { r.addEventListener('input', () => { ensureAudio(); setVolume(r.value / 100); }); r.addEventListener('change', () => { ensureAudio(); SFX.task(); }); });
 setVolume(volume);
 $('menuProg').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goMenu('mProg'); } };
@@ -3876,7 +3882,8 @@ function buildInventory() {
   } else {
     const defs = wardTab === 'hat' ? HATS : wardTab === 'pet' ? PETS : OUTFITS, cur = wardTab === 'hat' ? P.hat : wardTab === 'pet' ? P.pet : P.outfit;
     const okF = isFounderAcc(curAcc()), fdefs = defs.filter(d => isFounderItem(d.id));
-    [...defs.filter(d => !isFounderItem(d.id)), ...fdefs].forEach(d => {
+    const gone23 = d => { const k = wardTab + ':' + d.id; if (!EVENT_GONE23.has(k)) return false; try { return !progLoad().owned.includes(k); } catch (e) { return true; } };
+    [...defs.filter(d => !isFounderItem(d.id) && !gone23(d)), ...fdefs].forEach(d => {
       const fd = isFounderItem(d.id), locked = fd && !okF, key = wardTab + ':' + d.id, plk = !fd && !itemOwned(key);
       if (fd && d === fdefs[0]) { const h = document.createElement('div'); h.className = 'wfhead'; h.innerHTML = `<span>👑 Founder</span><small>${okF ? 'Founder Set — wear all three for a bonus' : 'Founder only'}</small>`; grid.appendChild(h); }
       const t = wardTile(cur === d.id, locked ? '🔒 ' + d.name : d.name, `<span class="wico">${d.icon || '✨'}</span>`, () => {
@@ -4095,7 +4102,7 @@ function updateHUD() {
   $('taskPanel').classList.toggle('commsDown', sab === 'comms' && game.state === 'playing');
   show('redTint', (sab === 'reactor' || (sab === 'o2' && !SB.on)) && game.state === 'playing');
   show('sabTop', sabMapOK()); updateSabMap();
-  setAct('aUse', !!findUsable());
+  { const u23 = findUsable(); setAct('aUse', !!u23); useLabel23(u23); try { camsMarker23(); } catch (e) {} }
   setAct('aReport', !!findBody());
   if (me.role === 'impostor') {
     const kcd = game.settings.noCooldown ? 0 : game.cooldowns.kill, scd = sabCdLeft();
@@ -5662,7 +5669,7 @@ function endGame(w, reason) {
 }
 
 /* ============ v11: Winter Event (snow, ice, Snowflake Hunter) ============ */
-const winterOn = () => game.lobbySettings.winter !== false;
+const winterOn = () => false;   // v23: the Winter Event is over (Snow Base map keeps its own snow)
 function snowTexture() {
   if (snowTexture.t) return snowTexture.t;
   const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
@@ -6981,7 +6988,7 @@ Object.assign(game.helpers, {
 /* ============ Lobby dropship (walk around, customize, game settings, start) ============ */
 const KILL_DIST = { short: 1.6, medium: 2.3, long: 3.1 };
 const HNS_DEFAULTS = { mode: 'classic', hsSeekers: 1, hsPick: 'random', hsTime: 5, hsFinal: 45, hsTaskCut: 5, hsFreeze: 10, hsSeekSpeed: 1.25, hsHideSpeed: 1, hsSeekVis: 0.5, hsHideVis: 1, hsKillCd: 5, hsVents: 3, hsVentStay: 3, hsDanger: true, hsShowLoc: true, hsShort: 3, hsLong: 1, hsGhostTasks: true, hsBots: 5, hsMap: 'skeld' };
-const LOBBY_DEFAULTS = { ...HNS_DEFAULTS, impostors: 1, confirmEjects: true, emergency: 1, discussion: 15, voting: 30, speed: 1, crewVision: 1, impVision: 1.5, killCd: 22.5, killDist: 'medium', tasks: 5, winter: true, fpMode: 'free', map: 'skeld', voice: true, botDiff: 'normal', zmCount: 1, zmSpeed: 1.2, zmTime: 120, ...ROLE_DEFAULTS };
+const LOBBY_DEFAULTS = { ...HNS_DEFAULTS, impostors: 1, confirmEjects: true, emergency: 1, discussion: 15, voting: 30, speed: 1, crewVision: 1, impVision: 1.5, killCd: 22.5, killDist: 'medium', tasks: 5, winter: false, fpMode: 'free', map: 'skeld', voice: true, botDiff: 'normal', zmCount: 1, zmSpeed: 1.2, zmTime: 120, ...ROLE_DEFAULTS };
 const MAP_DEF = { k: 'map', label: '🗺️ Map', opts: ['skeld', 'snow'], fmt: v => (v === 'snow' ? '❄️ Snow Base' : '🚀 The Skeld') };
 const FP_DEF = { k: 'fpMode', label: '👁 First Person', opts: ['free', 'off', 'forced'], fmt: v => ({ free: 'Free', off: 'Off', forced: 'Forced' })[v] || 'Free' };
 const SET_DEFS = [
@@ -6996,7 +7003,6 @@ const SET_DEFS = [
   { k: 'killCd', label: 'Kill Cooldown', min: 10, max: 60, step: 2.5, fmt: v => v + 's' },
   { k: 'killDist', label: 'Kill Distance', opts: ['short', 'medium', 'long'], fmt: v => v[0].toUpperCase() + v.slice(1) },
   { k: 'tasks', label: 'Number of Tasks', min: 3, max: 8, step: 1 },
-  { k: 'winter', label: '❄️ Winter Event', opts: [true, false], fmt: v => (v ? 'On' : 'Off') },
   FP_DEF,
   MAP_DEF,
   { k: 'botDiff', label: '🤖 Bot Difficulty', opts: ['easy', 'normal', 'hard', 'insane'], fmt: v => ({ easy: '🟢 Easy', normal: '🟡 Normal', hard: '🟠 Hard', insane: '🔴 Insane' })[v] || 'Normal' },
@@ -8699,7 +8705,7 @@ function camsWatched() {
   if (CAMV.open && CAMV.desk) return true;
   return game.players.some(p => p.alive && p.camOn && (!p.isBot || (p.ai && p.ai.mode === 'cams' && !p.ai.path.length)));
 }
-const camsDeskOK = (me, p, ur) => !game.hns && me.alive && game.state === 'playing' && pdist(p, CAM_DESK) < ur + 0.5;
+const camsDeskOK = (me, p, ur) => !game.hns && me.alive && game.state === 'playing' && camsZoneDist(p) < ur + 0.5;   // v23: whole console, not one point
 function camsOpen(desk) { /* v19 haunt hooked in via camsHauntSync */
   if (CAMV.open || game.hns || game.state !== 'playing' || !game.player) return false;
   if (game.vent) return false;
@@ -10537,7 +10543,7 @@ const NY17_KEY = 'au3d_ny17force';
 const NY17 = { group: null, gifts: [], got: 0, tree: null, fw: null, on: false };
 function ny17Forced() { try { return localStorage.getItem(NY17_KEY) === '1'; } catch (e) { return false; } }
 function ny17DateOn(d = new Date()) { const m = d.getMonth(), day = d.getDate(); return (m === 11 && day >= 20) || (m === 0 && day <= 7); }
-function nyOn() { return ny17Forced() || ny17DateOn(); }
+function nyOn() { return false; }   // v23: no New Year event
 function ny17Target(d = new Date()) { return d.getMonth() === 0 ? null : new Date(d.getFullYear(), 11, 31, 23, 59, 0); }
 function ny17Count() {
   const el = $('ny17Bar'); if (!el) return; const on = nyOn(); el.classList.toggle('hidden', !on); if (!on) return;
@@ -10649,8 +10655,9 @@ game.helpers.newyear = {
 };
 
 /* ============ v17 #10: What's New ============ */
-const WN_KEY = 'au3d_wn22';
+const WN_KEY = 'au3d_wn23';
 const WN17 = [
+  { ic: '🛠️', t: 'Fixes', d: 'Security cameras: walk up to the Security desk (yellow ring) and tap USE / press E to watch the cameras. The wardrobe now scrolls on phones down to the Founder items. Logging in with your email on a new web address brings your account back.' },
   { ic: '🌍', t: 'Public rooms', d: 'When you host an online game, choose Public so anyone can find your lobby in Public Rooms and join. Private rooms stay code-only. Guests can browse and join too.' },
   { ic: '❄️', t: 'Snow Base is a real map', d: 'Snow Base is now its own snowy research station: new rooms, outdoor paths, its own tasks, vents, cameras, an Admin map of the station, Vitals in the Office, and sabotages including Seismic Stabilizers and Blizzard.' },
   { ic: '👥', t: 'Friends list', d: 'Log in to add friends by their player name, see who is online and join the room they are in.' },
@@ -10660,13 +10667,12 @@ const WN17 = [
   { ic: '🗺️', t: 'Admin map & Vitals', d: 'Use the Admin table to see how many players are in each room, and the Vitals screen in MedBay to see who is alive.' },
   { ic: '🧟', t: 'Zombie mode', d: 'One zombie, everyone else human. Touch to infect! Humans win if anyone survives the timer. Finish the Shield task to block one bite.' },
   { ic: '🤖', t: 'Smarter bots', d: 'Pick Easy, Normal, Hard or Insane. Hard bots share what they really saw and vote on evidence.' },
-  { ic: '🎆', t: 'New Year event', d: 'Dec 20 – Jan 7: a decorated tree, gifts with coins on the map, fireworks when you win and a Snowman pet.' },
   { ic: '🥽', t: 'Visors, nameplates & kill effects', d: 'New Visor and Nameplate tabs in the wardrobe, plus Ice and Confetti kill effects in the shop.' },
   { ic: '📊', t: 'Stats & player card', d: 'Your games, wins, kills, tasks and favourite role — share your card as a picture.' },
   { ic: '🧪', t: 'Freeplay & tutorial', d: 'Practise alone with any role, and learn the basics with the 6-step tutorial in the Guide.' },
 ];
 function wnRender() {
-  $('wn17Body').innerHTML = `<div class="wnTop">Made by 404error &amp; player for ŞEVKETReal 👑</div><h2>🆕 WHAT'S NEW <small>v22</small></h2>
+  $('wn17Body').innerHTML = `<div class="wnTop">Made by 404error &amp; player for ŞEVKETReal 👑</div><h2>🆕 WHAT'S NEW <small>v23</small></h2>
    <div class="wnList">${WN17.map(c => `<div class="wnC"><div class="wnI">${c.ic}</div><div><b>${c.t}</b><p>${c.d}</p></div></div>`).join('')}</div>
    <button type="button" class="btn green" id="wn17Ok">LET'S PLAY!</button>`;
   $('wn17Ok').onclick = () => { SFX.click(); openWhatsNew(false); };
@@ -10780,7 +10786,9 @@ async function cloudPush(o = {}) {
 }
 async function cloudFetchRow() {
   const uid = cloudUid(); if (!uid) return null;
-  const r = await sbAuthed('GET', '/rest/v1/profiles?select=id,name,progress,updated_at&id=eq.' + encodeURIComponent(uid));
+  let r;
+  try { r = await sbAuthed('GET', '/rest/v1/profiles?select=id,name,name_fold,progress,updated_at&id=eq.' + encodeURIComponent(uid)); }
+  catch (e) { if (e.relogin || e.offline || e.status !== 400) throw e; r = await sbAuthed('GET', '/rest/v1/profiles?select=id,name,progress,updated_at&id=eq.' + encodeURIComponent(uid)); }
   return Array.isArray(r) && r[0] ? r[0] : null;
 }
 // put a cloud profile row into the local cache and log in with it
@@ -10806,6 +10814,9 @@ function cloudAdopt(row, o = {}) {
     if (P.st17 && typeof P.st17 === 'object') { const s = st17All(); s[st17KeyOf(row.name)] = P.st17; try { STORE.setItem(ST17_KEY, JSON.stringify(s)); } catch (e) {} }
   }
   if (o.admin === true) { a.rank = 'admin'; delete a.modTok; }   // rank is local only: it is never read from the cloud
+  // v23: ...except the owner. The server lets a profile hold the owner's name (name_fold 'sevketreal') only after set_my_name checked the owner code,
+  // so that row is the Founder on every site and device (local saves are per site, e.g. a new web address starts empty).
+  if (row.name_fold === 'sevketreal' && isReservedName(row.name) && a.rank !== 'admin') { const was = a.rank; a.rank = 'admin'; delete a.modTok; try { logRank(a.username, was, 'admin', 'cloud'); } catch (e) {} }
   all[accKey(a.username)] = a; accWrite(all);
   progCache = null; CL.lastSync = Date.now();
   accLoginAs(a);
@@ -11353,6 +11364,39 @@ function initPubRooms() {
   };
 }
 
+/* ============ v23: Security cams console — zone range, floor ring, CAMS label; phone wardrobe touch fallback ============ */
+function camsZoneDist(p) { const dx = Math.max(0, Math.abs(p.x - CAM_DESK.x) - 2.4); return Math.hypot(dx, p.z - CAM_DESK.z); }
+let CAMS_MK23 = null;
+function camsMarker23() {
+  if (typeof scene === 'undefined' || !scene) return;
+  if (!CAMS_MK23) {
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.6, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+    ring.renderOrder = 2; g.add(ring); g.userData.ring = ring; CAMS_MK23 = g;
+  }
+  const m = CAMS_MK23, me = game.player;
+  if (m.parent !== scene) scene.add(m);
+  m.position.set(CAM_DESK.x, 0.05, CAM_DESK.z + 0.2);
+  m.visible = !!me && game.state === 'playing' && !game.hns && me.alive && !CAMV.open;
+  if (m.visible) { const s = 1 + Math.sin((game.time || 0) * 3) * 0.06; m.scale.set(s, 1, s); m.userData.ring.material.opacity = 0.45 + Math.sin((game.time || 0) * 3) * 0.15; }
+}
+function useLabel23(u) {
+  const el = $('aUse'); if (!el) return; const kind = u && u.type === 'cams' ? 'cams' : '';
+  if ((el.dataset.k23 || '') === kind) return; el.dataset.k23 = kind;
+  const ic = el.querySelector('.ic'); if (ic) ic.textContent = kind ? '📹' : '✋';
+  for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { n.textContent = kind ? 'CAMS' : 'USE'; break; }
+}
+function initWardScroll23() {   // some phone browsers do not hand a drag that starts on a tile to the scroller: scroll it by hand then
+  const c = document.querySelector('#mInv .card'); if (!c) return;
+  let y0 = 0, ly = 0, st0 = 0, manual = false, moved = 0;
+  c.addEventListener('touchstart', e => { const t = e.touches[0]; y0 = ly = t.clientY; st0 = c.scrollTop; manual = false; moved = 0; }, { passive: true });
+  c.addEventListener('touchmove', e => {
+    const t = e.touches[0], dy = ly - t.clientY; ly = t.clientY; moved += Math.abs(dy);
+    if (!manual && moved > 30 && c.scrollTop === st0 && c.scrollHeight > c.clientHeight + 2) { const want = st0 + (y0 - t.clientY); if (want > 0 && want < c.scrollHeight - c.clientHeight) manual = true; }
+    if (manual) c.scrollTop += dy;
+  }, { passive: true });
+}
+
 /* ============ Main loop ============ */
 const clock = new THREE.Clock();
 let hudAcc = 0, markerT = 0, fpsAcc = 0, fpsFrames = 0, lowFpsStreak = 0, reactorBeep = 0;
@@ -11883,7 +11927,7 @@ buildMap();
 roomLights.forEach(l => { l.userData.base = l.color.clone(); }); hemi.userData.base = hemi.color.clone(); envify(scene, 0.4);
 buildMenuScene();
 applyQuality();
-initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); goMenu('mLogin');
+initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); goMenu('mLogin');
 show('loading', false);
 loop();
 </script>
