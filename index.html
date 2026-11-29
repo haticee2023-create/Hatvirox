@@ -1054,7 +1054,145 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
 }
 #aUse[data-k23="cams"]{border-color:#7fd3ff;box-shadow:0 0 14px #7fd3ffaa}
 </style>
+<style id="uibCss">
+/* Among Us 3D — custom buttons. UI by Sedi Şirketi. Load AFTER the game's own CSS. */
+:root{--uib-ink:#0b0d1a;--uib-bg1:#26304d;--uib-bg2:#121729;--uib-r:20px;--uib-size:84px;
+ --c-use:#5fd3ff;--c-kill:#ff4040;--c-report:#ffc928;--c-sab:#ff8a1f;--c-vent:#a9b2c4;--c-shift:#b57bff;--c-track:#22e6ff;--c-vanish:#c9a6ff;--c-protect:#ffd34d;--c-vitals:#ff4f6d;--c-ping:#ff5ad1}
+.uib-ic{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+/* Big action buttons (.act) */
+.act{--c:#fff;width:var(--uib-size)!important;height:var(--uib-size)!important;border-radius:var(--uib-r)!important;
+ border:3px solid var(--uib-ink)!important;background:linear-gradient(180deg,var(--uib-bg1),var(--uib-bg2))!important;
+ box-shadow:inset 0 0 0 3px var(--c),inset 0 10px 14px -8px rgba(255,255,255,.35),0 5px 0 var(--uib-ink),0 0 14px -2px var(--c)!important;
+ font:900 12px/1 system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:.5px;color:#fff!important;
+ text-shadow:-1.5px -1.5px 0 var(--uib-ink),1.5px -1.5px 0 var(--uib-ink),-1.5px 1.5px 0 var(--uib-ink),1.5px 1.5px 0 var(--uib-ink),0 2px 0 var(--uib-ink);
+ transition:transform .08s,box-shadow .08s;user-select:none;-webkit-tap-highlight-color:transparent}
+.act .ic{width:44px!important;height:44px!important;font-size:0!important;line-height:0!important;margin-bottom:3px}
+.act .k{top:4px!important;left:7px!important;font-size:10px!important;opacity:.9!important;background:var(--uib-ink);color:var(--c);border-radius:5px;padding:2px 4px;text-shadow:none}
+.act:active,.act.pressed{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--c),inset 0 10px 14px -8px rgba(255,255,255,.35),0 1px 0 var(--uib-ink),0 0 20px 0 var(--c)!important}
+.act.off,.act.uib-off{opacity:1!important;filter:grayscale(1) brightness(.6);box-shadow:inset 0 0 0 3px #555,0 5px 0 var(--uib-ink)!important}
+.act.use{--c:var(--c-use)}.act.kill{--c:var(--c-kill);background:linear-gradient(180deg,#4a1820,#1c0a10)!important}
+.act.report{--c:var(--c-report)}.act.sab{--c:var(--c-sab);background:linear-gradient(180deg,#4a2a10,#1c0f06)!important}
+.act.vent{--c:var(--c-vent)}.act.shift{--c:var(--c-shift);background:linear-gradient(180deg,#4a2a7a,#1e0c38)!important}
+.act.track{--c:var(--c-track);background:linear-gradient(180deg,#0f5566,#031f28)!important}
+.act.vanish{--c:var(--c-vanish);background:linear-gradient(180deg,#4a2a7a,#1e0c38)!important}
+.act.protect{--c:var(--c-protect);background:linear-gradient(180deg,#6a5212,#2a1f00)!important}
+.act.vitals{--c:var(--c-vitals)}.act.ping{--c:var(--c-ping)}
+/* Cooldown: the game's own .cd number still works; uibCooldown() adds a radial sweep */
+.act .cd{border-radius:calc(var(--uib-r) - 4px)!important;background:rgba(5,7,15,.55)!important;font-size:32px!important;color:#fff;
+ text-shadow:-2px -2px 0 var(--uib-ink),2px -2px 0 var(--uib-ink),-2px 2px 0 var(--uib-ink),2px 2px 0 var(--uib-ink)}
+.act.uib-cd::after{content:attr(data-cd);position:absolute;inset:3px;border-radius:calc(var(--uib-r) - 4px);display:flex;align-items:center;justify-content:center;
+ font-size:32px;background:conic-gradient(rgba(5,7,15,.75) calc(var(--cd,0)*360deg),transparent 0);pointer-events:none}
+/* Small square HUD buttons (.sqbtn) */
+.uib-sq{width:46px!important;height:46px!important;padding:6px!important;border-radius:14px!important;border:3px solid var(--uib-ink)!important;
+ background:linear-gradient(180deg,var(--uib-bg1),var(--uib-bg2))!important;box-shadow:inset 0 0 0 2px #ffffff55,0 4px 0 var(--uib-ink)!important;font-size:0!important;line-height:0!important}
+.uib-sq:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #ffffff88,0 1px 0 var(--uib-ink)!important}
+/* Menu text buttons (.btn) with an icon */
+.uib-tx{display:inline-flex!important;align-items:center;justify-content:center;gap:8px}
+.uib-in{width:24px;height:24px;flex:none;display:inline-block}
+.btn.uib-tx{border:3px solid var(--uib-ink)!important;box-shadow:0 5px 0 var(--uib-ink),inset 0 8px 12px -8px rgba(255,255,255,.4)!important;
+ font-weight:900!important;letter-spacing:1px;text-shadow:-1px -1px 0 var(--uib-ink),1px -1px 0 var(--uib-ink),-1px 1px 0 var(--uib-ink),1px 1px 0 var(--uib-ink),0 2px 0 var(--uib-ink)}
+.btn.uib-tx:active{transform:translateY(4px);box-shadow:0 1px 0 var(--uib-ink)!important}
+#bPlay.uib-tx{background:linear-gradient(180deg,#3cf08a,#13a04d)!important;font-size:22px!important}
+#bPlay.uib-tx .uib-in{width:34px;height:34px}
+/* Founder variant: add class uib-founder to #bPlay when ŞEVKETReal is logged in */
+#bPlay.uib-founder{background:linear-gradient(135deg,#ffd76a 0%,#e0a514 40%,#7a2fbf 100%)!important;box-shadow:0 5px 0 #2a0a45,0 0 18px #ffd23f99,inset 0 8px 12px -8px #fff!important;color:#fff!important}
+.uib-pm{display:block;width:46px;height:46px;margin:0 auto 6px}
+/* Phone (~460px) */
+@media (max-width:520px){:root{--uib-size:66px;--uib-r:16px}
+ .act{font-size:10px!important}.act .ic{width:34px!important;height:34px!important;margin-bottom:2px}
+ .act .k{display:none}.act .cd,.act.uib-cd::after{font-size:26px!important}
+ .uib-sq{width:42px!important;height:42px!important;padding:5px!important}}
+.uib-credit{font:700 11px system-ui,Arial,sans-serif;color:#ffd23f;opacity:.85;letter-spacing:.5px}
+
+/* v24 extras: mic, close/back, console headers. UI by Sedi Şirketi. */
+.pmode .pmi{display:none!important}
+#impBtn{position:relative}
+#vcBtn .vci, .vcptt .vci{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:0;line-height:0}
+#vcBtn .vci .uib-ic, .vcptt .vci .uib-ic{width:36px;height:36px}
+.uib-x{display:inline-flex!important;align-items:center;justify-content:center;padding:0}
+.uib-x .uib-ic{width:22px;height:22px;display:block}
+#admFab .uib-ic,#staffStrip .uib-ic{width:28px;height:28px;display:block}
+#staffStrip{display:inline-flex;align-items:center;gap:6px}
+#staffStrip .uib-in{width:22px;height:22px;flex:none;display:inline-block}
+.uib-h{display:inline-flex;align-items:center;gap:8px}
+.uib-h .uib-in{width:26px;height:26px;flex:none;display:inline-block}
+#pSet17.uib-tx .uib-in,#lbSet.uib-tx .uib-in,#roomSet.uib-tx .uib-in{width:20px;height:20px}
+@media (max-width:520px){
+  #vcBtn .vci, .vcptt .vci{width:30px;height:30px}
+  #vcBtn .vci .uib-ic, .vcptt .vci .uib-ic{width:30px;height:30px}
+}
+
+</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script>
+/* Among Us 3D — custom UI icons. UI by Sedi Şirketi. Original artwork, inline SVG, no external files. */
+(function(){
+var O='#0b0d1a', S='stroke="'+O+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+function svg(b){return '<svg class="uib-ic" viewBox="0 0 48 48" aria-hidden="true">'+b+'</svg>';}
+var I={
+ play: svg('<circle cx="24" cy="24" r="20" fill="#2ee06f" '+S+'/><path d="M19 14 L35 24 L19 34 Z" fill="#fff" '+S+'/>'),
+ pause: svg('<rect x="11" y="10" width="9" height="28" rx="3" fill="#fff" '+S+'/><rect x="28" y="10" width="9" height="28" rx="3" fill="#fff" '+S+'/>'),
+ use: svg('<path d="M18 26 V11 a3.5 3.5 0 0 1 7 0 V22 V9 a3.5 3.5 0 0 1 7 0 V23 V13 a3.5 3.5 0 0 1 7 0 V31 c0 8 -5 13 -12 13 h-3 c-5 0 -8 -3 -11 -7 l-6 -9 a3.5 3.5 0 0 1 5.5 -4 z" fill="#8fe3ff" '+S+'/><path d="M8 8 l4 4 M5 17 h5 M15 4 v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+ kill: svg('<path d="M7 41 L13 35 L17 39 L11 45 Z" fill="#3a2a22" '+S+'/><path d="M12 33 L19 40" '+S+'/><path d="M15 37 L40 6 L42 9 C40 20 31 30 19 40 Z" fill="#e8ecf4" '+S+'/><path d="M22 31 L37 12" stroke="#ff4a4a" stroke-width="2.5" stroke-linecap="round"/>'),
+ report: svg('<path d="M8 19 h7 l17 -10 v30 l-17 -10 h-7 z" fill="#ffd23f" '+S+'/><path d="M12 29 l3 11 h6 l-2 -11" fill="#ffd23f" '+S+'/><path d="M37 17 c3 2 3 12 0 14 M41 13 c5 4 5 18 0 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+ sab: svg('<path d="M24 5 L45 42 H3 Z" fill="#ff8a1f" '+S+'/><path d="M27 15 L19 29 H25 L21 38 L31 23 H25 Z" fill="#fff" '+S+' stroke-width="2"/>'),
+ vent: svg('<rect x="5" y="11" width="38" height="28" rx="5" fill="#9aa3b5" '+S+'/><path d="M11 18 H37 M11 25 H37 M11 32 H37" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/><path d="M24 2 v7 M20 5 l4 -4 l4 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 46 v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+ cams: svg('<path d="M6 12 L32 6 L36 20 L10 26 Z" fill="#cfd6e6" '+S+'/><circle cx="12" cy="17" r="3" fill="#ff3b3b"/><path d="M36 14 L44 11 L45 22 L38 20" fill="#8a93a8" '+S+'/><path d="M22 23 L24 33 H14 V42" fill="none" '+S+'/><rect x="8" y="40" width="12" height="5" rx="2" fill="#8a93a8" '+S+'/>'),
+ map: svg('<path d="M4 11 L16 6 L32 11 L44 6 V37 L32 42 L16 37 L4 42 Z" fill="#7bd88f" '+S+'/><path d="M16 6 V37 M32 11 V42" stroke="'+O+'" stroke-width="2.5"/><path d="M24 30 c-6 -7 -7 -10 -7 -12 a7 7 0 0 1 14 0 c0 2 -1 5 -7 12 z" fill="#ff4a4a" '+S+'/><circle cx="24" cy="18" r="2.5" fill="#fff"/>'),
+ settings: svg('<path d="M21 4 h6 l1 6 l4 2 l5 -4 l4 4 l-4 5 l2 4 l6 1 v6 l-6 1 l-2 4 l4 5 l-4 4 l-5 -4 l-4 2 l-1 6 h-6 l-1 -6 l-4 -2 l-5 4 l-4 -4 l4 -5 l-2 -4 l-6 -1 v-6 l6 -1 l2 -4 l-4 -5 l4 -4 l5 4 l4 -2 z" fill="#c9d1e3" '+S+'/><circle cx="24" cy="24" r="7" fill="#2b3150" '+S+'/>'),
+ shift: svg('<path d="M6 10 C14 6 34 6 42 10 C42 26 36 40 24 44 C12 40 6 26 6 10 Z" fill="#b57bff" '+S+'/><path d="M24 7 V44" stroke="'+O+'" stroke-width="2.5"/><path d="M12 20 q4 -4 8 0 M28 20 q4 4 8 0" fill="none" '+S+'/><path d="M14 31 q4 4 8 0 M27 33 q4 -4 8 0" fill="none" '+S+'/>'),
+ track: svg('<circle cx="24" cy="24" r="19" fill="#0f3a48" '+S+'/><circle cx="24" cy="24" r="12" fill="none" stroke="#22e6ff" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="none" stroke="#22e6ff" stroke-width="2"/><path d="M24 24 L37 11" stroke="#22e6ff" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="30" r="3.5" fill="#ff4a4a" stroke="'+O+'" stroke-width="2"/>'),
+ vanish: svg('<path d="M10 42 V20 a14 14 0 0 1 28 0 V42 l-5 -4 l-5 4 l-4 -4 l-4 4 l-5 -4 z" fill="#d9c4ff" fill-opacity=".85" '+S+' stroke-dasharray="5 3"/><ellipse cx="19" cy="21" rx="3" ry="4" fill="'+O+'"/><ellipse cx="29" cy="21" rx="3" ry="4" fill="'+O+'"/><path d="M42 8 l2 -3 M45 14 h3 M6 8 l-2 -3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'),
+ protect: svg('<path d="M3 18 c5 -2 10 0 12 4 c-5 0 -9 3 -10 7 c-3 -3 -3 -8 -2 -11 z M45 18 c-5 -2 -10 0 -12 4 c5 0 9 3 10 7 c3 -3 3 -8 2 -11 z" fill="#fff" '+S+' stroke-width="2.5"/><path d="M24 5 L37 10 V22 C37 32 31 40 24 44 C17 40 11 32 11 22 V10 Z" fill="#ffd34d" '+S+'/><path d="M18 24 l4 4 l8 -9" fill="none" '+S+'/>'),
+ vitals: svg('<path d="M24 43 C10 33 4 25 4 17 a10 10 0 0 1 20 -3 a10 10 0 0 1 20 3 C44 25 38 33 24 43 Z" fill="#ff4f6d" '+S+'/><path d="M7 24 H16 L19 18 L24 31 L28 21 L30 24 H41" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
+ ping: svg('<path d="M24 44 c-10 -12 -14 -18 -14 -24 a14 14 0 0 1 28 0 c0 6 -4 12 -14 24 z" fill="#ff5ad1" '+S+'/><circle cx="24" cy="20" r="5" fill="#fff" '+S+' stroke-width="2"/>'),
+ emote: svg('<circle cx="24" cy="24" r="19" fill="#ffd23f" '+S+'/><path d="M16 19 q2 -3 4 0 M28 19 q2 -3 4 0" fill="none" '+S+'/><path d="M14 27 q10 12 20 0 z" fill="#fff" '+S+'/>'),
+ impchat: svg('<path d="M5 9 h38 v24 h-20 l-9 8 v-8 h-9 z" fill="#ff5a5a" '+S+'/><circle cx="15" cy="21" r="2.5" fill="#fff"/><circle cx="24" cy="21" r="2.5" fill="#fff"/><circle cx="33" cy="21" r="2.5" fill="#fff"/>'),
+ quickchat: svg('<path d="M5 9 h38 v24 h-20 l-9 8 v-8 h-9 z" fill="#8fe3ff" '+S+'/><path d="M26 12 L18 23 H24 L21 31 L30 19 H24 Z" fill="#ffd23f" '+S+' stroke-width="2"/>'),
+ fpv: svg('<path d="M3 24 C10 12 38 12 45 24 C38 36 10 36 3 24 Z" fill="#fff" '+S+'/><circle cx="24" cy="24" r="8" fill="#22b8ff" '+S+'/><circle cx="24" cy="24" r="3" fill="'+O+'"/><circle cx="27" cy="21" r="1.6" fill="#fff"/>'),
+ photo: svg('<path d="M5 15 h9 l4 -6 h12 l4 6 h9 v24 h-38 z" fill="#c9d1e3" '+S+'/><circle cx="24" cy="26" r="8" fill="#2b3150" '+S+'/><circle cx="21.5" cy="23.5" r="2" fill="#fff"/><circle cx="38" cy="20" r="2" fill="#ff4a4a"/>'),
+ mic: svg('<rect x="17" y="4" width="14" height="24" rx="7" fill="#2ee06f" '+S+'/><path d="M10 22 a14 14 0 0 0 28 0 M24 36 v7 M16 44 h16" fill="none" '+S+'/>'),
+ micoff: svg('<rect x="17" y="4" width="14" height="24" rx="7" fill="#7b8296" '+S+'/><path d="M10 22 a14 14 0 0 0 28 0 M24 36 v7 M16 44 h16" fill="none" '+S+'/><path d="M7 7 L41 41" stroke="#ff3b3b" stroke-width="5" stroke-linecap="round"/><path d="M7 7 L41 41" stroke="'+O+'" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>'),
+ panel: svg('<path d="M24 4 L41 10 V23 C41 33 33 41 24 45 C15 41 7 33 7 23 V10 Z" fill="#e2433f" '+S+'/><path d="M14 27 L16 16 L21 21 L24 13 L27 21 L32 16 L34 27 Z" fill="#ffd23f" '+S+' stroke-width="2.5"/><rect x="14" y="28" width="20" height="5" rx="1.5" fill="#ffd23f" '+S+' stroke-width="2.5"/>'),
+ admin: svg('<rect x="4" y="8" width="40" height="32" rx="4" fill="#1d3a2a" '+S+'/><path d="M9 13 h12 v10 h-12 z M25 13 h14 v8 h-14 z M9 27 h9 v8 h-9 z M22 25 h17 v10 h-17 z" fill="none" stroke="#2ee06f" stroke-width="2"/><text x="15" y="21" font-size="7" font-weight="900" fill="#fff" font-family="Arial">2</text><text x="30" y="34" font-size="7" font-weight="900" fill="#fff" font-family="Arial">1</text>'),
+ hns: svg('<circle cx="20" cy="20" r="13" fill="#bfe9ff" fill-opacity=".6" '+S+'/><path d="M29 29 L43 43" stroke="'+O+'" stroke-width="7" stroke-linecap="round"/><path d="M29 29 L43 43" stroke="#ff8a1f" stroke-width="3.5" stroke-linecap="round"/><path d="M14 16 q6 -5 12 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'),
+ zombie: svg('<path d="M10 42 V22 a14 14 0 0 1 28 0 V42 Z" fill="#7cd34a" '+S+'/><rect x="20" y="15" width="18" height="10" rx="5" fill="#d8ff8a" '+S+' stroke-width="2.5"/><path d="M14 33 l4 -3 l3 3 l4 -3 l3 3" fill="none" stroke="'+O+'" stroke-width="2.5" stroke-linecap="round"/><path d="M38 30 h5 v6 h-5" fill="#7cd34a" '+S+' stroke-width="2.5"/>'),
+ freeplay: svg('<rect x="5" y="14" width="38" height="22" rx="11" fill="#c9d1e3" '+S+'/><path d="M14 21 v8 M10 25 h8" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="22" r="2.5" fill="#ff4a4a"/><circle cx="37" cy="27" r="2.5" fill="#2ee06f"/>'),
+ single: svg('<path d="M14 42 V22 a10 10 0 0 1 20 0 V42 Z" fill="#ff4a4a" '+S+'/><rect x="21" y="18" width="16" height="9" rx="4.5" fill="#bfe9ff" '+S+' stroke-width="2.5"/><path d="M34 28 h5 v9 h-5" fill="#c43" '+S+' stroke-width="2.5"/>'),
+ online: svg('<circle cx="24" cy="24" r="19" fill="#22b8ff" '+S+'/><path d="M5 24 h38 M24 5 c-8 8 -8 30 0 38 M24 5 c8 8 8 30 0 38" fill="none" stroke="'+O+'" stroke-width="2.5"/>'),
+ close: svg('<path d="M12 12 L36 36 M36 12 L12 36" stroke="'+O+'" stroke-width="9" stroke-linecap="round"/><path d="M12 12 L36 36 M36 12 L12 36" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>'),
+ back: svg('<path d="M28 8 L12 24 L28 40" fill="none" stroke="'+O+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 8 L12 24 L28 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+};
+/* map: game element id -> icon key */
+var MAP={aUse:'use',aKill:'kill',aReport:'report',aSab:'sab',aVent:'vent',aShift:'shift',aTrack:'track',aVanish:'vanish',aProtect:'protect',aVitals:'vitals',aPing:'ping',
+ pauseBtn:'pause',staffHudBtn:'panel',staffBtn:'panel',mapBtn:'map',phoBtn:'photo',fpvBtn:'fpv',emoteBtn:'emote',sabTop:'sab',impBtn:'impchat',qcBtn:'quickchat',
+ bPlay:'play',bSet17:'settings',bModeNormal:'single',bModeHns:'hns',bModeZmb:'zombie',bModeFp:'freeplay',bSingle:'single',bOnline:'online'};
+window.UIB_ICONS=I; window.UIB_MAP=MAP;
+/* Apply: swaps emoji icons for SVG. Safe to call more than once. */
+window.uibApply=function(root){
+ root=root||document;
+ for(var id in MAP){var el=root.getElementById?root.getElementById(id):document.getElementById(id); if(!el||el.dataset.uib)continue;
+  var ic=I[MAP[id]]; el.dataset.uib='1';
+  if(el.classList.contains('act')){var s=el.querySelector('.ic'); if(s) s.innerHTML=ic;}
+  else if(el.classList.contains('sqbtn')||el.id==='qcBtn'||el.id==='staffBtn'){
+   var badge=el.querySelector('#impBadge'); el.innerHTML=ic; el.classList.add('uib-sq'); if(badge) el.appendChild(badge);
+  }
+  else if(el.classList.contains('pmode')){
+   var old=el.querySelector('.pmi'); if(old) old.remove();
+   var p=document.createElement('span');p.className='uib-pm';p.innerHTML=ic;el.insertBefore(p,el.firstChild);
+  }
+  else { /* text buttons like ▶ PLAY, ⚙️ SETTINGS: drop the leading emoji */
+   el.innerHTML='<span class="uib-in">'+ic+'</span><span>'+el.textContent.replace(/^[^A-Za-z0-9]+/,'').trim()+'</span>'; el.classList.add('uib-tx');}
+ }
+};
+/* Cooldown helper: uibCooldown('aKill', secondsLeft, totalSeconds) — 0 clears */
+window.uibCooldown=function(id,left,total){var el=document.getElementById(id); if(!el)return;
+ if(left>0){el.classList.add('uib-cd'); el.style.setProperty('--cd',(left/total).toFixed(3)); el.setAttribute('data-cd',Math.ceil(left));}
+ else{el.classList.remove('uib-cd'); el.removeAttribute('data-cd');}};
+window.UIB_CREDIT='UI by Sedi Şirketi';
+})();
+
+</script>
 </head>
 <body>
 <noscript><h1>Among Us 3D Free</h1><p>Play Among Us 3D free online in your browser on phone or PC. Enable JavaScript to play.</p></noscript>
@@ -1332,6 +1470,7 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
     <div class="credLine"><b>player</b>: Design &amp; planning (logo, outfits, pets, roles, badges)</div>
     <div class="credSoon">🛡️ New: Admin &amp; Mod panels · 📹 Security cameras · 👁 First person</div>
     <div class="credArt" aria-hidden="true"></div>
+    <div class="uib-credit">UI by Sedi Şirketi</div>
     <div style="text-align:center;margin-top:14px"><button class="btn sm" data-go="mMain">◀ BACK</button></div></div></div>
   <div id="mPlay" class="panel hidden"><div class="card playcard"><h2 id="playH">PLAY</h2>
     <div id="playStep1"><div class="psub">Choose a mode</div>
@@ -2473,6 +2612,7 @@ function renderAccUI() {
   syncStaffUI(); show('codeBtn', false);
   const ni = $('nameIn'); if (ni) { ni.disabled = !!a; ni.title = a ? 'Change your username in your Profile' : ''; ni.value = P.name; }
   if (isShown('mProfile')) renderProfile();
+  try { const p = $('bPlay'); if (p) p.classList.toggle('uib-founder', isFounderAcc(a)); } catch (e) {}
 }
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // secret gesture: tap the logo 5 times -> admin / mod placeholder
@@ -4085,6 +4225,7 @@ function toggleMap(on) {
 function setAct(id, on, cd) {
   const el = $(id); el.classList.toggle('off', !on);
   const c = el.querySelector('.cd'); if (c) { if (cd > 0) { c.textContent = Math.ceil(cd); c.classList.remove('hidden'); } else c.classList.add('hidden'); }
+  try { if (typeof uibCooldown === 'function') { const left = (cd > 0) ? cd : 0; if (left > +(el.dataset.uibTot || 0)) el.dataset.uibTot = String(left); uibCooldown(id, left, +(el.dataset.uibTot || left || 1)); } } catch (e) {}
 }
 function updateHUD() {
   const me = game.player; if (!me) return;
@@ -9834,8 +9975,8 @@ function vcUI() {
   const act = vcActive(), b = $('vcBtn'), inRoomMenu = isShown('mRoom') && game.state === 'menu';
   const blocked = VC.micState === 'blocked', st = VC.mutedMe ? 'muted' : blocked ? 'blocked' : VC.micState === 'asking' ? 'asking' : VC.talking ? 'talk' : 'idle';
   const showHud = act && NET.phase === 'game' && game.state !== 'menu' && !(typeof PHO !== 'undefined' && PHO.on);
-  if (b) { b.classList.toggle('hidden', !showHud); b.dataset.st = st; b.classList.toggle('lock', VC.lock && VC.talking); b.querySelector('.vci').textContent = VC.mutedMe ? '🔇' : blocked ? '🚫' : '🎤'; }
-  const rb = $('roomMic'); if (rb) { rb.dataset.st = st; rb.classList.toggle('lock', VC.lock && VC.talking); rb.querySelector('.vci').textContent = VC.mutedMe ? '🔇' : blocked ? '🚫' : '🎤'; rb.querySelector('.vct').textContent = VC.mutedMe ? 'MUTED' : blocked ? 'MIC BLOCKED' : VC.micState === 'asking' ? 'ALLOW MIC…' : VC.talking ? (VC.lock ? 'TALKING (LOCKED)' : 'TALKING…') : 'HOLD TO TALK'; }
+  if (b) { b.classList.toggle('hidden', !showHud); b.dataset.st = st; b.classList.toggle('lock', VC.lock && VC.talking); uibSetMic(b); }
+  const rb = $('roomMic'); if (rb) { rb.dataset.st = st; rb.classList.toggle('lock', VC.lock && VC.talking); uibSetMic(rb); rb.querySelector('.vct').textContent = VC.mutedMe ? 'MUTED' : blocked ? 'MIC BLOCKED' : VC.micState === 'asking' ? 'ALLOW MIC…' : VC.talking ? (VC.lock ? 'TALKING (LOCKED)' : 'TALKING…') : 'HOLD TO TALK'; }
   const on = NET.active ? (NET.host ? vcSettingOn() : (NET.room && NET.room.L ? NET.room.L.voice !== false : vcSettingOn())) : vcSettingOn();
   const vb = $('roomVoice'); if (vb) { vb.textContent = on ? '🎤 On' : '🔇 Off'; vb.disabled = !NET.host; vb.classList.toggle('green', on); }
   show('roomMicRow', NET.active && on);
@@ -10655,8 +10796,9 @@ game.helpers.newyear = {
 };
 
 /* ============ v17 #10: What's New ============ */
-const WN_KEY = 'au3d_wn23';
+const WN_KEY = 'au3d_wn24';
 const WN17 = [
+  { ic: '🎮', t: 'New Buttons', d: 'Every game button has a new look, made just for Among Us 3D. The emojis are gone. On a phone the buttons stay big and easy to tap, and PLAY turns gold-purple when you are the Founder.' },
   { ic: '🛠️', t: 'Fixes', d: 'Security cameras: walk up to the Security desk (yellow ring) and tap USE / press E to watch the cameras. The wardrobe now scrolls on phones down to the Founder items. Logging in with your email on a new web address brings your account back.' },
   { ic: '🌍', t: 'Public rooms', d: 'When you host an online game, choose Public so anyone can find your lobby in Public Rooms and join. Private rooms stay code-only. Guests can browse and join too.' },
   { ic: '❄️', t: 'Snow Base is a real map', d: 'Snow Base is now its own snowy research station: new rooms, outdoor paths, its own tasks, vents, cameras, an Admin map of the station, Vitals in the Office, and sabotages including Seismic Stabilizers and Blizzard.' },
@@ -10672,7 +10814,7 @@ const WN17 = [
   { ic: '🧪', t: 'Freeplay & tutorial', d: 'Practise alone with any role, and learn the basics with the 6-step tutorial in the Guide.' },
 ];
 function wnRender() {
-  $('wn17Body').innerHTML = `<div class="wnTop">Made by 404error &amp; player for ŞEVKETReal 👑</div><h2>🆕 WHAT'S NEW <small>v23</small></h2>
+  $('wn17Body').innerHTML = `<div class="wnTop">Made by 404error &amp; player for ŞEVKETReal 👑</div><h2>🆕 WHAT'S NEW <small>v24</small></h2>
    <div class="wnList">${WN17.map(c => `<div class="wnC"><div class="wnI">${c.ic}</div><div><b>${c.t}</b><p>${c.d}</p></div></div>`).join('')}</div>
    <button type="button" class="btn green" id="wn17Ok">LET'S PLAY!</button>`;
   $('wn17Ok').onclick = () => { SFX.click(); openWhatsNew(false); };
@@ -11383,7 +11525,7 @@ function camsMarker23() {
 function useLabel23(u) {
   const el = $('aUse'); if (!el) return; const kind = u && u.type === 'cams' ? 'cams' : '';
   if ((el.dataset.k23 || '') === kind) return; el.dataset.k23 = kind;
-  const ic = el.querySelector('.ic'); if (ic) ic.textContent = kind ? '📹' : '✋';
+  const ic = el.querySelector('.ic'); if (ic) { if (window.UIB_ICONS) ic.innerHTML = UIB_ICONS[kind ? 'cams' : 'use']; else ic.textContent = kind ? '📹' : '✋'; }
   for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { n.textContent = kind ? 'CAMS' : 'USE'; break; }
 }
 function initWardScroll23() {   // some phone browsers do not hand a drag that starts on a tile to the scroller: scroll it by hand then
@@ -11395,6 +11537,75 @@ function initWardScroll23() {   // some phone browsers do not hand a drag that s
     if (!manual && moved > 30 && c.scrollTop === st0 && c.scrollHeight > c.clientHeight + 2) { const want = st0 + (y0 - t.clientY); if (want > 0 && want < c.scrollHeight - c.clientHeight) manual = true; }
     if (manual) c.scrollTop += dy;
   }, { passive: true });
+}
+
+/* ============ v24: custom UI buttons (UI by Sedi Şirketi) ============ */
+function uibSetMic(el) {
+  if (!el || !window.UIB_ICONS) return;
+  const s = el.querySelector('.vci'); if (!s) return;
+  const st = el.dataset.st || '';
+  const key = (st === 'muted' || st === 'blocked' || (typeof VC !== 'undefined' && (VC.mutedMe || VC.micState === 'blocked'))) ? 'micoff' : 'mic';
+  if (s.dataset.uibk !== key) { s.innerHTML = UIB_ICONS[key]; s.dataset.uibk = key; }
+}
+function uibMark(el, key, label, kind) {
+  if (!el || el.dataset.uib || !window.UIB_ICONS || !UIB_ICONS[key]) return;
+  const ic = UIB_ICONS[key];
+  el.dataset.uib = '1';
+  if (kind === 'x') { el.innerHTML = ic; el.classList.add('uib-x'); return; }
+  if (kind === 'sq') { el.innerHTML = ic; el.classList.add('uib-sq'); return; }
+  const text = label != null ? label : String(el.textContent || '').replace(/^[^A-Za-z0-9]+/, '').trim();
+  el.innerHTML = '<span class="uib-in">' + ic + '</span>' + (text ? '<span>' + text + '</span>' : '');
+  el.classList.add('uib-tx');
+}
+function uibApplyExtras(root) {
+  root = root || document;
+  const q = sel => [...root.querySelectorAll(sel)];
+  q('button, .btn').forEach(el => {
+    if (el.dataset.uib) return;
+    const t = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+    const id = el.id || '';
+    if (id === 'camsPrev' || id === 'camsNext' || el.classList.contains('sb') || el.classList.contains('abtn') && (t === '◀' || t === '▶')) return;
+    if (/^(◀\s*)?BACK$/i.test(t) || /^◀\s*Back\b/i.test(t) || id === 'playBack' || id === 'frBack' || id === 'pubBack' || id === 'fgBack') {
+      uibMark(el, 'back', t.replace(/^[^A-Za-z0-9]+/, '').trim() || 'BACK'); return;
+    }
+    if (id === 'staffClose' || id === 'vitX' || id === 'camsX' || id === 's17X' || id === 'st17X' || id === 'con17X' || id === 'taskClose' || id === 'rpX' || id === 'phoX' || id === 'smX' || id === 'impX') {
+      uibMark(el, 'close', '', 'x'); return;
+    }
+    if (/^(✕\s*)?CLOSE$/i.test(t) || t === '✕ Close') { uibMark(el, 'close', /close/i.test(t) ? 'CLOSE' : '', /close/i.test(t) ? '' : 'x'); return; }
+    if (id === 'pSet17' || id === 'lbSet' || id === 'roomSet') { uibMark(el, 'settings', 'SETTINGS'); return; }
+    if (id === 'admFab') { uibMark(el, 'panel', '', 'x'); return; }
+  });
+  const strip = root.getElementById ? root.getElementById('staffStrip') : document.getElementById('staffStrip');
+  if (strip && !strip.dataset.uib) {
+    const lab = (strip.textContent || '').replace(/^[^A-Za-z0-9]+/, '').trim() || 'PANEL ▴';
+    uibMark(strip, 'panel', lab);
+  }
+  const camB = document.querySelector('#camsHead > b');
+  if (camB && !camB.dataset.uib && window.UIB_ICONS) {
+    camB.dataset.uib = '1'; camB.classList.add('uib-h');
+    camB.innerHTML = '<span class="uib-in">' + UIB_ICONS.cams + '</span><span>SECURITY</span>';
+  }
+  const vit = document.getElementById('vitHead');
+  if (vit && !vit.dataset.uibh && window.UIB_ICONS) {
+    vit.dataset.uibh = '1';
+    const x = vit.querySelector('#vitX');
+    const rest = [...vit.childNodes].filter(n => n !== x);
+    const label = rest.map(n => n.textContent || '').join(' ').replace(/^[^\w]+/, '').trim() || 'VITALS';
+    const span = vit.querySelector('span');
+    vit.innerHTML = '<span class="uib-h"><span class="uib-in">' + UIB_ICONS.vitals + '</span><span>' + label.replace(/\s+Scientist.*/, '') + '</span></span> ';
+    if (span) vit.appendChild(span);
+    if (x) vit.appendChild(x);
+  }
+  uibSetMic(document.getElementById('vcBtn'));
+  uibSetMic(document.getElementById('roomMic'));
+}
+function uibFounderPlay() {
+  try { const p = document.getElementById('bPlay'); if (p) p.classList.toggle('uib-founder', typeof isFounderAcc === 'function' && isFounderAcc(curAcc())); } catch (e) {}
+}
+function initUI24() {
+  if (typeof uibApply === 'function') uibApply();
+  uibApplyExtras();
+  uibFounderPlay();
 }
 
 /* ============ Main loop ============ */
@@ -11927,7 +12138,7 @@ buildMap();
 roomLights.forEach(l => { l.userData.base = l.color.clone(); }); hemi.userData.base = hemi.color.clone(); envify(scene, 0.4);
 buildMenuScene();
 applyQuality();
-initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); goMenu('mLogin');
+initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); try { initUI24(); } catch (e) {} goMenu('mLogin');
 show('loading', false);
 loop();
 </script>
