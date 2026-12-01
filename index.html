@@ -1054,6 +1054,15 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
 }
 #aUse[data-k23="cams"]{border-color:#7fd3ff;box-shadow:0 0 14px #7fd3ffaa}
 </style>
+<style id="ew29Css">
+/* v29: emote wheel = real modal (above the whole HUD, fits any viewport) */
+#emoteWheel{z-index:99!important;background:rgba(4,7,20,.74)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);gap:14px!important;padding:12px;box-sizing:border-box;touch-action:none;overscroll-behavior:contain}
+#emoteWheel .ewring{--ew:min(300px,80vw,calc(100vh - 130px),calc(100dvh - 130px));width:var(--ew)!important;height:var(--ew)!important;flex:none}
+#emoteWheel .ewhint{flex-direction:column;gap:10px;text-align:center;white-space:nowrap;font-size:14px}
+#emoteWheel .ewhint .ewt{display:block}
+#emoteWheel .ewx{min-width:120px;min-height:40px;font-size:14px}
+@media (max-height:460px){#emoteWheel{gap:8px!important;flex-direction:row!important;justify-content:center}#emoteWheel .ewring{--ew:min(300px,calc(100vh - 28px),calc(100dvh - 28px))}#emoteWheel .ewhint{gap:8px}#emoteWheel .ewbtn{min-width:46px!important;min-height:46px!important}#emoteWheel .ewbtn span{font-size:22px}#emoteWheel .ewbtn small{font-size:8px}}
+</style>
 <style id="s27Css">
 /* v27 surprises — Sedi Şirketi */
 .ban27{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.4);opacity:0;z-index:9999;pointer-events:none;text-align:center;white-space:nowrap}
@@ -1284,7 +1293,7 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
   <div id="roomName"></div>
   <div id="pingAlert" class="hidden"></div>
   <div id="impToast" class="hidden"></div>
-  <div id="emoteWheel" class="hidden"><div class="ewring"><div class="ewcd">😀</div></div><div class="ewhint">Pick an emote · keys 1-8 · <button type="button" class="ewx">✕ Close</button></div></div>
+  <div id="emoteWheel" class="hidden"><div class="ewring"><div class="ewcd">😀</div></div><div class="ewhint"><span class="ewt">Pick an emote · keys 1-8</span><button type="button" class="ewx">✕ Close</button></div></div>
   <div id="impBox" class="hidden"><div id="impHead">🔪 Impostor chat <button id="impX" type="button">✕</button></div><div id="impLog"></div><form id="impForm"><input id="impIn" maxlength="60" placeholder="kill / come / sabo / vent / wait..." autocomplete="off"><button>➤</button></form></div>
   <div id="pingArrow" class="hidden"><span>➤</span></div>
   <div id="toast"></div>
@@ -6311,6 +6320,8 @@ function clearEmotes() { for (const p of game.players || []) { if (p.emoSpr) { p
 /* ---- wheel UI ---- */
 function buildEmoteWheel() {
   const w = $('emoteWheel'); if (w.dataset.built) return; w.dataset.built = 1;
+  if (w.parentElement !== document.body) document.body.appendChild(w);   // v29: out of #hud so it covers the whole HUD
+  const ht = w.querySelector('.ewt'); if (ht) ht.textContent = (TOUCH || (navigator.maxTouchPoints > 0 && matchMedia('(hover:none)').matches)) ? 'Tap an emote' : 'Pick an emote · keys 1-8';
   const ring = w.querySelector('.ewring');
   EMOTES.forEach((e, i) => { const a = -Math.PI / 2 + i / EMOTES.length * Math.PI * 2, b = document.createElement('button'); b.type = 'button'; b.className = 'ewbtn'; b.dataset.e = e.id;
     b.style.setProperty('--x', (Math.cos(a) * 50).toFixed(2) + '%'); b.style.setProperty('--y', (Math.sin(a) * 50).toFixed(2) + '%');
@@ -6321,7 +6332,7 @@ function toggleEmoteWheel(on) {
   const me = game.player; buildEmoteWheel();
   const want = on === undefined ? isShown('emoteWheel') === false : on;
   if (want && (!me || !me.alive || game.state !== 'playing' || game.inVent)) return;
-  show('emoteWheel', want); if (want) { SFX.click(); updateEmoteWheelCd(); }
+  show('emoteWheel', want); document.body.classList.toggle('ew29open', !!want); if (want) { SFX.click(); updateEmoteWheelCd(); }
 }
 function updateEmoteWheelCd() {
   const me = game.player, cd = me ? Math.max(0, (me.emoteReady || 0) - game.time) : 0, el = $('emoteWheel'); if (!el) return;
@@ -10905,7 +10916,7 @@ game.helpers.newyear = {
 /* ============ v17 #10: What's New ============ */
 const WN_KEY = 'au3d_wn28';
 const WN17 = [
-  { ic: '🔊', t: 'New Role Sounds', d: 'No more robot voice! When the game starts you hear your team sound (bright for Crewmates, dark for Impostors), then your role sound: a wrench for the Engineer, lab bubbles for the Scientist, a radar ping for the Tracker, a heavenly shimmer for the Guardian Angel, an alarm for the Noisemaker, a warp for the Shapeshifter, a ghostly whoosh for the Phantom and a hiss and rattle for the Viper. No role? Your team sound plays twice. All sounds are original, made by Sedi Şirketi.' },
+  { ic: '🔊', t: 'New Role Sounds', d: 'No more robot voice! When the game starts you hear your team sound (bright for Crewmates, dark for Impostors), then your role sound: a wrench for the Engineer, lab bubbles for the Scientist, a radar ping for the Tracker, a heavenly shimmer for the Guardian Angel, an alarm for the Noisemaker, a warp for the Shapeshifter, a ghostly whoosh for the Phantom and a hiss and rattle for the Viper. No role? Your team sound plays twice. All sounds are original, made by Sedi Şirketi. Also fixed: the emote wheel on phones now opens on a dark backdrop above everything, fits the screen and closes when you tap outside.' },
   { ic: '🎁', t: '5 Surprises', d: '🏅 Match Awards: MVP, Task Master, Top Killer, First Blood and Survivor on the end screen. 🩸 First Blood and kill streak shouts: DOUBLE KILL, TRIPLE KILL, RAMPAGE! ⚠️ Final 3: when only 3 players are left, the screen pulses red. 🎩 3 new hats: Traffic Cone, Mini UFO and Fried Egg. 📳 Phone vibration for kills, tasks, meetings and wins (turn it off in Settings). Surprises by Sedi Şirketi.' },
   { ic: '🏆', t: 'Leaderboard', d: 'See the best players! Tap LEADERBOARD on the main menu to see the top 50 by Wins, Kills, Tasks or Win %. Your own row and rank are highlighted. Sign in to get ranked; every finished match counts (not Freeplay). Leaderboard by Sedi Şirketi.' },
   { ic: '🎮', t: 'New Buttons', d: 'Every game button has a new look, made just for Among Us 3D. The emojis are gone. On a phone the buttons stay big and easy to tap, and PLAY turns gold-purple when you are the Founder.' },
