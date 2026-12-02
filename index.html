@@ -4277,6 +4277,7 @@ function newGame() {
   buildTaskList();
   if (game.hns) hnsStartRound();
   showReveal();
+  try { au3dLogVisit('play'); } catch (e) {}
 }
 function showReveal() {
   if (game.hns) return hnsReveal();
@@ -7724,7 +7725,7 @@ async function netCreate() {
     peer.on('connection', c => hostConn(c));
     peer.on('error', e => netPeerError(e));
     peer.on('disconnected', () => { if (NET.peer === peer && !NET.leaving) setTimeout(() => { try { if (!peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) {} }, 1500); });
-    onMsg(''); hostRoomBroadcast(); goMenu('mRoom'); toast(`Room created! Code: ${code}`, 3000);
+    onMsg(''); hostRoomBroadcast(); goMenu('mRoom'); toast(`Room created! Code: ${code}`, 3000); try { au3dLogVisit('online'); } catch (e) {}
   } catch (e) { onMsg(netErrText(e), true); } finally { NET.busy = false; }
 }
 function hostConn(conn) {
@@ -8037,11 +8038,15 @@ function netHostLeft(title = 'Host left', sub = 'The host left the game.') {
 function clientData(d) {
   if (!d || typeof d !== 'object') return;
   switch (d.t) {
-    case 'welcome':
-      clearTimeout(NET.joinTO); NET.joined = true; NET.fails = 0;
+    case 'welcome': {
+      clearTimeout(NET.joinTO);
+      const fresh = !NET.joined && !NET.lost;
+      NET.joined = true; NET.fails = 0;
       if (NET.lost) { NET.lost = 0; clearTimeout(NET.rt); show('netOv', false); toast('📶 Reconnected'); }
       if (d.phase === 'room') { NET.phase = 'room'; onMsg(''); if (game.state === 'menu') goMenu('mRoom'); }
+      if (fresh) { try { au3dLogVisit('online'); } catch (e) {} }
       break;
+    }
     case 'reject': NET.ended = true; { const w = String(d.why || 'Could not join.'); netCleanup(); if (game.state === 'menu') { goMenu('mOnline'); onMsg(w, true); } else toast(w); } break;
     case 'room': NET.room = d; if (NET.phase !== 'game') NET.phase = 'room'; if (d.L && typeof d.L === 'object' && NET.phase === 'room') { game.lobbySettings = Object.assign({}, LOBBY_DEFAULTS, d.L); applyLobbySettings(); if (isShown('lobbySet')) renderSettings(); } if (isShown('mRoom')) renderRoom(); break;
     case 'start':
@@ -8092,6 +8097,7 @@ function netClientStart(d) {
   NET.lastSend = NET.lastSync = performance.now();
   if (game.hns) hnsStartRound();
   if (d.resume) { show('hud'); game.state = 'playing'; toast('📶 Rejoined the game'); return; }
+  try { au3dLogVisit('play'); } catch (e) {}
   flash('#ffffff'); SFX.vent();
   for (const p of game.players) addBeam(scene, pos(p).x, pos(p).z, null);
   showReveal();
@@ -12793,11 +12799,41 @@ try {
   });
 } catch (e) {}
 
+
+function au3dVisitorId() {
+  try {
+    let id = STORE.getItem('au3d_vid');
+    if (!id || String(id).length < 8) {
+      id = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 14));
+      STORE.setItem('au3d_vid', id);
+    }
+    return String(id).slice(0, 64);
+  } catch (e) { return null; }
+}
+function au3dVisitName() {
+  try {
+    const a = typeof curAcc === 'function' ? curAcc() : null;
+    const n = (a && a.username) || (game.profile && game.profile.name) || '';
+    const s = String(n).trim().slice(0, 16);
+    return s || null;
+  } catch (e) { return null; }
+}
+function au3dLogVisit(kind) {
+  try {
+    const vid = au3dVisitorId();
+    if (!vid) return;
+    const url = String(window.AU3D_SB_URL || SB_URL).replace(/\/+$/, '') + '/rest/v1/rpc/log_visit';
+    const key = window.AU3D_SB_KEY || SB_KEY;
+    const body = JSON.stringify({ p_visitor_id: vid, p_kind: String(kind || ''), p_name: au3dVisitName(), p_ua: (typeof navigator !== 'undefined' ? String(navigator.userAgent || '').slice(0, 180) : null) });
+    const p = fetch(url, { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: body, keepalive: true, cache: 'no-store' });
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+}
 buildMap();
 roomLights.forEach(l => { l.userData.base = l.color.clone(); }); hemi.userData.base = hemi.color.clone(); envify(scene, 0.4);
 buildMenuScene();
 applyQuality();
-initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); try { initUI24(); } catch (e) {} try { initLdb26(); } catch (e) { console.warn('ldb26', e); } try { initS27(); } catch (e) { console.warn('s27', e); } goMenu('mLogin');
+initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { au3dLogVisit('visit'); } catch (e) {} try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); try { initUI24(); } catch (e) {} try { initLdb26(); } catch (e) { console.warn('ldb26', e); } try { initS27(); } catch (e) { console.warn('s27', e); } goMenu('mLogin');
 show('loading', false);
 loop();
 </script>
