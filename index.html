@@ -1299,6 +1299,9 @@ var I={
  zombie: svg('<path d="M10 42 V22 a14 14 0 0 1 28 0 V42 Z" fill="#7cd34a" '+S+'/><rect x="20" y="15" width="18" height="10" rx="5" fill="#d8ff8a" '+S+' stroke-width="2.5"/><path d="M14 33 l4 -3 l3 3 l4 -3 l3 3" fill="none" stroke="'+O+'" stroke-width="2.5" stroke-linecap="round"/><path d="M38 30 h5 v6 h-5" fill="#7cd34a" '+S+' stroke-width="2.5"/>'),
  freeplay: svg('<rect x="5" y="14" width="38" height="22" rx="11" fill="#c9d1e3" '+S+'/><path d="M14 21 v8 M10 25 h8" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="22" r="2.5" fill="#ff4a4a"/><circle cx="37" cy="27" r="2.5" fill="#2ee06f"/>'),
  single: svg('<path d="M14 42 V22 a10 10 0 0 1 20 0 V42 Z" fill="#ff4a4a" '+S+'/><rect x="21" y="18" width="16" height="9" rx="4.5" fill="#bfe9ff" '+S+' stroke-width="2.5"/><path d="M34 28 h5 v9 h-5" fill="#c43" '+S+' stroke-width="2.5"/>'),
+ sns: svg('<path d="M5 41 V22 a9 9 0 0 1 18 0 V41 Z" fill="#ff4a4a" '+S+'/><rect x="11" y="18" width="13" height="8" rx="4" fill="#bfe9ff" '+S+' stroke-width="2.5"/><path d="M25 41 V28 a8 8 0 0 1 16 0 V41 Z" fill="#8a4ee0" '+S+'/><rect x="30" y="25" width="11" height="6" rx="3" fill="#e8d6ff" '+S+' stroke-width="2.5"/><path d="M12 8 H34 M30 4 L34 8 L30 12" fill="none" stroke="'+O+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8 H34 M30 4 L34 8 L30 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
+ vns: svg('<path d="M9 40 c-2 -9 12 -6 14 -14 c2 -8 -11 -7 -7 -15 c3 -5 13 -4 17 2" fill="none" stroke="'+O+'" stroke-width="11" stroke-linecap="round"/><path d="M9 40 c-2 -9 12 -6 14 -14 c2 -8 -11 -7 -7 -15 c3 -5 13 -4 17 2" fill="none" stroke="#3fe0b8" stroke-width="6" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="#fff" '+S+' stroke-width="2"/><path d="M40 12 l5 2 M40 12 l4 4" stroke="#ff4a4a" stroke-width="2.5" stroke-linecap="round"/>'),
+ roulette: svg('<circle cx="24" cy="26" r="18" fill="#ffd23f" '+S+'/><path d="M24 8 V44 M6 26 H42 M11.3 13.3 L36.7 38.7 M36.7 13.3 L11.3 38.7" stroke="'+O+'" stroke-width="2"/><circle cx="24" cy="26" r="5.5" fill="#e2433f" '+S+' stroke-width="2.5"/><path d="M24 2 l-5 8 h10 z" fill="#fff" '+S+' stroke-width="2.5"/>'),
  online: svg('<circle cx="24" cy="24" r="19" fill="#22b8ff" '+S+'/><path d="M5 24 h38 M24 5 c-8 8 -8 30 0 38 M24 5 c8 8 8 30 0 38" fill="none" stroke="'+O+'" stroke-width="2.5"/>'),
  close: svg('<path d="M12 12 L36 36 M36 12 L12 36" stroke="'+O+'" stroke-width="9" stroke-linecap="round"/><path d="M12 12 L36 36 M36 12 L12 36" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>'),
  back: svg('<path d="M28 8 L12 24 L28 40" fill="none" stroke="'+O+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 8 L12 24 L28 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -1306,7 +1309,7 @@ var I={
 /* map: game element id -> icon key */
 var MAP={aUse:'use',aKill:'kill',aReport:'report',aSab:'sab',aVent:'vent',aShift:'shift',aTrack:'track',aVanish:'vanish',aProtect:'protect',aVitals:'vitals',aPing:'ping',
  pauseBtn:'pause',staffHudBtn:'panel',staffBtn:'panel',mapBtn:'map',phoBtn:'photo',fpvBtn:'fpv',emoteBtn:'emote',sabTop:'sab',impBtn:'impchat',qcBtn:'quickchat',
- bPlay:'play',bSet17:'settings',bModeNormal:'single',bModeHns:'hns',bModeZmb:'zombie',bModeFp:'freeplay',bSingle:'single',bOnline:'online'};
+ bPlay:'play',bSet17:'settings',bModeNormal:'single',bModeHns:'hns',bModeZmb:'zombie',bModeFp:'freeplay',bModeSns:'sns',bModeVns:'vns',bModeRl:'roulette',bSingle:'single',bOnline:'online'};
 window.UIB_ICONS=I; window.UIB_MAP=MAP;
 I.killC=svg('<path d="M7 41 L13 35 L17 39 L11 45 Z" fill="#3a2a22" '+S+'/><path d="M12 33 L19 40" '+S+'/><path d="M15 37 L40 6 L42 9 C40 20 31 30 19 40 Z" fill="#e8ecf4" '+S+'/><path d="M22 31 L37 12" stroke="#ff4a4a" stroke-width="2.5" stroke-linecap="round"/>');
 I.ventC=svg('<rect x="5" y="11" width="38" height="28" rx="5" fill="#9aa3b5" '+S+'/><path d="M11 18 H37 M11 25 H37 M11 32 H37" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/><path d="M24 2 v7 M20 5 l4 -4 l4 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 46 v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>');
@@ -1342,6 +1345,37 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
 })();
 
 </script>
+<style id="v41css">
+.pcards #bModeNormal{order:1}.pcards #bModeHns{order:2}.pcards #bModeZmb{order:3}.pcards #bModeFp{order:4}.pcards .pbreak{order:5;flex-basis:100%;height:0;margin:-6px 0}.pcards .mnew{order:6}
+.pmode.mnew{width:min(150px,29vw);min-height:150px;padding:12px 6px}.pmode.mnew b{font-size:17px}.pmode.mnew .pms{font-size:11px}
+.pmode.msns{background:linear-gradient(160deg,#5a2fae,#1f1050)!important;border-color:#c9a2ff!important}
+.pmode.mvns{background:linear-gradient(160deg,#128a6e,#06382d)!important;border-color:#8ff0cf!important}
+.pmode.mrl{background:linear-gradient(160deg,#b57a12,#4a2e04)!important;border-color:#ffd983!important}
+@media (max-width:520px){.pmode.mnew{width:29vw;min-height:128px}.pmode.mnew b{font-size:14px}.pmode.mnew .pms{font-size:10px}.pcards{gap:8px}}
+.modesw{flex-wrap:wrap}.modesw button{flex:1 1 30%;padding:10px 4px;font-size:13px}
+.modesw button[data-m="sns"].on{background:#6a37c8}.modesw button[data-m="vns"].on{background:#14917a}.modesw button[data-m="roulette"].on{background:#b07a10}.modesw button[data-m="zmb"].on{background:#2f7d22}
+#svTag{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:11;padding:3px 12px;border-radius:999px;background:#120a2ad9;border:2px solid #b05cff;font-weight:900;font-size:12px;letter-spacing:.5px;pointer-events:none;white-space:nowrap;color:#fff}
+#svChip{position:fixed;left:50%;top:36%;transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:16px;background:#0a2a44ee;border:3px solid #9fe7ff;font-weight:900;font-size:17px;pointer-events:none;text-align:center;color:#e8fbff;box-shadow:0 0 24px #9fe7ff88;max-width:88vw}
+#svRules{position:fixed;left:50%;top:9%;transform:translateX(-50%);z-index:45;width:min(430px,92vw);box-sizing:border-box;padding:14px 16px;border-radius:18px;background:#120a2af2;border:3px solid #b05cff;color:#fff;box-shadow:0 10px 40px #000a;text-align:left}
+#svRules.vns{border-color:#3fe0b8;background:#06241ff2}
+#svRules .svrh{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:900;letter-spacing:1px;margin-bottom:6px}#svRules .svrh span{font-size:30px}
+#svRules ul{margin:6px 0 10px;padding-left:20px;font-size:14px;line-height:1.35}#svRules li{margin:3px 0}#svRules li b{color:#ffe27a}
+#svRules .svrm{font-size:13px;opacity:.9;margin:4px 0 8px}
+@media (max-width:520px){#svRules{top:5%;padding:10px 12px}#svRules ul{font-size:13px}#svChip{top:35%;font-size:15px}}
+#rlWheel{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#2a1a55f2,#05030cf7);text-align:center;color:#fff}
+#rlWheel .rlbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+#rlWheel .rlT{font-size:26px;font-weight:900;letter-spacing:4px;color:#ffd23f;text-shadow:0 0 18px #ffb300aa}
+#rlWheel .rlwr{--rd:min(66vw,300px);--rr:calc(var(--rd) * .36);position:relative;width:var(--rd);height:var(--rd)}
+#rlDisc{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 4px #0b0d1a,0 0 36px #ffd23f88,inset 0 0 22px #0008;will-change:transform}
+#rlDisc .rls{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;font-size:28px;line-height:34px;text-align:center;transform:rotate(var(--a)) translateY(calc(var(--rr) * -1));filter:drop-shadow(0 2px 3px #0009)}
+#rlWheel .rlhub{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd23f 55%,#b87a00);border:4px solid #0b0d1a;z-index:2}
+#rlWheel .rlpt{position:absolute;left:50%;top:-18px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:30px solid #ff3b3b;filter:drop-shadow(0 2px 2px #000a);z-index:3}
+#rlRes{min-height:64px;font-size:26px;font-weight:900;letter-spacing:2px}#rlRes small{display:block;font-size:14px;font-weight:700;letter-spacing:0;opacity:.85;margin-top:4px}
+#rlRes.pop{animation:rlPop .45s ease-out}
+@keyframes rlPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pubFChips{flex-wrap:wrap;overflow-x:visible}
+.rlTog{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+</style>
 </head>
 <body>
 <noscript><h1>Among Us 3D Free</h1><p>Play Among Us 3D free online in your browser on phone or PC. Enable JavaScript to play.</p></noscript>
@@ -1633,7 +1667,7 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
     <div style="text-align:center;margin-top:14px"><button class="btn sm" data-go="mMain">◀ BACK</button></div></div></div>
   <div id="mPlay" class="panel hidden"><div class="card playcard"><h2 id="playH">PLAY</h2>
     <div id="playStep1"><div class="psub">Choose a mode</div>
-    <div class="pcards"><button type="button" class="pmode mnormal" id="bModeNormal"><span class="pmi">🚀</span><b>NORMAL</b><span class="pms">Find the Impostor</span></button><button type="button" class="pmode mzmb" id="bModeZmb"><span class="pmi">🧟</span><b>ZOMBIE</b><span class="pms">Survive the infection</span></button><button type="button" class="pmode mfp" id="bModeFp"><span class="pmi">🧪</span><b>FREEPLAY</b><span class="pms">Practice alone</span></button><button type="button" class="pmode mhns" id="bModeHns"><span class="pmi">🙈</span><b>HIDE AND SEEK</b><span class="pms">Hide from the Seeker</span></button></div>
+    <div class="pcards"><button type="button" class="pmode mnormal" id="bModeNormal"><span class="pmi">🚀</span><b>NORMAL</b><span class="pms">Find the Impostor</span></button><button type="button" class="pmode mzmb" id="bModeZmb"><span class="pmi">🧟</span><b>ZOMBIE</b><span class="pms">Survive the infection</span></button><div class="pbreak"></div><button type="button" class="pmode mnew msns" id="bModeSns"><span class="pmi">🎭</span><b>SNS</b><span class="pms">Shift and Seek</span></button><button type="button" class="pmode mnew mvns" id="bModeVns"><span class="pmi">🐍</span><b>VNS</b><span class="pms">Viper and Seek</span></button><button type="button" class="pmode mnew mrl" id="bModeRl"><span class="pmi">🎡</span><b>ROULETTE</b><span class="pms">Random mode</span></button><button type="button" class="pmode mfp" id="bModeFp"><span class="pmi">🧪</span><b>FREEPLAY</b><span class="pms">Practice alone</span></button><button type="button" class="pmode mhns" id="bModeHns"><span class="pmi">🙈</span><b>HIDE AND SEEK</b><span class="pms">Hide from the Seeker</span></button></div>
     <button class="btn sm" data-go="mMain">◀ BACK</button></div>
     <div id="playStep2" class="hidden"><div class="psub" id="playModeLine"></div>
     <div class="pcards"><button type="button" class="pmode" id="bSingle"><span class="pmi">🤖</span><b>SINGLE PLAYER</b><span class="pms">Play with bots</span></button><button type="button" class="pmode on" id="bOnline"><span class="pmi">🌐</span><b>ONLINE</b><span class="pms">Play with friends</span></button></div>
@@ -1803,6 +1837,10 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
  <div class="ssec"><h3>🫥 Invisibility</h3><button type="button" class="tog wide" id="hpInvis">🫥 Invisible <i>OFF</i></button></div>
  <div class="snote" id="hpNote"></div>
 </div></div>
+<div id="svTag" class="hidden"></div>
+<div id="svChip" class="hidden"></div>
+<div id="svRules" class="hidden"><div class="svrh"><span id="svrIc">🎭</span><b id="svrT">SHIFT AND SEEK</b></div><div class="svrm" id="svrM"></div><ul id="svrL"></ul><button type="button" class="btn sm green" id="svrOk">GOT IT</button></div>
+<div id="rlWheel" class="hidden"><div class="rlbox"><div class="rlT">🎡 ROULETTE</div><div class="rlwr"><div class="rlpt"></div><div id="rlDisc"></div><div class="rlhub"></div></div><div id="rlRes"></div></div></div>
 <div id="s17Set" class="ov hidden"><div class="card"><button type="button" id="s17X" aria-label="Close">✕</button><h2>⚙️ SETTINGS</h2><div id="s17Body"></div></div></div>
 <div id="st17" class="ov hidden"><div class="card"><button type="button" id="st17X" aria-label="Close">✕</button><h2>📊 PROFILE</h2><div id="st17Body"></div><div style="text-align:center;margin-top:10px"><button type="button" class="btn green sm" id="st17Share">🖼️ SHARE CARD</button></div></div></div>
 <div id="tut17" class="ov hidden"><div class="card"><div id="tut17Body"></div></div></div>
@@ -4355,7 +4393,7 @@ function newGame() {
   admReset(); const admRole = admTakeRole() || nrTakeMe(); game._admRole = admRole; game._nrSubs = null; clearFxList(); closePicker(); clearEmotes(); resetSabState(); setupWinter(); sbApply();
   const admBotsDelta = isAdmin() ? ADMQ.bots : 0; admApplyQueue();
   clearWorld(); nextId = 0;
-  const HN = game.lobbySettings.mode === 'hns'; game.hns = HN ? hnsNewState() : null; game.zmb = !HN && game.lobbySettings.mode === 'zmb' && !game.freeplay ? zmbNewState() : null;
+  const MD = rlResolve(), HN = MD === 'hns'; game.hns = HN ? hnsNewState() : null; game.zmb = !HN && MD === 'zmb' && !game.freeplay ? zmbNewState() : null; game.sv = SV_MODE(MD) && !game.freeplay ? MD : null; svReset();
   const S = game.settings, P = game.profile; if (progEnforce(P)) saveProfile();
   const me = createPlayer(P.color, P.name, 'local', P.hat, P.outfit, P.pet);
   game.players.push(me); game.player = me; setRankSprite(me, myRank()); applyX(me, myX());
@@ -4397,6 +4435,7 @@ function newGame() {
   try { au3dLogVisit('play'); } catch (e) {}
 }
 function showReveal() {
+  if (game.rl && !game.rl.done) return rlWheel();
   if (game.hns) return hnsReveal();
   const me = game.player, S = game.settings;
   game.state = 'reveal';
@@ -4406,11 +4445,11 @@ function showReveal() {
     ${rd ? `<div class="rteamline" style="color:${teamCol}">${imp ? 'IMPOSTOR' : 'CREWMATE'} ROLE</div>` : ''}
     <div class="s">${rd ? `<b style="color:${rd.col}">${rd.desc}</b><br>` : ''}${baseS}${!imp ? (rd ? '' : ' Finish your tasks!') : ''}</div>
     <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center">${(imp ? game.players.filter(p => p.role === 'impostor') : game.players).map(p => `<div style="text-align:center">${crewArt(p, p === me ? 110 : 60)}${imp || p === me ? `<div>${roleBadge(p)}</div>` : ''}</div>`).join('')}</div>`;
-  show('reveal'); show('hud');
+  show('reveal'); show('hud'); try { svEnsureHud(); } catch (e) {}
   $('reveal').classList.remove('fburst'); if (hasFounderSet(me)) { void $('reveal').offsetWidth; $('reveal').classList.add('fburst'); }
   for (const p of game.players) if (hasFounderSet(p)) founderBurst(p);
   try { ldbMatchReset(); } catch (e) {} try { s27Reset(); } catch (e) {} try { s28Reveal(me); } catch (e) { imp ? SFX.lose() : SFX.win(); }
-  revealTimer = setTimeout(() => { if (game.state === 'reveal') { show('reveal', false); game.state = 'playing'; toast(me.sub === 'engineer' ? (TOUCH ? 'Engineer: tap VENT near a vent to use it!' : 'Engineer: press V near a vent to use it!') : me.sub === 'scientist' ? (TOUCH ? 'Scientist: tap VITALS to check who is alive!' : 'Scientist: press C to check the vitals!') : me.sub === 'viper' ? (TOUCH ? 'Viper: your victims dissolve! Use KILL, VENT, SABOTAGE' : 'Viper: your victims dissolve! Q kill, V vent, R sabotage') : imp ? (TOUCH ? 'Use KILL, VENT and SABOTAGE buttons!' : 'Q to kill, V to vent, R to sabotage!') : (TOUCH ? 'Go to the yellow markers and tap USE!' : 'Go to the yellow markers and press E!'), 3500); } }, 3000);
+  revealTimer = setTimeout(() => { if (game.state === 'reveal') { show('reveal', false); game.state = 'playing'; try { svEnsureHud(); } catch (e) {} toast(game.sv ? (imp ? (game.sv === 'sns' ? 'Shift into your victim, then kill them!' : 'Every kill freezes you until the body dissolves!') : 'Finish your tasks. No meetings in this mode!') : me.sub === 'engineer' ? (TOUCH ? 'Engineer: tap VENT near a vent to use it!' : 'Engineer: press V near a vent to use it!') : me.sub === 'scientist' ? (TOUCH ? 'Scientist: tap VITALS to check who is alive!' : 'Scientist: press C to check the vitals!') : me.sub === 'viper' ? (TOUCH ? 'Viper: your victims dissolve! Use KILL, VENT, SABOTAGE' : 'Viper: your victims dissolve! Q kill, V vent, R sabotage') : imp ? (TOUCH ? 'Use KILL, VENT and SABOTAGE buttons!' : 'Q to kill, V to vent, R to sabotage!') : (TOUCH ? 'Go to the yellow markers and tap USE!' : 'Go to the yellow markers and press E!'), 3500); } }, 3000);
 }
 
 /* ============ HUD, minimap & full map ============ */
@@ -4421,14 +4460,14 @@ function buildTaskList() {
   $('roleTag').innerHTML = rdf && me.alive ? `<span style="color:${rdf.col}">${rdf.icon} ${rdf.name.toUpperCase()} ${imp ? '(Impostor)' : '(Crewmate)'} — ${rdf.short}</span>` : imp ? '<span style="color:#ff4b4b">🔪 IMPOSTOR — Sabotage and kill everyone</span>' : (me.alive ? '<span style="color:#4ee6ff">👨‍🚀 CREWMATE</span>' : '<span style="color:#aaa">👻 GHOST — Keep doing your tasks</span>');
   $('taskList').innerHTML = (imp ? '<div style="color:#f88;font-size:12px">Fake tasks:</div>' : '') +
     me.tasks.map(t => `<div class="${t.done ? 'done' : ''}">${rn(t.st.room)}: ${t.st.name}${t.st.visual ? ' 👁' : ''}</div>`).join('');
-  ['aKill', 'aVent', 'aSab'].forEach(id => show(id, imp));
+  ['aKill', 'aVent', 'aSab'].forEach(id => show(id, imp && !(game.sv && id === 'aVent')));
   if (me.sub === 'engineer') show('aVent', me.alive);
   try { uibVentFor(me); } catch (e) {}
   try { uibKillFor(); } catch (e) {}
   show('aVitals', me.sub === 'scientist' && me.alive);
   rolesV15Hud(me); show('aShift', me.sub === 'shapeshifter' && me.alive); show('aProtect', me.sub === 'angel' && !me.alive && me.role === 'crew');
   show('aPing', imp && game.players.some(p => p.isBot && p.role === 'impostor'));
-  show('aReport', !game.hns);
+  show('aReport', !game.hns && !game.sv);
   if (game.hns) hnsTaskList(me);
 }
 function drawMap(ctx, W, H, big) {
@@ -4507,11 +4546,11 @@ function updateHUD() {
 
 /* ============ Core actions (by player id: ready for networking) ============ */
 const A = game.actions;
-A.kill = (killerId, victimId) => { if (game.zmb) return false; const k = byId(killerId), v = byId(victimId); if (game.hns && (hnsFrozen(k) || hnsHidden(v))) return false; if (phInvis(k)) return false; if (k && v && k.alive && v.alive && k.role === 'impostor' && v.role === 'crew') { if (isShielded(v)) { blockKill(k, v); return false; } kill(k, v); return true; } return false; };
-A.report = (playerId, victimId) => { if (game.hns || game.zmb) return false; const p = byId(playerId), b = game.bodies.find(b => b.victim.id === victimId); if (p && isPracticeDummy(p)) return false; if (p && b && p.alive) { startMeeting({ type: 'report', caller: p, body: b }); return true; } return false; };
-A.emergency = playerId => { if (game.hns || game.zmb) return false; const p = byId(playerId); if (p && isPracticeDummy(p)) return false; const left = p && p.emLeft != null ? p.emLeft : game.emergencyLeft; if (!p || !p.alive || left <= 0 || game.sabotage.type) return false; if (p.emLeft != null) p.emLeft--; else game.emergencyLeft--; if (p === game.player) game.emergencyLeft = p.emLeft != null ? p.emLeft : game.emergencyLeft; startMeeting({ type: 'emergency', caller: p }); return true; };
+A.kill = (killerId, victimId) => { if (game.zmb) return false; const k = byId(killerId), v = byId(victimId); if (game.sv && !svKillOK(k, v)) return false; if (game.hns && (hnsFrozen(k) || hnsHidden(v))) return false; if (phInvis(k)) return false; if (k && v && k.alive && v.alive && k.role === 'impostor' && v.role === 'crew') { if (isShielded(v)) { blockKill(k, v); return false; } kill(k, v); return true; } return false; };
+A.report = (playerId, victimId) => { if (game.hns || game.zmb || game.sv) return false; const p = byId(playerId), b = game.bodies.find(b => b.victim.id === victimId); if (p && isPracticeDummy(p)) return false; if (p && b && p.alive) { startMeeting({ type: 'report', caller: p, body: b }); return true; } return false; };
+A.emergency = playerId => { if (game.hns || game.zmb || game.sv) return false; const p = byId(playerId); if (p && isPracticeDummy(p)) return false; const left = p && p.emLeft != null ? p.emLeft : game.emergencyLeft; if (!p || !p.alive || left <= 0 || game.sabotage.type) return false; if (p.emLeft != null) p.emLeft--; else game.emergencyLeft--; if (p === game.player) game.emergencyLeft = p.emLeft != null ? p.emLeft : game.emergencyLeft; startMeeting({ type: 'emergency', caller: p }); return true; };
 A.vote = (playerId, target) => castVote(byId(playerId), target);
-A.sabotage = (playerId, type) => { if (game.hns || game.zmb) return false; const p = byId(playerId); if (!p || p.role !== 'impostor' || game.sabotage.type) return false; startSabotage(type, p); return true; };
+A.sabotage = (playerId, type) => { if (game.hns || game.zmb || (game.sv && type !== 'comms')) return false; const p = byId(playerId); if (!p || p.role !== 'impostor' || game.sabotage.type) return false; startSabotage(type, p); return true; };
 A.fixSabotage = playerId => fixSabotage(byId(playerId));
 A.completeTask = (playerId, stationId) => { const p = byId(playerId); const t = p && p.tasks.find(t => t.st.id === stationId && !t.done); if (!t) return false; t.done = true; if (game.zmb) zmbOnTask(p); if (p === game.player) { accStat('tasks'); progOnTask(); if (p.sub === 'scientist' && game.cooldowns) game.cooldowns.vitals = 0; } if (p.role === 'crew') game.doneTasks++; if (game.hns && p.role === 'crew') hnsTaskDone(p, t.st); if (p === game.player) buildTaskList(); checkWin(); return true; };
 A.vent = (playerId, ventIdx) => { const p = byId(playerId), v = VENTS[ventIdx]; if (!p || !v) return false; rpEvent('vent', p); openLid(v); p.mesh.position.set(v.x, 0, v.z + 0.9); witnessVent(p, v); return true; };
@@ -4522,7 +4561,7 @@ function findUsable() {
   if (me.role === 'crew' && !(game.hns && (game.hns.final || (!me.alive && !game.lobbySettings.hsGhostTasks)))) for (const t of me.tasks) if (!t.done && pdist(p, t.st) < ur) return { type: 'task', task: t };
   if (camsDeskOK(me, p, ur)) return { type: 'cams' };
   { const c17 = con17Usable(me, p, ur); if (c17) return c17; }
-  if (me.alive && game.emergencyLeft > 0 && !game.hns && pdist(p, BUTTON_POS) < 3.0) return { type: 'button' };
+  if (me.alive && game.emergencyLeft > 0 && !game.hns && !game.sv && pdist(p, BUTTON_POS) < 3.0) return { type: 'button' };
   return null;
 }
 function findBody() {
@@ -4533,6 +4572,7 @@ function findBody() {
 }
 function findVictim() {
   const me = game.player; let best = null, bd = game.settings.killRange;
+  if (game.sv === 'sns' && me.disg != null) { const t = byId(me.disg); if (t && t.alive && t.role === 'crew' && pdist(pos(me), pos(t)) < bd) return t; }
   for (const p of aliveCrew()) { if (game.hns && hnsHidden(p)) continue; const d = pdist(pos(me), pos(p)); if (d < bd) { bd = d; best = p; } }
   return best;
 }
@@ -4554,6 +4594,7 @@ function doKill() {
   if (game.hns) return hnsDoKill();
   const me = game.player; if (me.role !== 'impostor' || !me.alive || game.inVent) return;
   if (phInvis(me)) { toast("👻 You can't kill while invisible"); return; }
+  if (game.sv && svFrozen(me)) { toast('🧊 You are frozen!'); return; }
   if (!game.settings.noCooldown && game.cooldowns.kill > 0) return;
   const v = findVictim(); if (!v) return;
   game.cooldowns.kill = game.settings.killCooldown;
@@ -4567,6 +4608,7 @@ const ventIdx = v => VENTS.indexOf(v);
 function openLid(v, amt = 1) { if (!v) return; if (v.open < 0.25 && amt >= 0.8) { PFX.emit('smoke', v.x, 0.25, v.z, 12, { spread: 0.45 }); PFX.emit('dust', v.x, 0.1, v.z, 6, { spread: 0.5 }); } v.open = Math.max(v.open, amt); }
 function doVent() {
   if (game.hns) return hnsDoVent();
+  if (game.sv) return;
   if (phInvis(game.player) && !game.vent) { toast("👻 You can't vent while invisible"); return; }
   const me = game.player; if (!(me.role === 'impostor' || engVentAllowed(me)) || !me.alive || ui.modal) return;
   if (game.vent) { if (game.vent.phase === 'inside') ventExit(); return; }
@@ -4661,7 +4703,7 @@ function kill(killer, victim) {
   const body = { victim, mesh: bm, pos: new THREE.Vector3(vp.x, 0, vp.z), room: roomAt(vp.x, vp.z), time: game.time, killer };
   victim.deathT = game.time; victim.deathRoom = body.room;
   if (killer === game.player || victim === game.player) fpvHold(2.6);
-  if (killer.sub === 'viper') body.dissolveAt = game.time + game.lobbySettings.vipDissolve;
+  if (killer.sub === 'viper' || game.sv === 'vns') body.dissolveAt = game.time + (game.sv === 'vns' ? game.lobbySettings.vnsDissolve : game.lobbySettings.vipDissolve);
   game.bodies.push(body); if (game.hns) hnsOnCatch(killer, victim, vp); rpKill(victim, killer);
   if (NET.host) netEvent({ t: 'kill', k: killer.id, v: victim.id, x: r2(vp.x), z: r2(vp.z), di: body.dissolveAt != null ? r2(body.dissolveAt - game.time) : null });
   try { noiseOnKill(victim, vp); } catch (e) { console.warn('noise', e); }
@@ -4672,7 +4714,7 @@ function kill(killer, victim) {
   const sk = shownAs(killer) !== victim ? shownAs(killer) : killer;
   const stackIds = game._stackKill ? alivePlayers().filter(o => o !== victim && pdist(pos(o), vp) < 2.8).map(o => o.id) : null;
   for (const b of game.players) {
-    if (!b.isBot || !b.alive || b.role !== 'crew' || b === victim || isPracticeDummy(b)) continue;
+    if (!b.isBot || !b.alive || b.role !== 'crew' || b === victim || isPracticeDummy(b) || game.sv) continue;
     const d = pdist(pos(b), vp);
     if (stackIds && stackIds.includes(b.id)) { for (const id of stackIds) if (id !== b.id) { b.sus[id] += 3; setReason(b, id, 'stack'); } b.mem.reason._stack = stackIds.filter(id => id !== b.id); b.ai.reportBody = body; b.ai.reportDelay = rand(0.4, 1); continue; }
     if (!invK && (b.mem ? canSee(b, vp, 11) : d < wr)) { b.sus[sk.id] = Math.max(b.sus[sk.id], 0) + 14; b.cleared.delete(sk.id); b.ai.witnessed = sk.id; if (b.mem) setReason(b, sk.id, 'kill', true); b.ai.reportBody = body; b.ai.reportDelay = rand(0.8, 2); }
@@ -4686,8 +4728,8 @@ function kill(killer, victim) {
     setGhostLook(victim, true);
   }
   if (killer === game.player && killer.role === 'impostor') { accStat('kills'); progOnKill(victim); }
-  if (killer === game.player) { flash('#900'); if (body.dissolveAt) toast(`🐍 The body will dissolve in ${game.lobbySettings.vipDissolve}s`); }
-  game.lastKillT = game.time;
+  if (killer === game.player) { flash('#900'); if (body.dissolveAt) toast(`🐍 The body will dissolve in ${Math.round(body.dissolveAt - game.time)}s`); }
+  game.lastKillT = game.time; if (game.sv) svAfterKill(killer, victim, body);
   if (killer === game.player && game.state === 'playing') onPlayerKill(victim);
   refreshTags(); refreshVisibility(); buildTaskList();
   checkWin();
@@ -4974,6 +5016,7 @@ function updateBot(b, dt) {
   if (isPracticeDummy(b)) { if (b.ai) { b.ai.wantMeeting = false; b.ai.reportBody = null; } animate(b, false, dt); return; }
   if (game.hns) return hnsBot(b, dt);
   if (game.zmb) return zmbBot(b, dt);
+  if (game.sv) { if (svFrozen(b)) { animate(b, false, dt); return; } if (b.role === 'impostor') return svBotImp(b, dt); }
   const ai = b.ai;
   if (b.ejected || (!b.alive && b.role === 'impostor')) return;
   if (b.sub === 'shapeshifter' || b.sub === 'angel') botRoleThink(b, dt);
@@ -5007,7 +5050,7 @@ function botsScan(dt) {
   for (const b of game.players) {
     if (!b.isBot || !b.alive || b.role !== 'crew') continue;
     if (b.ai.shockUntil && game.time < b.ai.shockUntil) continue;   // frozen for a moment (double kill victim)
-    for (const body of game.bodies) if (b.mem ? canSee(b, body.pos, 7) : pdist(pos(b), body.pos) < (lights ? 3.5 : 7)) { A.report(b.id, body.victim.id); return; }
+    for (const body of game.bodies) if (!game.sv && (b.mem ? canSee(b, body.pos, 7) : pdist(pos(b), body.pos) < (lights ? 3.5 : 7))) { A.report(b.id, body.victim.id); return; }
   }
   // visual tasks clear suspicion for witnesses
   for (const s of STATIONS) {
@@ -5054,7 +5097,7 @@ function moveEntity(p, dx, dz) {
 }
 function updatePlayer(dt) {
   const me = game.player;
-  if (ui.modal || game.inVent || isShown('mapOv') || (game.hns && hnsFrozen(me) && !ADM.noclip)) { animate(me, false, dt); return; }
+  if (ui.modal || game.inVent || isShown('mapOv') || (game.hns && hnsFrozen(me) && !ADM.noclip) || (game.sv && svFrozen(me))) { animate(me, false, dt); return; }
   let fx = 0, fz = 0;
   if (keys.has('KeyW') || keys.has('ArrowUp')) fz += 1;
   if (keys.has('KeyS') || keys.has('ArrowDown')) fz -= 1;
@@ -6022,6 +6065,7 @@ function checkWin() {
   if (NET.client) return false;   // online: only the host decides who wins
   if (game.state === 'over' || game.state === 'menu') return true;
   if (game.state === 'eject' || game.state === 'meeting') return false;
+  if (game.sv) { if (!aliveCrew().length) { endGame('impostor', 'Every crewmate was eliminated!'); return true; } if (game.totalTasks > 0 && game.doneTasks >= game.totalTasks) { endGame('crew', 'All tasks completed!'); return true; } return false; }
   if (game.hns) { if (!aliveCrew().length) { endGame('impostor', 'Everyone was caught!'); return true; } if (!aliveImps().length) { endGame('crew', 'The Seeker is gone!'); return true; } return false; }
   const imps = aliveImps().length, crew = aliveCrew().length;
   let w = null, reason = '';
@@ -6210,6 +6254,7 @@ function assignRoles() {
   const L = game.lobbySettings, me = game.player, AR = game._admRole, forced = AR ? AR.sub || 'none' : game.settings.forceSub;
   for (const p of game.players) p.sub = null;
   if (game.hns) { for (const p of game.players) { p.engCd = game.time + 99999; p.sciNext = game.time + 99999; p.deathT = null; p.deathRoom = null; } return; }
+  if (game.sv) { for (const p of game.players) { p.sub = p.role === 'impostor' ? (game.sv === 'sns' ? 'shapeshifter' : 'viper') : null; p.shfReady = 0; p.frzUntil = 0; p.engCd = game.time + 99999; p.sciNext = game.time + 99999; p.deathT = null; p.deathRoom = null; } return; }
   if (forced && ROLE_DEFS[forced] && ROLE_DEFS[forced].team === me.role) me.sub = forced;
   const NF = game._nrSubs || []; for (const [p, R] of NF) p.sub = R.sub && ROLE_DEFS[R.sub] ? R.sub : null;   // v39: roles picked for other players
   for (const [id, d] of Object.entries(ROLE_DEFS)) {
@@ -6253,16 +6298,16 @@ function shiftSmoke(p) {
 function applyShift(p, t) {
   if (!p || !t || p === t || p.disg != null) return false;
   const L = game.lobbySettings;
-  p.disg = t.id; p.disgUntil = game.time + L.shfDur; v11s('shift'); if (p.pet0 == null) p.pet0 = p.pet || 'none';
+  p.disg = t.id; p.disgUntil = game.time + svShfDur(); v11s('shift'); if (p.pet0 == null) p.pet0 = p.pet || 'none';
   shiftSmoke(p); setLook(p, t.hex, t.hat, t.outfit, t.pet0 != null ? t.pet0 : t.pet || 'none');
   if (p.rankSpr) p.rankSpr.visible = false;
   refreshTags();
-  if (p === game.player) { toast(`🎭 You look like ${t.name} for ${L.shfDur}s`); closePicker(); }
+  if (p === game.player) { toast(`🎭 You look like ${t.name} for ${svShfDur()}s`); closePicker(); }
   return true;
 }
 function clearShift(p, quiet) {
   if (!p || p.disg == null) return;
-  p.disg = null; p.disgUntil = 0; p.shfReady = game.time + (game.settings.noCooldown ? 0 : game.lobbySettings.shfCd);
+  p.disg = null; p.disgUntil = 0; p.shfReady = game.time + (game.settings.noCooldown ? 0 : svShfCd());
   if (!quiet && game.state === 'playing') shiftSmoke(p);
   setLook(p, p.hex, p.hat, p.outfit, p.pet0 != null ? p.pet0 : p.pet); p.pet0 = null;
   if (p.rankSpr) p.rankSpr.visible = true;
@@ -6271,7 +6316,7 @@ function clearShift(p, quiet) {
 }
 A.shift = (pid, tid) => {
   const p = byId(pid), t = byId(tid);
-  if (!p || !t || p === t || !p.alive || p.role !== 'impostor' || p.sub !== 'shapeshifter' || p.disg != null || game.state !== 'playing' || t.ejected) return false;
+  if (!p || !t || p === t || !p.alive || p.role !== 'impostor' || p.sub !== 'shapeshifter' || p.disg != null || game.state !== 'playing' || t.ejected || (game.sv === 'sns' && (!t.alive || t.role !== 'crew'))) return false;
   if (!game.settings.noCooldown && (p.shfReady || 0) > game.time) return false;
   applyShift(p, t); fxAll({ k: 'shift', p: p.id, tg: t.id }); return true;
 };
@@ -6314,10 +6359,10 @@ function closePicker() { pickMode = null; show('pickOv', false); }
 function openPicker(mode) {
   const me = game.player; if (!me || game.state !== 'playing') return;
   if (pickMode === mode && isShown('pickOv')) { closePicker(); return; }
-  const list = mode === 'shift' ? game.players.filter(p => p !== me && !p.ejected) : game.players.filter(p => p !== me && p.alive);
+  const list = mode === 'shift' ? game.players.filter(p => p !== me && !p.ejected && !(game.sv === 'sns' && (!p.alive || p.role !== 'crew'))) : game.players.filter(p => p !== me && p.alive);
   pickMode = mode;
   $('pickT').innerHTML = mode === 'shift' ? '🎭 Shapeshift into…' : '👼 Protect who?';
-  $('pickSub').textContent = mode === 'shift' ? `Look like them for ${game.lobbySettings.shfDur}s. Witnesses will blame them!` : `Shield them from one kill for ${game.lobbySettings.gaDur}s.`;
+  $('pickSub').textContent = mode === 'shift' ? (game.sv === 'sns' ? `Look like your victim for ${svShfDur()}s, then kill THEM. Any other kill freezes you ${game.lobbySettings.snsFreeze}s.` : `Look like them for ${game.lobbySettings.shfDur}s. Witnesses will blame them!`) : `Shield them from one kill for ${game.lobbySettings.gaDur}s.`;
   $('pickGrid').innerHTML = '';
   for (const p of list) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pick' + (p.alive ? '' : ' dead');
@@ -6652,7 +6697,7 @@ function drawO2Note(code) {
 const sabCdLeft = () => game.settings.noCooldown ? 0 : Math.max(0, (game.sabCdUntil || 0) - game.time);
 function resetSabState() { game.sabCdUntil = 15; game.doorSt = {}; sabOpenKey = null; drawO2Note(null); show('sabMap', false); }
 function sabPanelKeys() { const S = game.sabotage; if (!S || !S.type) return []; if (S.type === 'o2') return ['o2a', 'o2b'].filter(k => !(S.pads || {})[k]); return [S.type]; }
-A.sabotage = (playerId, type) => { if (game.hns || game.zmb) return false;
+A.sabotage = (playerId, type) => { if (game.hns || game.zmb || (game.sv && type !== 'comms')) return false;
   const p = byId(playerId); if (!p || p.role !== 'impostor' || game.state !== 'playing' || game.sabotage.type || !SAB_TYPES.includes(type) || sabCdLeft() > 0) return false;
   startSabotage(type, p); return true;
 };
@@ -6685,6 +6730,7 @@ A.o2Pad = (pid, key, code) => {
   return true;
 };
 A.doorClose = (pid, room) => {
+  if (game.sv) return false;
   const p = byId(pid); if (!p || p.role !== 'impostor' || game.state !== 'playing' || !doorRooms().includes(room) || roomDoorsClosed(room)) return false;
   if (!game.settings.noCooldown && doorState(room).cd > game.time) return false;
   return closeRoomDoors(room) > 0;
@@ -6842,8 +6888,8 @@ function buildSabMap() {
   const place = (el, x, z, dy, sz) => { const [px, py] = P(x, z); el.style.left = (ox + px - sz / 2) + 'px'; el.style.top = (oy + py - sz / 2 + dy) + 'px'; el.style.width = el.style.height = sz + 'px'; icons.appendChild(el); };
   for (const r of ROOMS) {
     const cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, sab = SAB_TYPES.find(t => SAB_DEFS[t].room === r.name), hasDoor = doorRooms().includes(r.name);
-    if (sab) { const b = document.createElement('button'); b.type = 'button'; b.className = 'smi sab' + (SAB_DEFS[sab].crit ? ' crit' : ''); b.dataset.sab = sab; b.innerHTML = `<span>${SAB_DEFS[sab].icon}</span><small>${SAB_DEFS[sab].name}</small><i class="smcd"></i>`; b.onclick = e => { e.stopPropagation(); doSabotage(sab); }; place(b, cx, cz, hasDoor ? -dsz * 0.62 : 0, big); }
-    if (hasDoor) { const b = document.createElement('button'); b.type = 'button'; b.className = 'smi door'; b.dataset.room = r.name; b.title = r.name + ' doors'; b.innerHTML = '<span>🚪</span><i class="smcd"></i>'; b.onclick = e => { e.stopPropagation(); doDoor(r.name); }; place(b, cx, cz, sab ? big * 0.62 : 0, dsz); }
+    if (sab && (!game.sv || sab === 'comms')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'smi sab' + (SAB_DEFS[sab].crit ? ' crit' : ''); b.dataset.sab = sab; b.innerHTML = `<span>${SAB_DEFS[sab].icon}</span><small>${SAB_DEFS[sab].name}</small><i class="smcd"></i>`; b.onclick = e => { e.stopPropagation(); doSabotage(sab); }; place(b, cx, cz, hasDoor ? -dsz * 0.62 : 0, big); }
+    if (hasDoor && !game.sv) { const b = document.createElement('button'); b.type = 'button'; b.className = 'smi door'; b.dataset.room = r.name; b.title = r.name + ' doors'; b.innerHTML = '<span>🚪</span><i class="smcd"></i>'; b.onclick = e => { e.stopPropagation(); doDoor(r.name); }; place(b, cx, cz, sab ? big * 0.62 : 0, dsz); }
   }
   updateSabMap();
 }
@@ -7435,7 +7481,7 @@ Object.assign(game.helpers, {
 /* ============ Lobby dropship (walk around, customize, game settings, start) ============ */
 const KILL_DIST = { short: 1.6, medium: 2.3, long: 3.1 };
 const HNS_DEFAULTS = { mode: 'classic', hsSeekers: 1, hsPick: 'random', hsTime: 5, hsFinal: 45, hsTaskCut: 5, hsFreeze: 10, hsSeekSpeed: 1.25, hsHideSpeed: 1, hsSeekVis: 0.5, hsHideVis: 1, hsKillCd: 5, hsVents: 3, hsVentStay: 3, hsDanger: true, hsShowLoc: true, hsShort: 3, hsLong: 1, hsGhostTasks: true, hsBots: 5, hsMap: 'skeld' };
-const LOBBY_DEFAULTS = { ...HNS_DEFAULTS, impostors: 1, confirmEjects: true, emergency: 1, discussion: 15, voting: 30, speed: 1, crewVision: 1, impVision: 1.5, killCd: 22.5, killDist: 'medium', tasks: 5, winter: false, fpMode: 'free', map: 'skeld', voice: true, botDiff: 'normal', zmCount: 1, zmSpeed: 1.2, zmTime: 120, ...ROLE_DEFAULTS };
+const LOBBY_DEFAULTS = { ...HNS_DEFAULTS, impostors: 1, confirmEjects: true, emergency: 1, discussion: 15, voting: 30, speed: 1, crewVision: 1, impVision: 1.5, killCd: 22.5, killDist: 'medium', tasks: 5, winter: false, fpMode: 'free', map: 'skeld', voice: true, botDiff: 'normal', zmCount: 1, zmSpeed: 1.2, zmTime: 120, snsFreeze: 10, snsDur: 30, snsCd: 5, vnsDissolve: 6, rlClassic: true, rlHns: true, rlZmb: true, rlSns: true, rlVns: true, ...ROLE_DEFAULTS };
 const MAP_DEF = { k: 'map', label: '🗺️ Map', opts: ['skeld', 'snow'], fmt: v => (v === 'snow' ? '❄️ Snow Base' : '🚀 The Skeld') };
 const FP_DEF = { k: 'fpMode', label: '👁 First Person', opts: ['free', 'off', 'forced'], fmt: v => ({ free: 'Free', off: 'Off', forced: 'Forced' })[v] || 'Free' };
 const SET_DEFS = [
@@ -7456,9 +7502,9 @@ const SET_DEFS = [
 ];
 function loadLobbySettings() { try { return Object.assign({}, LOBBY_DEFAULTS, JSON.parse(STORE.getItem('au3d_lobby') || '{}')); } catch (e) { return Object.assign({}, LOBBY_DEFAULTS); } }
 game.lobbySettings = loadLobbySettings();
-function applyLobbySettings() {
-  const L = game.lobbySettings, S = game.settings;
-  S.impostorCount = L.mode === 'zmb' ? L.zmCount : L.impostors; S.confirmEjects = !!L.confirmEjects; S.emergencyUses = L.emergency;
+function applyLobbySettings(modeOv) {
+  const L = game.lobbySettings, S = game.settings, MD = modeOv || L.mode;
+  S.impostorCount = MD === 'zmb' ? L.zmCount : L.impostors; S.confirmEjects = !!L.confirmEjects; S.emergencyUses = (MD === 'sns' || MD === 'vns') ? 0 : L.emergency;
   S.discussionTime = L.discussion; S.voteTime = L.voting;
   S.playerSpeed = 7 * L.speed; S.botSpeed = 5 * L.speed;
   S.crewVision = L.crewVision; S.impVision = L.impVision;
@@ -7466,7 +7512,7 @@ function applyLobbySettings() {
   S.killDistance = L.killDist; S.killRange = KILL_DIST[L.killDist] || 2.3;
   S.tasksPerCrew = L.tasks;
 }
-function saveLobbySettings() { try { STORE.setItem('au3d_lobby', JSON.stringify(game.lobbySettings)); } catch (e) {} applyLobbySettings(); try { if (NET.host && NET.phase === 'room') hostRoomBroadcast(); } catch (e) {} }
+function saveLobbySettings() { try { rlNormalize(); } catch (e) {} try { STORE.setItem('au3d_lobby', JSON.stringify(game.lobbySettings)); } catch (e) {} applyLobbySettings(); try { if (NET.host && NET.phase === 'room') hostRoomBroadcast(); } catch (e) {} }
 applyLobbySettings();
 let setTab = 'general';
 function setRow(d, wrap, dis) {
@@ -7487,6 +7533,7 @@ function setRow(d, wrap, dis) {
 function renderSettings() {
   const L = game.lobbySettings, wrap = $('setRows'); wrap.innerHTML = '';
   if (hnsSettingsHook(wrap)) { lobbyInfo(); return; }
+  if (SV_MODE(L.mode) || L.mode === 'roulette') { svSettingsRows(wrap, L); lobbyInfo(); return; }
   if (game.lobbySettings.mode === 'zmb') { for (const d of ZMB_DEFS) if (d.k) setRow(d, wrap, setRO()); lobbyInfo(); if (typeof mapPreviewUI === 'function') mapPreviewUI(wrap); return; }
   const tabs = document.createElement('div'); tabs.className = 'settabs';
   tabs.innerHTML = `<button type="button" data-st="general" class="${setTab === 'general' ? 'on' : ''}">⚙ General</button><button type="button" data-st="roles" class="${setTab === 'roles' ? 'on' : ''}">🎭 Roles</button>`;
@@ -7509,7 +7556,7 @@ function renderSettings() {
   if (typeof mapPreviewUI === 'function') mapPreviewUI(wrap);
 }
 function lobbyInfo() {
-  const L = game.lobbySettings; if (hnsLobbyInfo()) return;
+  const L = game.lobbySettings; if (hnsLobbyInfo()) return; if (svLobbyInfo(L)) return;
   $('lbInfo').innerHTML = `Impostors: <b>${L.impostors}</b> · Kill CD: <b>${L.killCd}s</b> · Kill Dist: <b>${L.killDist}</b> · Tasks: <b>${L.tasks}</b> · Meetings: <b>${L.emergency}</b> · Confirm Ejects: <b>${L.confirmEjects ? 'On' : 'Off'}</b> · Roles: <b>${Object.entries(ROLE_DEFS).filter(([id]) => L[ROLE_PREFIX[id] + 'On']).map(([id, d]) => `${d.icon} ${d.name} ${L[ROLE_PREFIX[id] + 'Chance']}%`).join(', ') || 'Off'}</b>`;
 }
 $('setDone').onclick = () => { show('lobbySet', false); SFX.click(); if (game.state === 'lobby') lobbyFocus(); };
@@ -7861,7 +7908,7 @@ $('roomCopy').onclick = async () => {
 };
 $('setDone').addEventListener('click', () => { if (NET.host && NET.phase === 'room') hostRoomBroadcast(); });
 $('netOvBtn').onclick = () => { const f = NET.ovAction; if (f) { NET.ovAction = null; f(); return; } netLeave(); quitToMenu(); };
-function roomInfoText() { const L = game.lobbySettings; if (L.mode === 'hns') return hnsRoomInfo(); return `Impostors ${L.impostors} · Kill cooldown ${L.killCd}s · Kill distance ${L.killDist} · Tasks ${L.tasks} · Discussion ${L.discussion}s · Voting ${L.voting}s · Emergency ${L.emergency}`; }
+function roomInfoText() { const L = game.lobbySettings; if (L.mode === 'hns') return hnsRoomInfo(); if (SV_MODE(L.mode) || L.mode === 'roulette') return svRoomInfo(L); return `Impostors ${L.impostors} · Kill cooldown ${L.killCd}s · Kill distance ${L.killDist} · Tasks ${L.tasks} · Discussion ${L.discussion}s · Voting ${L.voting}s · Emergency ${L.emergency}`; }
 function renderRoom() {
   if (!NET.active) return;
   const R = NET.room, list = R ? R.list : [], bots = R ? R.bots : 0, n = list.length + bots;
@@ -7871,7 +7918,7 @@ function renderRoom() {
   $('roomCount').textContent = `${n}/${NET_MAX} players`;
   const pub = R ? !!R.pub : NET.pub; $('roomVis').textContent = pub ? '🌍 Public' : '🔒 Private'; $('roomVis').disabled = !NET.host;
   show('roomStart', NET.host); show('roomSet', NET.host); show('roomView', !NET.host);
-  { const hn = (R && R.L ? R.L.mode : game.lobbySettings.mode) === 'hns'; $('roomMode').innerHTML = `Mode: <b class="${hn ? 'mh' : 'mn'}">${hn ? '🙈 HIDE AND SEEK' : '🚀 NORMAL'}</b>`; }
+  { const mm = R && R.L ? R.L.mode : game.lobbySettings.mode, hn = mm === 'hns'; $('roomMode').innerHTML = `Mode: <b class="${hn ? 'mh' : 'mn'}">${gmBadge(mm)}</b>`; }
   $('roomStart').disabled = n < 3;
   $('roomStatus').textContent = NET.host ? (n < 3 ? 'Waiting for players… (3+ needed)' : 'Ready! Press START when everyone is in.') : (NET.phase === 'game' ? 'A round is running…' : 'Waiting for the host to start…');
   $('roomInfo').textContent = R && R.info ? '⚙ ' + R.info : '';
@@ -8117,7 +8164,7 @@ function netHostRoster(me) {
   for (let i = 0; i < NET.bots && free.length; i++) { const ci = free.pop(); game.players.push(createPlayer(ci, COLORS[ci].name, 'bot', Math.random() < 0.65 ? pick(HAT_POOL).id : 'none', Math.random() < 0.5 ? pick(OUTFIT_POOL).id : 'none', Math.random() < 0.5 ? pick(PET_POOL).id : 'none')); }
 }
 function netHostImpostors(me, admRole) {
-  if (game.lobbySettings.mode === 'hns') return hnsAssignSeekers(me, admRole);
+  if (game.hns) return hnsAssignSeekers(me, admRole);
   const S = game.settings, all = game.players;
   const want = Math.max(1, Math.min(S.impostorCount, Math.floor((all.length - 1) / 2)));
   let need = want;
@@ -8132,7 +8179,7 @@ function netPlayerInfo(p, viewer) {
 function netBodies() { return game.bodies.map(b => ({ v: b.victim.id, x: r2(b.pos.x), z: r2(b.pos.z), di: b.dissolveAt != null ? r2(b.dissolveAt - game.time) : null })); }
 function netStartFor(m, resume) {
   const me = byId(m.pid);
-  return { t: 'start', resume: !!resume, you: m.pid, L: game.lobbySettings, players: game.players.map(p => netPlayerInfo(p, me)),
+  return { t: 'start', resume: !!resume, you: m.pid, L: svStartL(), rl: game.rl ? game.rl.picked : null, players: game.players.map(p => netPlayerInfo(p, me)),
     tasks: me ? me.tasks.map(t => [t.st.id, t.done ? 1 : 0]) : [], total: game.totalTasks, done: game.doneTasks, em: me && me.emLeft != null ? me.emLeft : game.settings.emergencyUses, bodies: netBodies() };
 }
 function netSyncFor(m) { const me = byId(m.pid); return { t: 'sync', pl: game.players.map(p => netPlayerInfo(p, me)), bodies: netBodies(), dn: game.doneTasks, tt: game.totalTasks }; }
@@ -8141,6 +8188,7 @@ function hostInput(m, d) {
   const p = byId(m.pid); if (!p || NET.phase !== 'game') return;
   const x = +d.x, z = +d.z; if (!isFinite(x) || !isFinite(z)) return;
   p.netT = { x: Math.max(MINX, Math.min(MAXX, x)), z: Math.max(MINZ, Math.min(MAXZ, z)), r: +d.r || 0 }; p.netMv = !!d.m;
+  if (game.sv && svFrozen(p)) { const f = p.frzPos || pos(p); p.netT = { x: f.x, z: f.z, r: p.netT.r }; p.netMv = false; }
   const h = !!d.h && p.alive; p.netInvis = h && !!d.i;
   if (h && !p.netHidden && !p.netInvis) { let best = null, bd = 3; for (const v of VENTS) { const dd = pdist(p.netT, v); if (dd < bd) { bd = dd; best = v; } } if (best) { openLid(best); witnessVent(p, best); } }
   p.netHidden = h;
@@ -8149,7 +8197,7 @@ function hostAct(m, d) {
   const p = byId(m.pid); if (!p || NET.phase !== 'game') return;
   const S = game.settings, playing = game.state === 'playing';
   switch (d.a) {
-    case 'kill': { const v = byId(+d.v); if (!playing || !v || !p.alive || p.role !== 'impostor' || (p.netHidden && !p.netInvis) || (game.hns && hnsFrozen(p))) return; if (pdist(p.netT || pos(p), pos(v)) > S.killRange + 2.5) return; A.kill(p.id, v.id); break; }
+    case 'kill': { const v = byId(+d.v); if (!playing || !v || !p.alive || p.role !== 'impostor' || (p.netHidden && !p.netInvis) || (game.hns && hnsFrozen(p)) || (game.sv && svFrozen(p))) return; if (pdist(p.netT || pos(p), pos(v)) > S.killRange + 2.5) return; A.kill(p.id, v.id); break; }
     case 'report': { if (!playing || !p.alive) return; const b = game.bodies.find(b => b.victim.id === +d.v); if (!b || pdist(p.netT || pos(p), b.pos) > S.reportRange + 3) return; A.report(p.id, b.victim.id); break; }
     case 'emergency': if (playing && pdist(p.netT || pos(p), BUTTON_POS) < 5) A.emergency(p.id); break;
     case 'vote': A.vote(p.id, d.v === 'skip' ? 'skip' : +d.v); break;
@@ -8274,6 +8322,7 @@ function netClientStart(d) {
   game.lobbySettings = Object.assign({}, LOBBY_DEFAULTS, d.L || {}); applyLobbySettings();
   try { setupWinter(); sbApply(); } catch (e) {}
   game.hns = game.lobbySettings.mode === 'hns' ? hnsNewState() : null; game.zmb = game.lobbySettings.mode === 'zmb' ? zmbNewState() : null;
+  game.sv = SV_MODE(game.lobbySettings.mode) ? game.lobbySettings.mode : null; game.rl = d.rl && GM_MODES[d.rl] ? { picked: d.rl, done: !!d.resume } : null; svReset(); if (d.resume && game.svx) game.svx.shown = true;
   for (const q of d.players) {
     const p = createPlayer(q.ci, q.name, q.id === d.you ? 'local' : q.bot ? 'bot' : 'remote', q.hat, q.outfit, q.pet, { founder: q.founder });
     p.id = q.id; applyX(p, q.xx, q.founder); p.role = q.role === 'impostor' ? 'impostor' : 'crew'; p.sub = q.sub || null; p.alive = q.alive !== false; p.ejected = !!q.ej;
@@ -8403,12 +8452,12 @@ function clientSendInput() {
   A.shift = (pid, tid) => { if (!NET.client) return O.shift(pid, tid); const me = game.player; if (!me || me.disg != null || (me.shfReady || 0) > game.time) return false; netAct({ a: 'shift', tg: tid }); return true; };
   A.protect = (pid, tid) => { if (!NET.client) return O.protect(pid, tid); const me = game.player; if (!me || (me.gaReady || 0) > game.time) return false; netAct({ a: 'protect', tg: tid }); return true; };
   A.emote = (pid, id) => { if (!NET.client) return O.emote(pid, id); const me = game.player; if (!me || pid !== me.id || !me.alive || (me.emoteReady || 0) > game.time || !EMOTES.some(e => e.id === id)) return false; applyEmote(me, id); netAct({ a: 'emote', e: id }); return true; };
-  A.kill = (k, v) => { if (!NET.client) return O.kill(k, v); netAct({ a: 'kill', v }); return true; };
-  A.report = (pid, vid) => { if (!NET.client) return O.report(pid, vid); netAct({ a: 'report', v: vid }); return true; };
-  A.emergency = pid => { if (!NET.client) return O.emergency(pid); if (game.emergencyLeft <= 0 || game.sabotage.type) return false; game.emergencyLeft--; netAct({ a: 'emergency' }); return true; };
+  A.kill = (k, v) => { if (!NET.client) return O.kill(k, v); if (game.sv && svFrozen(game.player)) return false; netAct({ a: 'kill', v }); return true; };
+  A.report = (pid, vid) => { if (game.sv) return false; if (!NET.client) return O.report(pid, vid); netAct({ a: 'report', v: vid }); return true; };
+  A.emergency = pid => { if (game.sv) return false; if (!NET.client) return O.emergency(pid); if (game.emergencyLeft <= 0 || game.sabotage.type) return false; game.emergencyLeft--; netAct({ a: 'emergency' }); return true; };
   A.vote = (pid, target) => { if (!NET.client) return O.vote(pid, target); const ok = castVote(byId(pid), target); if (ok) netAct({ a: 'vote', v: target }); return ok; };
-  A.sabotage = (pid, type) => { if (!NET.client) return O.sabotage(pid, type); if (game.sabotage.type || sabCdLeft() > 0) return false; netAct({ a: 'sab', k: type }); return true; };
-  A.doorClose = (pid, room) => { if (!NET.client) return O.doorClose(pid, room); if (roomDoorsClosed(room) || (!game.settings.noCooldown && doorState(room).cd > game.time)) return false; netAct({ a: 'door', r: room }); doorState(room).cd = game.time + 1; return true; };
+  A.sabotage = (pid, type) => { if (game.sv && type !== 'comms') return false; if (!NET.client) return O.sabotage(pid, type); if (game.sabotage.type || sabCdLeft() > 0) return false; netAct({ a: 'sab', k: type }); return true; };
+  A.doorClose = (pid, room) => { if (game.sv) return false; if (!NET.client) return O.doorClose(pid, room); if (roomDoorsClosed(room) || (!game.settings.noCooldown && doorState(room).cd > game.time)) return false; netAct({ a: 'door', r: room }); doorState(room).cd = game.time + 1; return true; };
   A.o2Pad = (pid, key, code) => { if (!NET.client) return O.o2Pad(pid, key, code); if (game.sabotage.type !== 'o2' || String(code) !== game.sabotage.code) return false; netAct({ a: 'o2pad', key, c: String(code) }); game.sabotage.pads = Object.assign({}, game.sabotage.pads, { [key]: 1 }); return true; };
   A.fixSabotage = pid => { if (!NET.client) return O.fixSabotage(pid); netAct({ a: 'fix' }); if (ui.modal && ['lights', 'reactor', 'comms'].includes(ui.modal.type)) closeTask(); return true; };
   A.completeTask = (pid, stationId) => {
@@ -8946,7 +8995,7 @@ function hnsSettingsHook(wrap) {
   const L = game.lobbySettings, ro = setRO();
   show('setReset', !ro);
   const sw = document.createElement('div'); sw.className = 'modesw' + (ro ? ' ro' : '');
-  sw.innerHTML = `<button type="button" data-m="classic" class="${L.mode !== 'hns' ? 'on' : ''}">🚀 Normal</button><button type="button" data-m="hns" class="${L.mode === 'hns' ? 'on' : ''}">🙈 Hide and Seek</button>`;
+  sw.innerHTML = ['classic', 'hns', 'zmb', 'sns', 'vns', 'roulette'].map(m => `<button type="button" data-m="${m}" class="${(L.mode === m || (m === 'classic' && !GM_MODES[L.mode])) ? 'on' : ''}">${gmInfo(m).icon} ${m === 'classic' ? 'Normal' : m === 'sns' ? 'SNS' : m === 'vns' ? 'VNS' : gmInfo(m).name}</button>`).join('');
   sw.querySelectorAll('button').forEach(b => b.onclick = () => { if (setRO() || L.mode === b.dataset.m) return; L.mode = b.dataset.m; saveLobbySettings(); hnsSyncRoster(); renderSettings(); SFX.click(); });
   wrap.appendChild(sw);
   if (ro) { const n = document.createElement('div'); n.className = 'rhint'; n.textContent = '👀 Only the host can change settings.'; wrap.appendChild(n); }
@@ -9020,17 +9069,32 @@ function hnsAdmAct(a) {
   return false;
 }
 /* ---- menu: Play -> mode -> Single Player / Online ---- */
+/* ---- v41: mode registry (SNS / VNS / Roulette) — kept above hnsPlayStep because it runs at load ---- */
+const GM_MODES = {
+  classic: { icon: '🚀', name: 'Normal', up: 'NORMAL', sub: 'Find the Impostor', col: '#2f6fe0' },
+  hns: { icon: '🙈', name: 'Hide and Seek', up: 'HIDE AND SEEK', sub: 'Hide from the Seeker', col: '#d13a4c' },
+  zmb: { icon: '🧟', name: 'Zombie', up: 'ZOMBIE', sub: 'Survive the infection', col: '#3f9a2a' },
+  sns: { icon: '🎭', name: 'Shift and Seek', up: 'SHIFT AND SEEK', sub: 'Disguise, then strike', col: '#8a4ee0' },
+  vns: { icon: '🐍', name: 'Viper and Seek', up: 'VIPER AND SEEK', sub: 'Every kill freezes you', col: '#1fae8a' },
+  roulette: { icon: '🎡', name: 'Roulette', up: 'ROULETTE', sub: 'A new mode every round', col: '#e0a31f' },
+};
+const gmInfo = m => GM_MODES[m] || GM_MODES.classic;
+const gmBadge = m => gmInfo(m).icon + ' ' + gmInfo(m).up;
+const SV_MODE = m => m === 'sns' || m === 'vns';
 function hnsPlayStep(n) {
   show('playStep1', n === 1); show('playStep2', n === 2);
-  const hn = game.lobbySettings.mode === 'hns', zm = game.lobbySettings.mode === 'zmb';
-  $('playModeLine').innerHTML = `Mode: <b class="${hn ? 'mh' : 'mn'}">${zm ? '🧟 ZOMBIE' : hn ? '🙈 HIDE AND SEEK' : '🚀 NORMAL'}</b>`;
-  $('playH').textContent = n === 1 ? 'PLAY' : zm ? 'ZOMBIE' : hn ? 'HIDE AND SEEK' : 'NORMAL';
-  const om = $('onMode'); if (om) om.innerHTML = `Mode: <b>${hn ? '🙈 Hide and Seek' : '🚀 Normal'}</b> <small>(joining uses the host's mode)</small>`;
+  const m = game.lobbySettings.mode, g = gmInfo(m), hn = m === 'hns';
+  $('playModeLine').innerHTML = `Mode: <b class="${hn ? 'mh' : 'mn'}">${g.icon} ${g.up}</b>`;
+  $('playH').textContent = n === 1 ? 'PLAY' : g.up;
+  const om = $('onMode'); if (om) om.innerHTML = `Mode: <b>${g.icon} ${g.name}</b> <small>(joining uses the host's mode)</small>`;
 }
 function hnsPickMode(m) { ensureAudio(); game.lobbySettings.mode = m; saveLobbySettings(); SFX.click(); hnsPlayStep(2); }
 $('bModeNormal').onclick = () => hnsPickMode('classic');
 $('bModeHns').onclick = () => hnsPickMode('hns');
 $('bModeZmb').onclick = () => hnsPickMode('zmb');
+$('bModeSns').onclick = () => hnsPickMode('sns');
+$('bModeVns').onclick = () => hnsPickMode('vns');
+$('bModeRl').onclick = () => hnsPickMode('roulette');
 $('playBack').onclick = () => { SFX.click(); hnsPlayStep(1); };
 $('roomView').onclick = () => { renderSettings(); show('lobbySet'); SFX.click(); };
 hnsPlayStep(1);
@@ -9286,8 +9350,9 @@ function helperOn() {
 /* ---- next-round roles ---- */
 const nrMode = () => { const L = (NET.active && NET.client && NET.room && NET.room.L && typeof NET.room.L === 'object') ? NET.room.L : game.lobbySettings; return game.hns ? 'hns' : (L && L.mode) || 'normal'; };
 const nrHns = () => nrMode() === 'hns';
-const nrRoleOk = r => !!ADM_ROLES[r] && (!nrHns() || r === 'crew' || r === 'impostor');
-function nrRoleOptions() { return nrHns() ? [['crew', '🙈 Hider'], ['impostor', '👹 Seeker']] : Object.entries(ADM_ROLES).map(([k, v]) => [k, v.label]); }
+const nrSv = () => nrMode() === 'sns' || nrMode() === 'vns';
+const nrRoleOk = r => !!ADM_ROLES[r] && (!(nrHns() || nrSv()) || r === 'crew' || r === 'impostor');
+function nrRoleOptions() { return nrHns() ? [['crew', '🙈 Hider'], ['impostor', '👹 Seeker']] : nrSv() ? [['crew', ADM_ROLES.crew.label], ['impostor', ADM_ROLES.impostor.label]] : Object.entries(ADM_ROLES).map(([k, v]) => [k, v.label]); }
 function nrRoleLabel(r) { if (nrHns() && (r === 'crew' || r === 'impostor')) return r === 'crew' ? '🙈 Hider' : '👹 Seeker'; return ADM_ROLES[r] ? ADM_ROLES[r].label : r; }
 // players a role can be picked for (host / offline). key scheme matches hnsFindPick: me | key:<member> | ci:<color>
 function nrRoster() {
@@ -11707,8 +11772,11 @@ game.helpers.newyear = {
 };
 
 /* ============ v17 #10: What's New ============ */
-const WN_KEY = 'au3d_wn40';
+const WN_KEY = 'au3d_wn41';
 const WN17 = [
+  { ic: '🎭', t: 'SNS: Shift and Seek', d: 'A new mode. Impostors must shapeshift into the crewmate they want to eliminate, then kill that exact player. Killing while not disguised, or killing someone else, freezes the impostor for 10 seconds. No meetings, no reports, no vents; only Comms can be sabotaged. Crew win by finishing every task, impostors by eliminating everyone.' },
+  { ic: '🐍', t: 'VNS: Viper and Seek', d: 'Same no-meeting rules, but every kill leaves a body that dissolves after a few seconds, and the impostor is frozen in place until it is gone. Pick your moment!' },
+  { ic: '🎡', t: 'Roulette', d: 'Each round a spinning wheel picks a random mode: Normal, Hide and Seek, Zombie, SNS or VNS. Choose which modes are on the wheel in the lobby settings. Works with bots and online, and Public Rooms can be filtered by the new modes.' },
   { ic: '🧪', t: 'Practice dummies', d: 'In Freeplay, dummy crewmates now stand at task stations around the map — Navigation, Reactor and more — so you can practice killing and reporting. Only you can report a body or press the emergency button. Set how many dummies you want, or turn them off, from the Freeplay bar.' },
   { ic: '🌍', t: 'Room filters', d: 'The Public Rooms list can be filtered by mode (Classic, Hide and Seek, and more later), map, or rooms that still have space.' },
   { ic: '💯', t: 'Max level 100', d: 'The level cap is now 100. Levels 51 to 100 take 5,000 XP each, earn a Veteran XP bonus (+1% per level above 50) and give bonus coins at levels 60, 70, 80, 90 and 100. Reach level 100 to show MAX and unlock the Max Level achievement.' },
@@ -12332,13 +12400,15 @@ function pubNewToken() {
 function pubToken() { if (!NET.pubToken) NET.pubToken = pubNewToken(); return NET.pubToken; }
 function pubHostName() { return String((game.profile && game.profile.name) || 'Player').trim().slice(0, 20) || 'Player'; }
 function pubMapId() { return (game.lobbySettings && game.lobbySettings.map) === 'snow' ? 'snow' : 'skeld'; }
-function pubModeId() { const m = game.lobbySettings && game.lobbySettings.mode; return m === 'hns' || m === 'zmb' ? m : 'classic'; }
+function pubModeId() { const m = game.lobbySettings && game.lobbySettings.mode; return m === 'hns' || m === 'zmb' || m === 'sns' || m === 'vns' || m === 'roulette' ? m : 'classic'; }
 /* v40 public-room filters — data-driven so new modes (SNS / VNS / Roulette, …) can be added to ROOM_MODES later */
 const ROOM_MODES = [
   { id: 'classic', label: 'Classic', short: 'Classic', icon: '🚀' },
   { id: 'hns', label: 'Hide and Seek', short: 'HnS', icon: '🙈' },
   { id: 'zmb', label: 'Zombie', short: 'Zombie', icon: '🧟' },
-  /* next version: { id: 'sns', label: 'SNS', short: 'SNS', icon: '🌙' }, { id: 'vns', label: 'VNS', short: 'VNS', icon: '👁️' }, { id: 'roulette', label: 'Roulette', short: 'Roulette', icon: '🎲' }, */
+  { id: 'sns', label: 'SNS', short: 'SNS', icon: '🎭' },
+  { id: 'vns', label: 'VNS', short: 'VNS', icon: '🐍' },
+  { id: 'roulette', label: 'Roulette', short: 'Roulette', icon: '🎡' },
 ];
 const ROOM_MAPS = [
   { id: 'skeld', label: 'The Skeld', icon: '🚀' },
@@ -13598,6 +13668,209 @@ buildMap();
 roomLights.forEach(l => { l.userData.base = l.color.clone(); }); hemi.userData.base = hemi.color.clone(); envify(scene, 0.4);
 buildMenuScene();
 applyQuality();
+/* ============ v41: SNS (Shift and Seek) / VNS (Viper and Seek) / Roulette ============
+   SNS + VNS are Classic rounds with a different rule set: no body reports, no emergency meetings, no vents, only Comms can be
+   sabotaged. Crew win only by finishing every task; the impostors win by eliminating everyone.
+   SNS: an impostor can only kill the crewmate they are currently disguised as (shapeshifted into). A kill while not disguised, or of
+        somebody else, freezes the impostor for 10s (host enforced). The disguise drops after a kill.
+   VNS: every kill leaves a body that dissolves after a few seconds, and the impostor is frozen in place until it is gone.
+   Roulette: each round picks one of the enabled modes at random and plays a spinning-wheel reveal first.
+   Host-authoritative online: the host checks every kill, sends 'frz' fx for penalties, and holds frozen players in place. */
+const RL_KEYS = { classic: 'rlClassic', hns: 'rlHns', zmb: 'rlZmb', sns: 'rlSns', vns: 'rlVns' };
+function rlPool() { const L = game.lobbySettings; const p = Object.keys(RL_KEYS).filter(m => L[RL_KEYS[m]] !== false); return p.length ? p : ['classic']; }
+function rlNormalize() { const L = game.lobbySettings; if (L && !Object.values(RL_KEYS).some(k => L[k] !== false)) L.rlClassic = true; }
+function rlPick() {
+  if (game._rlForce && GM_MODES[game._rlForce] && game._rlForce !== 'roulette') return game._rlForce;
+  const pool = rlPool(); let c = pool;
+  if (pool.length > 1 && game.rlLast) c = pool.filter(m => m !== game.rlLast);
+  const m = pick(c); game.rlLast = m; return m;
+}
+/* the mode this round really plays (a Roulette lobby picks one here; only the host / single player calls this) */
+function rlResolve() {
+  const L = game.lobbySettings; let m = L.mode; game.rl = null;
+  if (m === 'roulette') { if (game.freeplay) m = 'classic'; else { m = rlPick(); game.rl = { picked: m, done: false }; } }
+  if (!GM_MODES[m]) m = 'classic';
+  applyLobbySettings(m); return m;
+}
+function svStartL() { const L = game.lobbySettings; return game.rl ? Object.assign({}, L, { mode: game.rl.picked }) : L; }
+function svReset() { game.svx = { shown: false, tok: 0 }; try { show('svRules', false); show('svChip', false); show('svTag', false); } catch (e) {} }
+const svShfDur = () => game.sv === 'sns' ? game.lobbySettings.snsDur : game.lobbySettings.shfDur;
+const svShfCd = () => game.sv === 'sns' ? game.lobbySettings.snsCd : game.lobbySettings.shfCd;
+const svFrozen = p => !!p && (p.frzUntil || 0) > game.time;
+function svFreezeFx(p, secs, why) {
+  const P = pos(p);
+  try { PFX.emit('spark', P.x, 1.1, P.z, 36, { col: 0x9fe7ff, col2: 0xffffff, spread: 0.8 }); PFX.emit('smoke', P.x, 0.6, P.z, 8, { col: 0xbfeaff, col2: 0x6fb8e8, spread: 0.5 }); } catch (e) {}
+  if (game.player && pdist(pos(game.player), P) < 14) beep(320, 0.3, 'square', 0.05, -120);
+  if (p === game.player) {
+    toast(why === 'bare' ? `🧊 Frozen ${Math.ceil(secs)}s — you must look like your victim first!` : why === 'wrong' ? `🧊 Wrong target! Frozen ${Math.ceil(secs)}s — kill only who you look like.` : `🧊 Frozen until the body dissolves (${Math.ceil(secs)}s)`, 3200);
+    try { SFX.bad(); } catch (e) {}
+  }
+}
+function svFreeze(p, secs, why, noNet) {
+  if (!p || !(secs > 0)) return;
+  p.frzUntil = game.time + secs; p.frzWhy = why;
+  if (!NET.client) { const P = pos(p); p.frzPos = { x: P.x, z: P.z }; }
+  svFreezeFx(p, secs, why);
+  if (!noNet && !NET.client) fxAll({ k: 'frz', p: p.id, s: r2(secs), w: why });
+  v11s('freeze');
+}
+FX_HANDLERS.frz = d => { const p = byId(d.p); if (!p) return; p.frzUntil = game.time + (+d.s || 0); p.frzWhy = d.w; svFreezeFx(p, +d.s || 0, d.w); };
+/* SNS: only the crewmate the impostor looks like can be killed. Returns false (and punishes) otherwise */
+function svKillOK(k, v) {
+  if (!k || !v || !k.alive || !v.alive || k.role !== 'impostor' || v.role !== 'crew' || game.state !== 'playing') return true;
+  if (svFrozen(k)) return false;
+  if (game.sv === 'sns' && k.disg !== v.id) { svFreeze(k, game.lobbySettings.snsFreeze, k.disg == null ? 'bare' : 'wrong'); return false; }
+  return true;
+}
+function svAfterKill(k, v, body) {
+  if (game.sv === 'vns') { const s = body && body.dissolveAt != null ? body.dissolveAt - game.time : game.lobbySettings.vnsDissolve; svFreeze(k, Math.max(0.6, s + 0.05), 'vns', true); }
+  else if (game.sv === 'sns' && !NET.client && k.disg != null) { clearShift(k); fxAll({ k: 'unshift', p: k.id }); }
+}
+function svIceMesh(p) {
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), new THREE.MeshBasicMaterial({ color: 0x9fe7ff, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.position.y = 1.0; m.scale.set(1, 1.3, 1); m.userData.fx = true; p.mesh.add(m); return m;
+}
+/* ---- bots: impostor AI for SNS / VNS (crewmates keep the normal AI) ---- */
+function svBotImp(b, dt) {
+  const ai = b.ai, S = game.settings;
+  if (!b.alive || b.ejected || game.state !== 'playing') { animate(b, false, dt); return; }
+  if (svFrozen(b)) { animate(b, false, dt); return; }
+  b.killCd = Math.max(0, (b.killCd || 0) - dt); ai.svT = (ai.svT || 0) - dt;
+  if (b.svSab == null) b.svSab = game.time + rand(25, 50);
+  if (game.time >= b.svSab) { b.svSab = game.time + rand(50, 90); if (!game.sabotage.type && sabCdLeft() <= 0 && Math.random() < 0.6) A.sabotage(b.id, 'comms'); }
+  const sns = game.sv === 'sns';
+  let t = ai.svTar; if (t && (!t.alive || t.role !== 'crew')) t = ai.svTar = null;
+  if (sns && b.disg != null) { const dsg = byId(b.disg); if (dsg && dsg.alive && dsg.role === 'crew') t = ai.svTar = dsg; }
+  let moving = false;
+  if (!t && ai.svT <= 0) {
+    ai.svT = 0.4; const P = pos(b); let best = null, bs = 1e9;
+    for (const c of aliveCrew()) { const s = pdist(P, pos(c)) * rand(0.7, 1.4); if (s < bs) { bs = s; best = c; } }
+    if (best) t = ai.svTar = best;
+  }
+  if (!t) {
+    if (!ai.path.length && ai.svT <= 0) { const q = randomPointIn(pick(ROOMS).name); setPath(b, q.x, q.z, 'svwander'); ai.svT = rand(2, 4); }
+    if (ai.path.length) moving = botFollow(b, dt);
+    animate(b, moving, dt); return;
+  }
+  const P = pos(b), TP = pos(t), d = pdist(P, TP);
+  if (sns) {
+    if (b.disg != null && b.disg !== t.id) { clearShift(b); fxAll({ k: 'unshift', p: b.id }); }
+    else if (b.disg == null && (b.shfReady || 0) <= game.time) A.shift(b.id, t.id);
+  }
+  const reach = Math.max(4.2, (S.killRange || 2.3) + 2);
+  if (b.killCd <= 0 && (!sns || b.disg === t.id) && d < reach) {
+    b.killCd = Math.max(10, S.killCooldown * 0.8); ai.svTar = null; ai.path = []; animate(b, false, dt);
+    A.kill(b.id, t.id); return;
+  }
+  if (d < 8) {
+    const sp = (S.botSpeed || 5) * dt, ux = TP.x - P.x, uz = TP.z - P.z, dd = Math.hypot(ux, uz) || 1;
+    P.x += ux / dd * Math.min(sp, d); P.z += uz / dd * Math.min(sp, d); faceTo(b, ux, uz, dt);
+    animate(b, true, dt); return;
+  }
+  if (ai.svT <= 0) { ai.svT = 0.45; setPath(b, TP.x, TP.z, 'svchase'); }
+  if (ai.path.length) moving = botFollow(b, dt);
+  animate(b, moving, dt);
+}
+/* ---- HUD: mode tag, frozen chip, rules card, ice shells ---- */
+function svRulesHTML(mode, imp, L) {
+  const c = (a) => a.map(x => `<li>${x}</li>`).join('');
+  const common = ['<b>No meetings, no reports, no vents.</b> Only Comms can be sabotaged.', '<b>Crew win</b> only by finishing every task. <b>Impostors win</b> by eliminating everyone.'];
+  if (mode === 'sns') return { ic: '🎭', t: 'SHIFT AND SEEK', m: imp ? 'You are an IMPOSTOR' : 'You are a CREWMATE', l: c((imp ? [`Press <b>SHIFT</b> and pick the crewmate you want to eliminate — you look exactly like them.`, `Then kill <b>that</b> player. Killing while not disguised, or killing someone else, <b>freezes you for ${L.snsFreeze}s</b>.`, `Your disguise lasts ${L.snsDur}s and drops after each kill.`] : [`An impostor must look like you before they can kill you — a twin standing next to you means danger!`, `Do your tasks and keep moving. Fix Comms if it goes down.`]).concat(common)) };
+  return { ic: '🐍', t: 'VIPER AND SEEK', m: imp ? 'You are an IMPOSTOR' : 'You are a CREWMATE', l: c((imp ? [`Every kill leaves a body that <b>dissolves in ${L.vnsDissolve}s</b>.`, `After a kill you are <b>frozen in place until the body is gone</b> — pick your moment!`] : [`Bodies dissolve fast and nobody can report them — the only clue is a missing friend.`, `Do your tasks and stay away from lonely corridors. Fix Comms if it goes down.`]).concat(common)) };
+}
+function svShowRules() {
+  const me = game.player, x = game.svx; if (!me || !x) return; x.shown = true;
+  const R = svRulesHTML(game.sv, me.role === 'impostor', game.lobbySettings);
+  $('svrIc').textContent = R.ic; $('svrT').textContent = R.t; $('svrM').textContent = R.m; $('svrL').innerHTML = R.l;
+  $('svRules').classList.toggle('vns', game.sv === 'vns'); show('svRules'); const tok = ++x.tok;
+  setTimeout(() => { if (game.svx === x && x.tok === tok) show('svRules', false); }, 25000);
+}
+$('svrOk').onclick = () => { show('svRules', false); try { SFX.click(); } catch (e) {} };
+function svFrame(dt) {
+  const me = game.player;
+  const live = game.state === 'playing' || (game.state === 'reveal' && (!game.rl || game.rl.done));
+  if (game.sv && game.players && live) for (const p of game.players) {
+    const f = svFrozen(p) && p.alive; if (f && !p.frzMesh) p.frzMesh = svIceMesh(p);
+    if (p.frzMesh) { p.frzMesh.visible = f && p.mesh && p.mesh.visible; if (f) p.frzMesh.rotation.y += (dt || 0) * 1.5; }
+  }
+  const tag = $('svTag'), chip = $('svChip'); if (!tag || !chip) return;
+  const ing = !!me && live && (game.sv || (game.rl && !game.hns && !game.zmb));   // Hide and Seek / Zombie bring their own top bar
+  if (!ing) { if (!tag.classList.contains('hidden')) { show('svTag', false); show('svChip', false); } if (isShown('svRules') && !live) show('svRules', false); }
+  else {
+    const t = game.rl ? `🎡 Roulette · ${gmInfo(game.rl.picked).icon} ${gmInfo(game.rl.picked).name}` : `${gmInfo(game.sv).icon} ${gmInfo(game.sv).name}`;
+    if (tag.textContent !== t) tag.textContent = t; if (tag.classList.contains('hidden')) show('svTag');
+    let c = '';
+    if (game.sv && me.alive && svFrozen(me)) { const s = Math.ceil(me.frzUntil - game.time); c = game.sv === 'vns' ? `🧊 FROZEN<br><small>until the body dissolves · ${s}s</small>` : `🧊 FROZEN ${s}s<br><small>${me.frzWhy === 'wrong' ? 'Wrong target!' : 'Look like your victim first'}</small>`; }
+    if (chip.innerHTML !== c) chip.innerHTML = c; chip.classList.toggle('hidden', !c);
+    if (game.sv && game.svx && !game.svx.shown && game.state === 'playing') svShowRules();
+  }
+  if (isShown('rlWheel') && (!game.rl || game.rl.done || game.state === 'menu' || game.state === 'lobby')) show('rlWheel', false);
+}
+function svEnsureHud() { try { svFrame(0); } catch (e) { if (!svFrame.w) { svFrame.w = 1; console.warn('sv frame', e); } } }
+V17F.push(dt => svEnsureHud());
+if (!svEnsureHud._i) svEnsureHud._i = setInterval(svEnsureHud, 250);
+/* ---- Roulette: spinning wheel ---- */
+let rlTick = [];
+function rlWheel() {
+  const R = game.rl; game.state = 'reveal'; show('reveal', false); show('hud');
+  const pool = rlPool(); if (!pool.includes(R.picked)) pool.push(R.picked);
+  const n = pool.length, seg = 360 / n, idx = pool.indexOf(R.picked);
+  $('rlDisc').innerHTML = pool.map((m, i) => `<span class="rls" style="--a:${((i + 0.5) * seg).toFixed(2)}deg">${gmInfo(m).icon}</span>`).join('');
+  $('rlDisc').style.background = `conic-gradient(${pool.map((m, i) => `${gmInfo(m).col} ${(i * seg).toFixed(2)}deg ${((i + 1) * seg).toFixed(2)}deg`).join(',')})`;
+  const disc = $('rlDisc'); disc.style.transition = 'none'; disc.style.transform = 'rotate(0deg)';
+  $('rlRes').innerHTML = '<small>Spinning…</small>'; $('rlRes').classList.remove('pop'); show('rlWheel'); void disc.offsetWidth;
+  const T = 2800, mid = (idx + 0.5) * seg, fin = 360 * 4 + (360 - mid) + (Math.random() - 0.5) * seg * 0.5;
+  disc.style.transition = `transform ${T}ms cubic-bezier(.12,.62,.08,1)`; disc.style.transform = `rotate(${fin.toFixed(2)}deg)`;
+  for (const t of rlTick) clearTimeout(t); rlTick = [];
+  const live = () => game.rl === R && game.state === 'reveal';
+  for (let i = 1; i <= 14; i++) rlTick.push(setTimeout(() => { if (live()) beep(520 + (i % 2) * 90, 0.05, 'square', 0.04); }, T * Math.pow(i / 14, 1.7)));
+  let landed = false;
+  const finish = () => { for (const t of rlTick) clearTimeout(t); rlTick = []; show('rlWheel', false); if (game.rl === R) { R.done = true; if (game.state === 'reveal') showReveal(); } };
+  rlTick.push(setTimeout(() => {
+    if (!live()) { finish(); return; }
+    landed = true; const g = gmInfo(R.picked);
+    $('rlRes').innerHTML = `${g.icon} ${g.up}<small>${g.sub}</small>`; void $('rlRes').offsetWidth; $('rlRes').classList.add('pop');
+    try { beep(660, 0.12, 'triangle', 0.06); beep(880, 0.12, 'triangle', 0.06, 0, 0.12); beep(1320, 0.25, 'triangle', 0.06, 0, 0.24); } catch (e) {}
+  }, T + 120));
+  rlTick.push(setTimeout(finish, T + 1500));
+  $('rlWheel').onclick = () => { if (landed) finish(); };
+}
+/* ---- lobby / menu texts and settings rows ---- */
+function svLobbyInfo(L) {
+  if (!GM_MODES[L.mode] || !(SV_MODE(L.mode) || L.mode === 'roulette')) return false;
+  const g = gmInfo(L.mode), t = document.querySelector('#lbTitle span'); const mapNm = L.map === 'snow' ? '❄️ Snow Base' : '🚀 The Skeld';
+  if (t) t.textContent = `— ${mapNm} · ${g.name} · ${1 + (LB.roster ? LB.roster.length : 0)} players`;
+  if (L.mode === 'sns') $('lbInfo').innerHTML = `${g.icon} <b>${g.up}</b> · Impostors: <b>${L.impostors}</b> · Freeze: <b>${L.snsFreeze}s</b> · Disguise: <b>${L.snsDur}s</b> · Kill CD: <b>${L.killCd}s</b> · Tasks: <b>${L.tasks}</b> · No meetings · Comms only`;
+  else if (L.mode === 'vns') $('lbInfo').innerHTML = `${g.icon} <b>${g.up}</b> · Impostors: <b>${L.impostors}</b> · Body dissolves: <b>${L.vnsDissolve}s</b> · Kill CD: <b>${L.killCd}s</b> · Tasks: <b>${L.tasks}</b> · No meetings · Comms only`;
+  else $('lbInfo').innerHTML = `${g.icon} <b>${g.up}</b> · Modes: <b>${rlPool().map(m => gmInfo(m).icon + ' ' + gmInfo(m).name).join(', ')}</b> · Impostors: <b>${L.impostors}</b> · Tasks: <b>${L.tasks}</b>`;
+  return true;
+}
+function svRoomInfo(L) { const g = gmInfo(L.mode); if (L.mode === 'sns') return `${g.icon} Shift and Seek · Impostors ${L.impostors} · Freeze ${L.snsFreeze}s · Disguise ${L.snsDur}s · Kill cooldown ${L.killCd}s · Tasks ${L.tasks} · No meetings`; if (L.mode === 'vns') return `${g.icon} Viper and Seek · Impostors ${L.impostors} · Body dissolves ${L.vnsDissolve}s · Kill cooldown ${L.killCd}s · Tasks ${L.tasks} · No meetings`; return `${g.icon} Roulette · ${rlPool().map(m => gmInfo(m).name).join(', ')} · Tasks ${L.tasks}`; }
+function svSettingsRows(wrap, L) {
+  const on = { k: null, fmt: v => (v ? 'On' : 'Off'), opts: [true, false] };
+  const COM = [{ k: 'impostors', label: 'Impostors', min: 1, max: 2, step: 1 }, { k: 'killCd', label: 'Kill Cooldown', min: 10, max: 60, step: 2.5, fmt: v => v + 's' }, { k: 'killDist', label: 'Kill Distance', opts: ['short', 'medium', 'long'], fmt: v => v[0].toUpperCase() + v.slice(1) },
+    { k: 'speed', label: 'Player Speed', min: 0.5, max: 3, step: 0.25, fmt: v => v + 'x' }, { k: 'tasks', label: 'Number of Tasks', min: 3, max: 8, step: 1 }, FP_DEF, MAP_DEF, SET_DEFS[SET_DEFS.length - 1]];
+  const SNS = [{ sec: '🎭 Shift and Seek' }, { k: 'snsFreeze', label: 'Wrong-kill freeze', min: 5, max: 20, step: 1, fmt: v => v + 's' }, { k: 'snsDur', label: 'Disguise time', min: 15, max: 60, step: 5, fmt: v => v + 's' }, { k: 'snsCd', label: 'Disguise cooldown', min: 0, max: 30, step: 5, fmt: v => v + 's' }];
+  const VNS = [{ sec: '🐍 Viper and Seek' }, { k: 'vnsDissolve', label: 'Body dissolves in', min: 3, max: 15, step: 1, fmt: v => v + 's' }];
+  const RL = [{ sec: '🎡 Roulette — modes in the wheel' }].concat(Object.entries(RL_KEYS).map(([m, k]) => Object.assign({}, on, { k, label: `${gmInfo(m).icon} ${gmInfo(m).name}` })));
+  const defs = L.mode === 'sns' ? SNS.concat([{ sec: '⚙ Round' }], COM) : L.mode === 'vns' ? VNS.concat([{ sec: '⚙ Round' }], COM) : RL.concat(SNS, VNS, [{ sec: '⚙ Round' }], COM);
+  for (const d of defs) { if (d.sec) { const h = document.createElement('div'); h.className = 'hsec'; h.textContent = d.sec; wrap.appendChild(h); } else setRow(d, wrap, setRO()); }
+  if (L.mode === 'roulette') { const n = document.createElement('div'); n.className = 'rhint'; n.textContent = 'Each round picks one mode at random. Hide and Seek and Zombie rounds use their own saved settings.'; wrap.appendChild(n); }
+  if (typeof mapPreviewUI === 'function') mapPreviewUI(wrap);
+}
+/* ---- exposed for tests ---- */
+game.helpers.sv = {
+  state: () => ({ sv: game.sv || null, rl: game.rl ? { picked: game.rl.picked, done: game.rl.done } : null, lmode: game.lobbySettings.mode, tag: $('svTag').textContent, tagOn: isShown('svTag'), chip: $('svChip').textContent, chipOn: isShown('svChip'), rules: isShown('svRules'), rulesTxt: $('svRules').textContent, wheel: isShown('rlWheel'),
+    sab: game.sabotage.type, em: game.emergencyLeft, emUses: game.settings.emergencyUses, state: game.state, hns: !!game.hns, zmb: !!game.zmb, btn: { report: isShown('aReport'), vent: isShown('aVent'), kill: isShown('aKill'), sab: isShown('aSab'), shift: isShown('aShift') } }),
+  frozen: id => svFrozen(byId(id)), frz: id => { const p = byId(id); return p ? Math.max(0, +((p.frzUntil || 0) - game.time).toFixed(2)) : null; },
+  force: m => { game._rlForce = m || null; }, pool: () => rlPool(), skipWheel: () => { if (game.rl && !game.rl.done) { const R = game.rl; for (const t of rlTick) clearTimeout(t); rlTick = []; show('rlWheel', false); R.done = true; if (game.state === 'reveal') showReveal(); } },
+  skipReveal: () => { if (game.state === 'reveal' && (!game.rl || game.rl.done)) { clearTimeout(revealTimer); show('reveal', false); game.state = 'playing'; svEnsureHud(); } },
+  rulesText: () => svRulesHTML('sns', true, game.lobbySettings), botImpTick: () => { for (const b of game.players) if (b.isBot && b.role === 'impostor') svBotImp(b, 0.05); },
+  victimsFor: () => aliveCrew().map(p => p.id), kill: (k, v) => A.kill(k, v), setBodyDissolve: s => { for (const b of game.bodies) b.dissolveAt = game.time + s; },
+  kinfo: id => { const p = byId(id); return p && { disg: p.disg, sub: p.sub, role: p.role, alive: p.alive, shfReady: p.shfReady, killCd: p.killCd, x: pos(p).x, z: pos(p).z }; },
+  modes: () => Object.keys(GM_MODES),
+  api: { A, pos, byId, findVictim, clearShift, fixSabotage, openPicker, closePicker, doorRooms, aliveCrew, aliveImps, startSabotage, svRulesHTML, netAct, NET, checkWin },
+};
 initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { au3dLogVisit('visit'); } catch (e) {} try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initHelpers(); initCams(); initFpv(); renderAccUI(); try { initUI24(); } catch (e) {} try { initLdb26(); } catch (e) { console.warn('ldb26', e); } try { initS27(); } catch (e) { console.warn('s27', e); } goMenu('mLogin');
 show('loading', false);
 loop();
