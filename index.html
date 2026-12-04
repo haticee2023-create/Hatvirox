@@ -430,6 +430,23 @@ kbd{display:inline-block;min-width:24px;text-align:center;background:linear-grad
 @keyframes admfl{from{background:#ffd34d33}to{background:transparent}}
 .warnnote{color:#ffb4a8;text-align:center;margin-bottom:8px}.usednote{color:#ffd34d;text-align:center;margin-bottom:8px}.warnnote.hidden,.usednote.hidden{display:none}
 #admNote{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#0009;border:1px solid #ffd34d88;color:#ffd34d;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:800;pointer-events:none;z-index:6}#admNote.hidden{display:none}
+/* v39: next-round roles + Helpers */
+.nrlist{display:flex;flex-direction:column;gap:5px;max-height:240px;overflow:auto;margin-bottom:6px}
+.nrrow{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:9px;background:#ffffff0a;font-size:13px}.nrrow .pn{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrrow select.ain{flex:none;width:136px;max-width:48%;padding:6px 4px;font-size:12px;background:#060a1c;color:#fff;border:2px solid #ffffff33;border-radius:8px;font-family:inherit}
+#admNrClear{width:100%}#admNrClear.hidden{display:none}
+.hbadge{font-size:15px}.arow .an.hlpn{color:#4fe0c0}
+#staffTabs button[data-sp=helpers]{border-color:#4fe0c0aa}#staffTabs button[data-sp=helpers].hidden{display:none}
+#helperFab{position:fixed;top:10px;right:10px;z-index:97;width:46px;height:46px;border-radius:12px;border:2px solid #4fe0c0;background:linear-gradient(#0f3a36e6,#071d1ae6);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 12px #4fe0c066,0 4px 12px #0008;touch-action:manipulation}
+#helperFab.on{background:#1f9d86;border-color:#fff}#helperFab.hidden,#helperPanel.hidden{display:none!important}
+body.staffFab #helperFab{right:64px}body.helperFab #topRight{top:64px}
+#helperPanel{position:fixed;top:64px;right:8px;z-index:96;width:min(320px,92vw);max-height:calc(100vh - 64px - var(--sb,0px) - 10px);display:flex;flex-direction:column;box-sizing:border-box;background:rgba(7,22,24,.92);backdrop-filter:blur(6px);border:2px solid #4fe0c0;border-radius:14px;box-shadow:0 8px 28px #000a;color:#fff;transform:translateY(-8px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease}
+#helperPanel.open{transform:none;opacity:1;pointer-events:auto}
+#hpHead{display:flex;align-items:center;gap:8px;padding:8px 10px 6px}#hpHead h2{flex:1;margin:0;font-size:17px;font-weight:900;letter-spacing:1px;color:#4fe0c0}
+#hpClose{width:34px;height:34px;border-radius:9px;border:2px solid #ffffff44;background:#ffffff14;color:#fff;font-size:16px;cursor:pointer;font-family:inherit}
+#hpBody{padding:4px 10px 10px;display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0}
+#hpBody .srng input{accent-color:#4fe0c0}#hpBody .tog.on{border-color:#4fe0c0;background:#0f4a43}
+@media (orientation:landscape) and (max-height:540px){#helperPanel{width:min(300px,44vw)}}
 /* online */
 .pcards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:8px 0 16px}
 .pmode{width:min(220px,40vw);min-height:190px;border-radius:20px;border:3px solid #fff;background:linear-gradient(160deg,#2f4a9a,#16204a);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;font-family:inherit;box-shadow:0 6px 0 #0008;transition:transform .12s}
@@ -1703,7 +1720,7 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
 <div id="lvlUp" class="hidden" aria-live="polite"></div>
 <button id="admFab" type="button" class="hidden" title="Panel (F8)" aria-label="Open panel">⚙️</button>
 <button id="staffStrip" type="button" class="hidden" aria-label="Reopen panel"><span>⚙️ PANEL ▴</span></button>
-<div id="staffPanel" class="hidden"><div id="staffGrab" aria-hidden="true"></div><div id="staffHead"><h2 id="staffTitle"></h2><button id="staffMin" type="button" aria-label="Minimize" title="Minimize">–</button><button id="staffClose" type="button" aria-label="Close" title="Close">✕</button></div><div id="staffTabs"><button type="button" data-sp="self" class="sel">🧍 Self</button><button type="button" data-sp="roles">🎭 Roles</button><button type="button" data-sp="game">🎮 Game</button><button type="button" data-sp="manage">🛠 Manage</button><button type="button" data-sp="perm" class="hidden">🛡️ Permissions</button></div>
+<div id="staffPanel" class="hidden"><div id="staffGrab" aria-hidden="true"></div><div id="staffHead"><h2 id="staffTitle"></h2><button id="staffMin" type="button" aria-label="Minimize" title="Minimize">–</button><button id="staffClose" type="button" aria-label="Close" title="Close">✕</button></div><div id="staffTabs"><button type="button" data-sp="self" class="sel">🧍 Self</button><button type="button" data-sp="roles">🎭 Roles</button><button type="button" data-sp="game">🎮 Game</button><button type="button" data-sp="manage">🛠 Manage</button><button type="button" data-sp="perm" class="hidden">🛡️ Permissions</button><button type="button" data-sp="helpers" class="hidden">🤝 Helpers</button></div>
 <div id="staffBody">
  <div id="spSoon" class="soon">🚧<br>Coming soon</div>
  <div id="spMod" class="sp hidden">
@@ -1724,6 +1741,12 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
   <div class="ssec"><h3>📋 Saved mod list</h3><div class="snote">When you host a room, these players become Mod automatically.</div><div id="permList" class="alist"></div></div>
   <div class="ssec"><h3>📱 Accounts on this device</h3><div id="permAccs" class="alist"></div></div>
  </div>
+ <div id="spHelpers" class="sp hidden">
+  <div class="ssec"><h3>🤝 Helpers</h3><div class="snote">Only you can add or remove a Helper — no codes. A Helper gets a small panel with only: next-round role, speed and invisibility. Removing a Helper takes effect immediately.</div></div>
+  <div class="ssec"><h3>🌐 Players in your room</h3><div id="hlpRoom" class="alist"></div></div>
+  <div class="ssec"><h3>📋 Saved Helper list</h3><div class="snote">When you host a room, these players become Helpers automatically.</div><div id="hlpList" class="alist"></div></div>
+  <div class="ssec"><h3>📱 Accounts on this device</h3><div id="hlpAccs" class="alist"></div></div>
+ </div>
  <div id="admNoGame" class="snote warnnote hidden"></div>
  <div id="admQueue" class="snote usednote hidden"></div>
  <div id="admUsedNote" class="snote usednote hidden">🛡️ Admin used — stats off for this game</div>
@@ -1735,6 +1758,7 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
  </div>
  <div id="spRoles" class="sp hidden">
   <div class="ssec"><h3>🎲 My role next game</h3><select id="admNextRole" class="ain"></select><div class="snote" id="admNextNote"></div></div>
+  <div class="ssec"><h3>🎯 Next-round roles <span id="admNrCount" class="cnt"></span></h3><div class="snote">Pick a role for another player. It applies when the next round starts, then clears.</div><div id="admNrList" class="nrlist"></div><button type="button" class="abtn red" id="admNrClear">✖ Clear all picks</button></div>
   <div class="ssec needgame"><h3>👥 Players</h3><button type="button" class="tog wide" data-tog="showRoles">👁 Show everyone's roles <i>OFF</i></button><div id="admPlayers" class="plist"></div><div class="srow"><button type="button" class="abtn red" data-act="kill">🔪 Kill</button><button type="button" class="abtn green" data-act="revive">💚 Revive</button></div></div>
   <div class="ssec"><h3>🎤 Voice chat</h3><div class="vcStaff"></div></div>
  </div>
@@ -1753,6 +1777,13 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
  </div>
 </div><div id="admMsg"></div></div>
 
+<button id="helperFab" type="button" class="hidden" title="Helper panel" aria-label="Open Helper panel">🤝</button>
+<div id="helperPanel" class="hidden"><div id="hpHead"><h2>🤝 HELPER PANEL</h2><button id="hpClose" type="button" aria-label="Close">✕</button></div><div id="hpBody">
+ <div class="ssec"><h3>🎭 Next-round role</h3><div class="snote" id="hpRoleNote"></div><div id="hpRoles" class="nrlist"></div></div>
+ <div class="ssec"><h3>🏃 Speed</h3><div class="srng"><span>Speed</span><input type="range" id="hpSpeed" min="1" max="3" step="0.5" value="1"><b id="hpSpeedV">1x</b></div></div>
+ <div class="ssec"><h3>🫥 Invisibility</h3><button type="button" class="tog wide" id="hpInvis">🫥 Invisible <i>OFF</i></button></div>
+ <div class="snote" id="hpNote"></div>
+</div></div>
 <div id="s17Set" class="ov hidden"><div class="card"><button type="button" id="s17X" aria-label="Close">✕</button><h2>⚙️ SETTINGS</h2><div id="s17Body"></div></div></div>
 <div id="st17" class="ov hidden"><div class="card"><button type="button" id="st17X" aria-label="Close">✕</button><h2>📊 PROFILE</h2><div id="st17Body"></div><div style="text-align:center;margin-top:10px"><button type="button" class="btn green sm" id="st17Share">🖼️ SHARE CARD</button></div></div></div>
 <div id="tut17" class="ov hidden"><div class="card"><div id="tut17Body"></div></div></div>
@@ -2389,9 +2420,11 @@ function accGuest() { game.account = null; try { STORE.removeItem(ACC_LAST); } c
 function accLogout() { accGuest(); }
 function accStat(k, n = 1) { if (game.freeplay) return; try { ldbBump(k, n); } catch (e) {} try { s27Stat(k); } catch (e) {} try { st17Bump(k, n); } catch (e) {} const a = curAcc(); if (!a || game.adminUsed) return; a.stats = Object.assign({ games: 0, wins: 0, kills: 0, tasks: 0 }, a.stats); a.stats[k] += n; accPut(a); }
 /* ============ Progression: levels, XP, coins, achievements, shop ============ */
-const PROG_KEY = 'au3d_prog', LV_MAX = 50;
+const PROG_KEY = 'au3d_prog', LV_MAX = 100, LV_LEGEND = 50;   // v39: level cap 100 (Legend badge / flame stay at 50)
 const XP_RULE = { task: 10, game: 20, win: 50, kill: 15, vote: 10 };
-const lvXp = L => 50 * L * (L - 1);            // total XP to reach level L (level N -> N+1 costs 100*N XP)
+const lvXp = L => L <= 50 ? 50 * L * (L - 1) : 122500 + 5000 * (L - 50);   // levels 1-50 unchanged (N -> N+1 costs 100*N XP); 51-100 cost a flat 5,000 XP each
+const vetBonus = lv => lv > 50 ? 0.01 * (lv - 50) : 0;       // v39 Veteran XP bonus from played matches: +1% per level above 50 (up to +50%)
+const lvMilestoneCoins = L => (L > 50 && L % 10 === 0) ? 200 + 10 * (L - 50) : 0;   // bonus coins at levels 60, 70 ... 100
 function levelOf(xp) { let L = 1; while (L < LV_MAX && xp >= lvXp(L + 1)) L++; return L; }
 const SHOP_PRICE = { common: 100, rare: 300, legendary: 800 };
 const TIER_NAME = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
@@ -2420,6 +2453,7 @@ const ACH_DEFS = [
   { id: 'viper', name: 'Viper', icon: '🐍', desc: 'Dissolve 5 bodies as the Viper', c: 'dissolve', goal: 5, coins: 150 },
   { id: 'social', name: 'Social', icon: '🎉', desc: 'Play 100 games', c: 'games', goal: 100, coins: 200 },
   { id: 'legend', name: 'Legend', icon: '🔥', desc: 'Reach level 50', c: 'level', goal: 50, coins: 200 },
+  { id: 'maxlevel', name: 'Max Level', icon: '💯', desc: 'Reach the maximum level, 100', c: 'level', goal: 100, coins: 500 },
   { id: 'hns_clean', name: 'Win Without Being Caught', icon: '🙈', desc: 'Win Hide and Seek as a hider without being caught', c: 'hnsclean', goal: 1, coins: 100 },
   { id: 'hns_catch5', name: 'Catch 5 Players', icon: '👹', desc: 'Catch 5 hiders as the Seeker', c: 'hnscatch', goal: 5, coins: 150 },
 ];
@@ -2493,13 +2527,15 @@ const progOff = () => !!game.adminUsed;
 function progMut(f, opt = {}) {
   const P = progLoad(), lv0 = levelOf(P.xp), c0 = P.coins, x0 = P.xp;
   f(P);
+  let vet = 0; if (!opt.noRun && !opt.noBoost && P.xp > x0 && (vet = vetBonus(lv0)) > 0) P.xp += Math.floor((P.xp - x0) * vet);   // v39 Veteran bonus above level 50
   if (!opt.noRun && !opt.noBoost && P.xp > x0 && typeof dBoostOn === 'function' && dBoostOn(P)) P.xp += P.xp - x0;   // v15 Lucky Spin XP x2
   P.xp = Math.max(0, Math.min(lvXp(LV_MAX), Math.floor(P.xp))); P.coins = Math.max(0, Math.floor(P.coins));
+  { const lvA = levelOf(P.xp); for (let L = lv0 + 1; L <= lvA; L++) { const mc = lvMilestoneCoins(L); if (mc) { P.coins += mc; setTimeout(() => toast(`🏅 Level ${L} milestone: +${mc} 🪙`, 3000), 900); } } }
   const got = progCheckAch(P);
   progSave(P);
   try { dailyAfterMut(P); } catch (e) {}
   const run = game.state !== 'menu' && game.prun;
-  if (run && !opt.noRun) { run.xp += P.xp - x0; run.coins += P.coins - c0; run.ach.push(...got); }
+  if (run && !opt.noRun) { run.xp += P.xp - x0; run.coins += P.coins - c0; run.ach.push(...got); if (vet > 0) run.vet = vet; }
   const lv1 = levelOf(P.xp);
   for (const d of got) { toast(`🏆 Achievement: ${d.name}  +${d.coins} 🪙`, 3200); }
   if (lv1 > lv0) levelUpFx(lv0, lv1);
@@ -2536,7 +2572,7 @@ function endProgHTML(run) {
   if (!run) return '';
   if (progOff()) return '<div class="eprog off">🛡️ Admin used — no XP or coins this game</div>';
   const P = progLoad(), L = levelOf(P.xp), into = P.xp - lvXp(L), need = L >= LV_MAX ? 1 : lvXp(L + 1) - lvXp(L);
-  return `<div class="eprog"><div class="eplv">LV <b>${L}</b></div><div class="epmid"><div class="epbar"><i style="width:${L >= LV_MAX ? 100 : Math.round(into / need * 100)}%"></i></div><div class="eptx">+${run.xp} XP · ${L >= LV_MAX ? 'MAX LEVEL' : `${into} / ${need} XP`}</div></div><div class="epco">+${run.coins} 🪙</div></div>` +
+  return `<div class="eprog"><div class="eplv">${L >= LV_MAX ? 'MAX' : 'LV'} <b>${L}</b></div><div class="epmid"><div class="epbar"><i style="width:${L >= LV_MAX ? 100 : Math.round(into / need * 100)}%"></i></div><div class="eptx">+${run.xp} XP${run.vet ? ` (Veteran +${Math.round(run.vet * 100)}%)` : ''} · ${L >= LV_MAX ? 'MAX LEVEL' : `${into} / ${need} XP`}</div></div><div class="epco">+${run.coins} 🪙</div></div>` +
     (run.ach.length ? `<div class="epach">${run.ach.map(d => `<span>${d.icon} ${d.name}</span>`).join('')}</div>` : '');
 }
 /* ---- LEVEL UP banner ---- */
@@ -2551,11 +2587,11 @@ function levelUpFx(from, to) {
 /* ---- shared UI bits ---- */
 function progChipHTML() {
   const P = progLoad(), L = levelOf(P.xp), into = P.xp - lvXp(L), need = L >= LV_MAX ? 1 : lvXp(L + 1) - lvXp(L), f = progFounder();
-  return `<span class="pclv${L >= LV_MAX ? ' max' : ''}">LV ${L}</span><span class="pcbar"><i style="width:${L >= LV_MAX ? 100 : Math.round(into / need * 100)}%"></i></span><span class="pcco">🪙 ${f ? '<b class="freeTag">FREE</b>' : P.coins.toLocaleString('en-US')}</span>`;
+  return `<span class="pclv${L >= LV_MAX ? ' max' : ''}">LV ${L}${L >= LV_MAX ? ' · MAX' : ''}</span><span class="pcbar"><i style="width:${L >= LV_MAX ? 100 : Math.round(into / need * 100)}%"></i></span><span class="pcco">🪙 ${f ? '<b class="freeTag">FREE</b>' : P.coins.toLocaleString('en-US')}</span>`;
 }
 function progBarHTML() {
   const P = progLoad(), L = levelOf(P.xp), into = P.xp - lvXp(L), need = L >= LV_MAX ? 1 : lvXp(L + 1) - lvXp(L);
-  return `<div class="plvrow"><div class="plvbadge${L >= LV_MAX ? ' max' : ''}"><small>LEVEL</small><b>${L}</b></div><div class="plvmid"><div class="plvbar"><i style="width:${L >= LV_MAX ? 100 : Math.round(into / need * 100)}%"></i></div><div class="plvtx">${L >= LV_MAX ? 'MAX LEVEL — Legend!' : `${into.toLocaleString('en-US')} / ${need.toLocaleString('en-US')} XP to level ${L + 1}`}</div></div><div class="plvco">🪙 <b>${P.coins.toLocaleString('en-US')}</b>${progFounder() ? '<span class="freeTag">ALL FREE</span>' : ''}</div></div>`;
+  return `<div class="plvrow"><div class="plvbadge${L >= LV_MAX ? ' max' : ''}"><small>${L >= LV_MAX ? 'MAX' : 'LEVEL'}</small><b>${L}</b></div><div class="plvmid"><div class="plvbar"><i style="width:${L >= LV_MAX ? 100 : Math.round(into / need * 100)}%"></i></div><div class="plvtx">${L >= LV_MAX ? 'MAX LEVEL 100 — you did it!' : `${into.toLocaleString('en-US')} / ${need.toLocaleString('en-US')} XP to level ${L + 1}${L >= LV_LEGEND ? ` · Veteran XP +${Math.round(vetBonus(L) * 100)}%` : ''}`}</div></div><div class="plvco">🪙 <b>${P.coins.toLocaleString('en-US')}</b>${progFounder() ? '<span class="freeTag">ALL FREE</span>' : ''}</div></div>`;
 }
 let progTab = 'ach';
 function renderProgress() {
@@ -2643,7 +2679,7 @@ function cleanX(x, founder) {
   const okc = (cat, v, def) => { const C = PROG_CATS[cat]; if (!C || typeof v !== 'string') return def; const r = PROG_RULES[cat + ':' + v]; return C.list().some(d => d.id === v) && (founder || !(r && r.founder)) ? v : def; };
   return { lv: Math.max(1, Math.min(LV_MAX, Math.floor(+x.lv) || 1)), ka: okc('ka', x.ka, 'classic'), dn: okc('dance', x.dn, 'jump'), vi: okc('vi', x.vi, 'none'), np: okc('np', x.np, 'none') };
 }
-function applyX(p, x, f = p.founder) { x = cleanX(x, !!f); p.lv = x.lv; p.legend = x.lv >= LV_MAX && !f; p.ka = x.ka; p.dance = x.dn; p.visor = x.vi; p.np = x.np; if (p.model && typeof visorApplyModel === 'function') visorApplyModel(p.model, x.vi); }
+function applyX(p, x, f = p.founder) { x = cleanX(x, !!f); p.lv = x.lv; p.legend = x.lv >= LV_LEGEND && !f; p.ka = x.ka; p.dance = x.dn; p.visor = x.vi; p.np = x.np; if (p.model && typeof visorApplyModel === 'function') visorApplyModel(p.model, x.vi); }
 async function accRename(newName, owner) {
   const a = curAcc(); if (!a) return { ok: false, error: 'You are playing as a guest' };
   newName = String(newName || '').trim().normalize('NFC'); const e = checkName(newName); if (e) return { ok: false, error: e };
@@ -2803,9 +2839,9 @@ function startCodeLock(msg, btn) {
 }
 function setStaffTab(t) {
   const adm = myRank() === 'admin', fd = adm && isFounderMe();
-  if (!adm) t = myRank() === 'mod' ? 'mod' : 'soon'; else if (!['self', 'roles', 'game', 'manage', 'perm'].includes(t) || (t === 'perm' && !fd)) t = admTab && (admTab !== 'perm' || fd) ? admTab : 'self';
+  if (!adm) t = myRank() === 'mod' ? 'mod' : 'soon'; else if (!['self', 'roles', 'game', 'manage', 'perm', 'helpers'].includes(t) || ((t === 'perm' || t === 'helpers') && !fd)) t = admTab && ((admTab !== 'perm' && admTab !== 'helpers') || fd) ? admTab : 'self';
   if (adm) admTab = t;
-  show(document.querySelector('#staffTabs [data-sp="perm"]'), fd); show('spMod', t === 'mod'); show('spPerm', t === 'perm');
+  show(document.querySelector('#staffTabs [data-sp="perm"]'), fd); show(document.querySelector('#staffTabs [data-sp="helpers"]'), fd); show('spMod', t === 'mod'); show('spPerm', t === 'perm'); show('spHelpers', t === 'helpers');
   document.querySelectorAll('#staffTabs button').forEach(b => b.classList.toggle('sel', b.dataset.sp === t));
   show('spSoon', t === 'soon'); show('spSelf', t === 'self'); show('spRoles', t === 'roles'); show('spGame', t === 'game'); show('spManage', t === 'manage');
   show('admMsg', adm || t === 'mod'); if (!adm) { show('admNoGame', false); show('admUsedNote', false); }
@@ -2847,7 +2883,8 @@ function syncStaffUI() {
   if (!st && staffOpen()) closeStaffPanel();
   if (game.player && game.state !== 'menu') { const want = st ? r : null, wf = want === 'admin' && isFounderAcc(curAcc()); if ((game.player.rank || null) !== want || !!game.player.founder !== wf) { setRankSprite(game.player, want); refreshTags(); } }
   if (r !== 'admin' && typeof ADM !== 'undefined') {   // lost a rank: switch off what this rank may not use
-    if (ADM.god || ADM.noclip || ADM.invis || ADM.speed !== 1 || ADM.showRoles || ADM.freeCam) { const me = game.player; Object.assign(ADM, { god: false, noclip: false, invis: false, speed: 1, showRoles: false, freeCam: false }); if (me) { setGhostLook(me, !me.alive); refreshTags(); } }
+    const hk = helperOn();
+    if (ADM.god || ADM.noclip || (ADM.invis && !hk) || (ADM.speed !== 1 && !hk) || ADM.showRoles || ADM.freeCam) { const me = game.player; Object.assign(ADM, { god: false, noclip: false, showRoles: false, freeCam: false }); if (!hk) Object.assign(ADM, { invis: false, speed: 1 }); if (me) { setGhostLook(me, !me.alive || (hk && ADM.invis)); refreshTags(); } }
     if (r !== 'mod' && (ADM.freeze || ADM.gameSpeed !== 1 || ADM.hideNames || SPEC.on)) { if (!(NET.active && NET.host)) { ADM.freeze = false; ADM.gameSpeed = 1; } modStopLocal(); }
   }
 }
@@ -4296,7 +4333,7 @@ function newGame() {
   restoreJoy();
   closeTask(); closeVentMenu(); clearTimeout(revealTimer);
   ['menu', 'endScr', 'meeting', 'eject', 'splash', 'killed', 'reveal', 'hnsRole', 'pause', 'mapOv', 'sabMenu', 'redTint', 'vitals', 'engTimer'].forEach(id => show(id, false));
-  admReset(); const admRole = admTakeRole(); game._admRole = admRole; clearFxList(); closePicker(); clearEmotes(); resetSabState(); setupWinter(); sbApply();
+  admReset(); const admRole = admTakeRole() || nrTakeMe(); game._admRole = admRole; game._nrSubs = null; clearFxList(); closePicker(); clearEmotes(); resetSabState(); setupWinter(); sbApply();
   const admBotsDelta = isAdmin() ? ADMQ.bots : 0; admApplyQueue();
   clearWorld(); nextId = 0;
   const HN = game.lobbySettings.mode === 'hns'; game.hns = HN ? hnsNewState() : null; game.zmb = !HN && game.lobbySettings.mode === 'zmb' && !game.freeplay ? zmbNewState() : null;
@@ -4317,6 +4354,7 @@ function newGame() {
   if (admRole ? admRole.team === 'impostor' : Math.random() < S.playerImpostorChance) me.role = 'impostor';
   let need = S.impostorCount - (me.role === 'impostor' ? 1 : 0);
   for (const b of shuffle(game.players.filter(p => p.isBot))) { if (need <= 0) break; b.role = 'impostor'; need--; }
+  nrApply(game.players, S.impostorCount);
   }
   game.totalTasks = 0; game.doneTasks = 0;
   for (const p of game.players) {
@@ -4330,7 +4368,7 @@ function newGame() {
   initBrains();
   game.cooldowns = { kill: 10, sabotage: 15, emergency: 15, botSab: 40, ping: 0, engVent: 8, vitals: 8 }; game.vitals = null; game.impMsgs = []; impRender(); show('impBox', false); show('impToast', false); show('impBtn', false); game.partnerPing = null; game.lastKillT = null;
   game.sabotage = { type: null, t: 0, timer: 0, fixer: null }; game.time = 0; game.prun = null; progRun();
-  assignRoles(); game._admRole = null;
+  assignRoles(); game._admRole = null; nrDone();
   if (admRole) admMarkUsed();
   spawnAroundTable(); refreshTags(); refreshVisibility();
   cam.yaw = 0; cam.pitch = 0.95; cam.dist = innerWidth < innerHeight ? 15 : 13; camTarget.set(BUTTON_POS.x, 1, BUTTON_POS.z);
@@ -6153,9 +6191,10 @@ function assignRoles() {
   for (const p of game.players) p.sub = null;
   if (game.hns) { for (const p of game.players) { p.engCd = game.time + 99999; p.sciNext = game.time + 99999; p.deathT = null; p.deathRoom = null; } return; }
   if (forced && ROLE_DEFS[forced] && ROLE_DEFS[forced].team === me.role) me.sub = forced;
+  const NF = game._nrSubs || []; for (const [p, R] of NF) p.sub = R.sub && ROLE_DEFS[R.sub] ? R.sub : null;   // v39: roles picked for other players
   for (const [id, d] of Object.entries(ROLE_DEFS)) {
     const pf = ROLE_PREFIX[id]; if (!L[pf + 'On']) continue;
-    const pool = shuffle(game.players.filter(p => p.role === d.team && !p.sub && !(forced && p === me)));
+    const pool = shuffle(game.players.filter(p => p.role === d.team && !p.sub && !(forced && p === me) && !NF.some(f => f[0] === p)));
     const max = d.team === 'impostor' ? Math.min(L[pf + 'Count'], L.impostors) : L[pf + 'Count'];
     for (let i = game.players.filter(p => p.sub === id).length; i < max && pool.length; i++) if (Math.random() * 100 < L[pf + 'Chance']) pool.pop().sub = id;
   }
@@ -7269,6 +7308,8 @@ function renderAdmin() {
   if (isShown('staffPanel') === false) return;
   if (!isAdmin()) { if (myRank() === 'mod') modRender(); return; }
   if (admTab === 'perm') renderPerm();
+  if (admTab === 'helpers') renderHelpersTab();
+  if (admTab === 'roles') admNrRender();
   admRenderDoors();
   const inG = admInGame();
   $('staffPanel').classList.toggle('ho', NET.active && !NET.host);
@@ -7732,7 +7773,7 @@ function netErrText(e) {
 }
 function onMsg(t, bad) { const m = $('onMsg'); if (!m) return; m.textContent = t || ''; m.className = 'accmsg' + (t ? (bad ? ' bad' : ' ok') : ''); }
 function showNetOv(title, sub, btn = 'LEAVE', done = false) { $('netOvT').textContent = title; $('netOvS').textContent = sub || ''; $('netOvBtn').textContent = btn; $('netOv').classList.toggle('done', done); show('netOv'); }
-function myNetInfo() { const P = game.profile, a = curAcc(), r = accRank(); return { name: String(P.name || 'Player').slice(0, 16), prof: { color: P.color, hat: P.hat, outfit: P.outfit, pet: P.pet }, rank: r === 'admin' || r === 'mod' ? r : null, founder: isFounderAcc(a), x: myX(), acc: a ? a.username : null, mt: a && a.modTok ? a.modTok : null }; }
+function myNetInfo() { const P = game.profile, a = curAcc(), r = accRank(); return { name: String(P.name || 'Player').slice(0, 16), prof: { color: P.color, hat: P.hat, outfit: P.outfit, pet: P.pet }, rank: r === 'admin' || r === 'mod' ? r : null, founder: isFounderAcc(a), x: myX(), acc: a ? a.username : null, mt: a && a.modTok ? a.modTok : null, ht: a && a.helpTok ? a.helpTok : null, hc: !!(a && a.helper === true) }; }
 function cleanInfo(d) {
   const rank = d.rank === 'admin' ? 'admin' : null, founder = !!d.founder && rank === 'admin';   // a client's "mod" claim is ignored: the host decides (hostModCheck)
   const pr = d.prof || {}, ok = (list, v) => (list.some(x => x.id === v) && (founder || !isFounderItem(v)) ? v : 'none');
@@ -7752,7 +7793,7 @@ function netCleanup(keepPeer) {
   clearTimeout(NET.rt); clearTimeout(NET.joinTO);
   if (!keepPeer) try { if (NET.peer && !NET.peer.destroyed) NET.peer.destroy(); } catch (e) {}
   const wasActive = NET.active;
-  Object.assign(NET, { active: false, host: false, client: false, phase: null, peer: null, conn: null, code: null, members: [], bots: 0, pub: false, room: null, myPid: null, lost: 0, fails: 0, leaving: false, ended: false, joined: false, ovAction: null, modOn: false, cw: false, gs: 1 });
+  Object.assign(NET, { active: false, host: false, client: false, phase: null, peer: null, conn: null, code: null, members: [], bots: 0, pub: false, room: null, myPid: null, lost: 0, fails: 0, leaving: false, ended: false, joined: false, ovAction: null, modOn: false, helperOn: false, cw: false, gs: 1 });
   show('netOv', false);
   if (wasActive) { game.lobbySettings = loadLobbySettings(); applyLobbySettings(); }
 }
@@ -7883,7 +7924,7 @@ function fkName(taken) {
   }
   return 'Nova' + (100 + Math.floor(Math.random() * 900));
 }
-function fkLevel() { return Math.max(1, Math.min(LV_MAX, 1 + Math.floor(Math.pow(Math.random(), 1.7) * LV_MAX))); }
+function fkLevel() { return Math.max(1, Math.min(LV_LEGEND, 1 + Math.floor(Math.pow(Math.random(), 1.7) * LV_LEGEND))); }
 function fkAllowed(key, lv) { const r = PROG_RULES[key]; return !r || (!r.founder && !r.event && (!r.lv || lv >= r.lv)); }
 function fkTaken() {
   const t = new Set(COLORS.map(c => foldName(c.name)));
@@ -7943,18 +7984,19 @@ function hostData(conn, d) {
     if (old) {   // the same player reconnecting: their character never left
       old.conn = conn; old.down = false; old.left = false; if (NET.phase === 'room') Object.assign(old, cleanInfo(d));
       const p = byId(old.pid); if (p) p.netDown = false;
-      netWelcome(old); hostModCheck(old, d); if (NET.phase === 'game') toastAll(`📶 ${old.name} reconnected`); hostRoomBroadcast(); return;
+      netWelcome(old); hostModCheck(old, d); hostHelperCheck(old, d); if (NET.phase === 'game') toastAll(`📶 ${old.name} reconnected`); hostRoomBroadcast(); return;
     }
     if (NET.phase !== 'room') { hostReject(conn, 'The game has already started. Try again after this round.'); return; }
     if (hostCount() >= NET_MAX && fkList().length) fkRemove(1);   // v30: a real player always gets the seat
     if (hostCount() >= NET_MAX) { hostReject(conn, `This room is full (${NET_MAX} players).`); return; }
     m = Object.assign({ key: key || Math.random().toString(36).slice(2), conn, pid: null, down: false }, cleanInfo(d));
-    NET.members.push(m); netWelcome(m); hostModCheck(m, d); toast(`👋 ${m.name} joined`); SFX.click(); hostRoomBroadcast(); return;
+    NET.members.push(m); netWelcome(m); hostModCheck(m, d); hostHelperCheck(m, d); toast(`👋 ${m.name} joined`); SFX.click(); hostRoomBroadcast(); return;
   }
   if (!m) return;
   if (d.t === 'in') hostInput(m, d);
   else if (d.t === 'act') hostAct(m, d);
   else if (d.t === 'modact') hostModAct(m, d);
+  else if (d.t === 'hact') hostHelperAct(m, d);
   else if (d.t === 'prof') { if (NET.phase === 'room') { Object.assign(m, cleanInfo(d)); hostRoomBroadcast(); } }
   else if (d.t === 'bye') hostMemberLeft(m);
   else if (d.t === 'vc') vcHostRx(m, d);
@@ -8057,9 +8099,11 @@ function netHostRoster(me) {
 function netHostImpostors(me, admRole) {
   if (game.lobbySettings.mode === 'hns') return hnsAssignSeekers(me, admRole);
   const S = game.settings, all = game.players;
-  let need = Math.max(1, Math.min(S.impostorCount, Math.floor((all.length - 1) / 2)));
+  const want = Math.max(1, Math.min(S.impostorCount, Math.floor((all.length - 1) / 2)));
+  let need = want;
   if (admRole && admRole.team === 'impostor') { me.role = 'impostor'; need--; }
   for (const p of shuffle(all.filter(p => !(admRole && p === me)))) { if (need <= 0) break; if (p.role === 'impostor') continue; p.role = 'impostor'; need--; }
+  nrApply(all, want);
 }
 function netPlayerInfo(p, viewer) {
   const imp = viewer && viewer.role === 'impostor';
@@ -8077,15 +8121,15 @@ function hostInput(m, d) {
   const p = byId(m.pid); if (!p || NET.phase !== 'game') return;
   const x = +d.x, z = +d.z; if (!isFinite(x) || !isFinite(z)) return;
   p.netT = { x: Math.max(MINX, Math.min(MAXX, x)), z: Math.max(MINZ, Math.min(MAXZ, z)), r: +d.r || 0 }; p.netMv = !!d.m;
-  const h = !!d.h && p.alive;
-  if (h && !p.netHidden) { let best = null, bd = 3; for (const v of VENTS) { const dd = pdist(p.netT, v); if (dd < bd) { bd = dd; best = v; } } if (best) { openLid(best); witnessVent(p, best); } }
+  const h = !!d.h && p.alive; p.netInvis = h && !!d.i;
+  if (h && !p.netHidden && !p.netInvis) { let best = null, bd = 3; for (const v of VENTS) { const dd = pdist(p.netT, v); if (dd < bd) { bd = dd; best = v; } } if (best) { openLid(best); witnessVent(p, best); } }
   p.netHidden = h;
 }
 function hostAct(m, d) {
   const p = byId(m.pid); if (!p || NET.phase !== 'game') return;
   const S = game.settings, playing = game.state === 'playing';
   switch (d.a) {
-    case 'kill': { const v = byId(+d.v); if (!playing || !v || !p.alive || p.role !== 'impostor' || p.netHidden || (game.hns && hnsFrozen(p))) return; if (pdist(p.netT || pos(p), pos(v)) > S.killRange + 2.5) return; A.kill(p.id, v.id); break; }
+    case 'kill': { const v = byId(+d.v); if (!playing || !v || !p.alive || p.role !== 'impostor' || (p.netHidden && !p.netInvis) || (game.hns && hnsFrozen(p))) return; if (pdist(p.netT || pos(p), pos(v)) > S.killRange + 2.5) return; A.kill(p.id, v.id); break; }
     case 'report': { if (!playing || !p.alive) return; const b = game.bodies.find(b => b.victim.id === +d.v); if (!b || pdist(p.netT || pos(p), b.pos) > S.reportRange + 3) return; A.report(p.id, b.victim.id); break; }
     case 'emergency': if (playing && pdist(p.netT || pos(p), BUTTON_POS) < 5) A.emergency(p.id); break;
     case 'vote': A.vote(p.id, d.v === 'skip' ? 'skip' : +d.v); break;
@@ -8196,6 +8240,8 @@ function clientData(d) {
     case 'toast': toast(String(d.x).slice(0, 140), 2600); break;
     case 'mod': clientModMsg(d); break;
     case 'modres': clientModRes(d); break;
+    case 'helper': clientHelperMsg(d); break;
+    case 'hres': clientHelperRes(d); break;
     case 'vc': vcClient(d); break;
     case 'bye': if (d.host) netHostLeft(); break;
   }
@@ -8204,7 +8250,7 @@ function netClientStart(d) {
   NET.phase = 'game'; NET.myPid = d.you;
   restoreJoy(); closeTask(); closeVentMenu(); clearTimeout(revealTimer);
   ['menu', 'endScr', 'meeting', 'eject', 'splash', 'killed', 'reveal', 'hnsRole', 'pause', 'mapOv', 'sabMenu', 'redTint', 'vitals', 'engTimer', 'lobbySet', 'lobbyHud'].forEach(id => show(id, false));
-  admReset(); clearWorld(); openDoors();
+  admReset(); clearWorld(); openDoors(); setTimeout(() => { try { helperApply(); } catch (e) {} }, 500);
   game.lobbySettings = Object.assign({}, LOBBY_DEFAULTS, d.L || {}); applyLobbySettings();
   try { setupWinter(); sbApply(); } catch (e) {}
   game.hns = game.lobbySettings.mode === 'hns' ? hnsNewState() : null; game.zmb = game.lobbySettings.mode === 'zmb' ? zmbNewState() : null;
@@ -8329,7 +8375,7 @@ function clientEnd(d) {
 }
 function clientSendInput() {
   const me = game.player, P = pos(me), L = NET._ml || (NET._ml = { x: P.x, z: P.z }), mv = Math.hypot(P.x - L.x, P.z - L.z) > 0.02; L.x = P.x; L.z = P.z;
-  netSendHost({ t: 'in', x: r2(P.x), z: r2(P.z), r: r2(me.rotY || 0), m: mv ? 1 : 0, h: game.inVent ? 1 : 0 });
+  netSendHost({ t: 'in', x: r2(P.x), z: r2(P.z), r: r2(me.rotY || 0), m: mv ? 1 : 0, h: (game.inVent || ADM.invis) ? 1 : 0, i: (ADM.invis && !game.inVent) ? 1 : 0 });
 }
 /* action requests: on a client the host decides; single player / host use the originals */
 {
@@ -8420,6 +8466,7 @@ function hnsAssignSeekers(me, admRole) {
   for (const p of chosen) { if (need <= 0) break; p.role = 'impostor'; need--; }
   const keepCrew = admRole && admRole.team === 'crew' ? me : null;
   for (const p of shuffle(all.filter(p => p.role !== 'impostor' && p !== keepCrew))) { if (need <= 0) break; p.role = 'impostor'; need--; }
+  nrApply(all, Math.max(1, Math.min(L.hsSeekers, all.length - 1)));
 }
 /* ---- seeker look: red suit + black mask with glowing eyes ---- */
 function hnsMask() {
@@ -9192,6 +9239,299 @@ Object.assign(game.helpers, {
     ask: text => permAsk(text, () => {}),
   },
 });
+
+/* ============ v39: Helpers + next-round roles for other players ============
+   Admin (ŞEVKETReal) can pick any player's role for the NEXT round (host decides; used up when the round starts)
+   and can appoint Helpers from the admin panel. A Helper has a small separate panel with ONLY:
+   next-round role, speed and invisibility. Same trust model as mods: the host decides who is a Helper in a room
+   (a saved token only auto-grants when the admin hosts); nothing secret is stored in the client. */
+const NR = {};                                          // host / offline: key -> { role, by }   ('me' = this player)
+const HELP = { speed: 1, invis: false, nr: {}, used: false };
+const HELPLIST_KEY = 'au3d_helper_list';
+function helpList() { try { const l = JSON.parse(STORE.getItem(HELPLIST_KEY) || '[]'); return Array.isArray(l) ? l.filter(e => e && typeof e.u === 'string') : []; } catch (e) { return []; } }
+function helpListSave(l) { try { STORE.setItem(HELPLIST_KEY, JSON.stringify(l.slice(-100))); } catch (e) {} }
+function helpListPut(u, tok) { const l = helpList().filter(e => foldName(e.u) !== foldName(u)); l.push({ u, tok, t: Date.now() }); helpListSave(l); }
+function helpListDrop(u) { const l = helpList(), n = l.filter(e => foldName(e.u) !== foldName(u)); helpListSave(n); return n.length !== l.length; }
+const helpListHas = (u, tok) => !!u && typeof tok === 'string' && tok.length >= 16 && helpList().some(e => foldName(e.u) === foldName(u) && e.tok === tok);
+
+/* ---- who is a helper (this device) ---- */
+function helperOn() {
+  try {
+    if (isAdmin()) return false;
+    if (NET.active && NET.client) return !!NET.helperOn;          // in someone else's room the host decides
+    const a = curAcc(); return !!(a && a.helper === true && !isReservedName(a.username));
+  } catch (e) { return false; }
+}
+
+/* ---- next-round roles ---- */
+const nrMode = () => { const L = (NET.active && NET.client && NET.room && NET.room.L && typeof NET.room.L === 'object') ? NET.room.L : game.lobbySettings; return game.hns ? 'hns' : (L && L.mode) || 'normal'; };
+const nrHns = () => nrMode() === 'hns';
+const nrRoleOk = r => !!ADM_ROLES[r] && (!nrHns() || r === 'crew' || r === 'impostor');
+function nrRoleOptions() { return nrHns() ? [['crew', '🙈 Hider'], ['impostor', '👹 Seeker']] : Object.entries(ADM_ROLES).map(([k, v]) => [k, v.label]); }
+function nrRoleLabel(r) { if (nrHns() && (r === 'crew' || r === 'impostor')) return r === 'crew' ? '🙈 Hider' : '👹 Seeker'; return ADM_ROLES[r] ? ADM_ROLES[r].label : r; }
+// players a role can be picked for (host / offline). key scheme matches hnsFindPick: me | key:<member> | ci:<color>
+function nrRoster() {
+  const out = [], me = game.player;
+  const add = (key, name, hex, bot) => out.push({ key, name, hex, bot: !!bot, me: key === 'me' });
+  if (admInGame() && me) { for (const p of game.players) add(p === me ? 'me' : p.isBot ? 'ci:' + p.colorIdx : 'key:' + (p.netKey || ''), p.name, p.hex, p.isBot); return out.filter(r => r.key !== 'key:'); }
+  add('me', (game.profile && game.profile.name) || 'You', COLORS[game.profile.color].hex, false);
+  if (NET.active && NET.host) {
+    for (const m of NET.members) if (!m.self && !m.left) add('key:' + m.key, m.shown || m.name, COLORS[m.ci != null ? m.ci : m.prof.color].hex, false);
+    for (const f of fkList()) add('ci:' + f.ci, f.name, COLORS[f.ci].hex, true);
+  } else if (!NET.active) {
+    for (const r of (game.lobbyRoster && game.lobbyRoster.length ? game.lobbyRoster : (LB.roster || []))) if (r.ci !== game.profile.color) add('ci:' + r.ci, r.name, COLORS[r.ci].hex, true);
+  }
+  return out;
+}
+function nrCur(key) { if (key === 'me' && isAdmin()) return ADM.nextRole || ''; const e = NR[key]; return e ? e.role : ''; }
+function nrSetLocal(key, role, by) {
+  if (role && !nrRoleOk(role)) return { ok: false, error: 'Unknown role' };
+  const r = nrRoster().find(x => x.key === key); if (!r) return { ok: false, error: 'Player not found' };
+  if (key === 'me') { if (isAdmin()) ADM.nextRole = role || null; else if (role) NR.me = { role, by: by || 'helper' }; else delete NR.me; }
+  else if (role) NR[key] = { role, by: by || 'admin' }; else delete NR[key];
+  nrPushHelpers(); try { if (staffOpen()) renderAdmin(); if (helperPanelOpen()) helperRender(); } catch (e) {}
+  return { ok: true, msg: role ? `🎭 ${r.name}: ${nrRoleLabel(role)} next round` : `🎲 ${r.name}: random role next round`, name: r.name };
+}
+function nrDropBy(by) { let n = 0; for (const k of Object.keys(NR)) if (NR[k].by === by) { delete NR[k]; n++; } if (n) nrPushHelpers(); return n; }
+function nrClearAll() { for (const k of Object.keys(NR)) delete NR[k]; nrPushHelpers(); }
+// team balance + forced roles, called by the role code right before sub-roles are handed out
+function nrApply(players, target) {
+  const forced = [];
+  for (const [k, e] of Object.entries(NR)) {
+    if (k === 'me') continue;
+    const p = hnsFindPick(k), R = ADM_ROLES[e.role];
+    if (p && R && players.includes(p) && p !== game.player) forced.push([p, R]);
+  }
+  game._nrSubs = forced;
+  if (!forced.length) return 0;
+  for (const [p, R] of forced) p.role = R.team === 'impostor' ? 'impostor' : 'crew';
+  const locked = new Set(forced.map(f => f[0])); if (game._admRole && game.player) locked.add(game.player);
+  let cur = players.filter(p => p.role === 'impostor').length;
+  while (cur > target) { const c = shuffle(players.filter(p => p.role === 'impostor' && !locked.has(p))); if (!c.length) break; c[0].role = 'crew'; cur--; }
+  while (cur < target) { const c = shuffle(players.filter(p => p.role !== 'impostor' && !locked.has(p))); if (!c.length) break; c[0].role = 'impostor'; cur++; }
+  return forced.length;
+}
+function nrTakeMe() { const e = NR.me; delete NR.me; return e && ADM_ROLES[e.role] && nrRoleOk(e.role) ? ADM_ROLES[e.role] : null; }
+function nrDone() {   // picks are used up once the roles are handed out
+  const used = (game._nrSubs || []).length; game._nrSubs = null;
+  for (const k of Object.keys(NR)) delete NR[k];
+  nrPushHelpers(); if (used) admMarkUsed();
+  try { if (staffOpen()) renderAdmin(); } catch (e) {}
+}
+// host: map a key from a client's room list to an internal key (never the host / an admin)
+function nrHostKey(raw) {
+  raw = String(raw || '').slice(0, 64); if (!raw) return null;
+  const m = NET.members.find(x => !x.self && !x.left && x.key === raw && x.rank !== 'admin'); if (m) return 'key:' + m.key;
+  const f = fkList().find(x => x.key === raw); return f ? 'ci:' + f.ci : null;
+}
+function nrViewFor() {   // { room-list key: role } for the helper panel
+  const v = {};
+  for (const [k, e] of Object.entries(NR)) {
+    if (k.startsWith('key:')) v[k.slice(4)] = e.role;
+    else if (k.startsWith('ci:')) { const f = fkList().find(x => x.ci === +k.slice(3)); if (f) v[f.key] = e.role; }
+  }
+  return v;
+}
+function nrPushHelpers() { if (!NET.host) return; const nr = nrViewFor(); for (const m of NET.members) if (!m.self && m.conn && m.helperOk) netTo(m.conn, { t: 'hres', nr }); }
+
+/* ---- host: granting / removing Helpers (same trust model as mods) ---- */
+function hostHelperCheck(m, d) {
+  if (m.self) return;
+  if (d) { m.ht = typeof d.ht === 'string' ? d.ht.slice(0, 64) : null; m.claimHelp = !!d.hc; }
+  const was = !!m.helperOk;
+  let ok = !!m.helperGranted;
+  if (!ok && canGrant() && m.acc && helpListHas(m.acc, m.ht)) ok = true;
+  if (isReservedName(m.name) || isReservedName(m.acc) || m.rank === 'admin') ok = false;
+  m.helperOk = ok;
+  if (ok) { netTo(m.conn, { t: 'helper', on: true, auto: !m.helperGranted }); netTo(m.conn, { t: 'hres', nr: nrViewFor() }); }
+  else if ((m.claimHelp || m.ht) && canGrant()) { netTo(m.conn, { t: 'helper', on: false, why: 'list' }); m.claimHelp = false; m.ht = null; }
+  if (was !== ok) { try { if (staffOpen()) renderAdmin(); } catch (e) {} }
+}
+function hostSetHelper(m, on) {
+  if (!NET.host || !canGrant()) return { ok: false, error: 'Only ŞEVKETReal can do this' };
+  if (!m || m.self) return { ok: false, error: 'Pick another player' };
+  if (m.rank === 'admin') return { ok: false, error: `${m.name} is an Admin` };
+  if (isReservedName(m.name) || isReservedName(m.acc)) return { ok: false, error: 'That name is reserved' };
+  if (on) {
+    const tok = modTokNew(); m.helperGranted = true; m.helperOk = true; m.ht = tok;
+    if (m.acc) helpListPut(m.acc, tok);
+    netTo(m.conn, { t: 'helper', on: true, tok: m.acc ? tok : null, by: curAcc().username });
+    netTo(m.conn, { t: 'hres', nr: nrViewFor() });
+  } else {
+    if (m.acc) helpListDrop(m.acc);
+    m.helperGranted = false; m.helperOk = false; m.ht = null; m.claimHelp = false;
+    nrDropBy(m.key);
+    netTo(m.conn, { t: 'helper', on: false });
+  }
+  try { if (staffOpen()) renderAdmin(); } catch (e) {}
+  return { ok: true, msg: on ? `🤝 ${m.name} is now a Helper` : `${m.name} is no longer a Helper` };
+}
+function admSetHelper(name, on) {   // accounts on the admin's own device
+  if (!canGrant()) return false; const a = accGet(name); if (!a || a.rank === 'admin' || isReservedName(a.username)) return false;
+  if (on) { a.helper = true; a.helpTok = modTokNew(); helpListPut(a.username, a.helpTok); } else { delete a.helper; delete a.helpTok; helpListDrop(a.username); }
+  accPut(a);
+  if (NET.host) for (const m of NET.members) if (!m.self && m.acc && foldName(m.acc) === foldName(a.username) && !!m.helperOk !== on) hostSetHelper(m, on);
+  admSay(on ? `🤝 ${a.username} is now a Helper` : `${a.username} is no longer a Helper`, false); syncHelperChrome(); return true;
+}
+function helperRemoveSaved(u) {
+  helpListDrop(u); const a = accGet(u); if (a && a.helper) { delete a.helper; delete a.helpTok; accPut(a); }
+  if (NET.host) for (const m of NET.members) if (!m.self && m.acc && foldName(m.acc) === foldName(u) && m.helperOk) hostSetHelper(m, false);
+  admSay(`${u} was removed from the helper list`, false); syncHelperChrome();
+}
+/* ---- client: the host tells us our Helper status ---- */
+function clientHelperMsg(d) {
+  const on = !!d.on, was = !!NET.helperOn; NET.helperOn = on;
+  const a = curAcc();
+  if (a && a.rank !== 'admin') { if (on) { a.helper = true; if (typeof d.tok === 'string') a.helpTok = d.tok; } else { delete a.helper; delete a.helpTok; } accPut(a); }
+  if (!on) helperLocalOff();
+  syncHelperChrome(); try { renderAccUI(); } catch (e) {}
+  if (on && !was) toast(d.auto ? '🤝 Helper tools active in this room' : '🤝 ŞEVKETReal made you a Helper! Open the Helper panel with 🤝', 3600);
+  if (!on && (was || d.why)) toast(d.why ? '🤝 Your Helper status is not valid here and was removed' : 'Your Helper status was removed', 3200);
+}
+function helperLocalOff() {
+  HELP.speed = 1; HELP.nr = {}; const wasInv = HELP.invis; HELP.invis = false;
+  if (!isAdmin()) { ADM.speed = 1; if (ADM.invis || wasInv) { ADM.invis = false; if (game.player) setGhostLook(game.player, !game.player.alive); } }
+  closeHelperPanel(); syncHelperChrome();
+}
+function clientHelperRes(d) {
+  if (d.nr && typeof d.nr === 'object') { HELP.nr = {}; for (const [k, v] of Object.entries(d.nr)) if (ADM_ROLES[v]) HELP.nr[String(k).slice(0, 64)] = v; }
+  if (d.x) toast(String(d.x).slice(0, 120), 2200);
+  if (helperPanelOpen()) helperRender();
+}
+// host: a helper's request. ONLY next-round roles travel here; speed and invisibility are local to the helper's own player.
+function hostHelperAct(m, d) {
+  const k = String(d.k || '');
+  if (!m.helperOk) { netTo(m.conn, { t: 'hres', x: '⛔ You are not a Helper in this room' }); return; }
+  if (k !== 'role') { netTo(m.conn, { t: 'hres', x: '⛔ Helpers cannot do that' }); return; }
+  const key = nrHostKey(d.key), role = d.role ? String(d.role).slice(0, 20) : '';
+  if (!key) { netTo(m.conn, { t: 'hres', x: '⚠ Pick a player', nr: nrViewFor() }); return; }
+  if (role && !nrRoleOk(role)) { netTo(m.conn, { t: 'hres', x: '⚠ Unknown role', nr: nrViewFor() }); return; }
+  if (role) NR[key] = { role, by: m.key }; else delete NR[key];
+  const who = key.startsWith('key:') ? ((NET.members.find(x => x.key === key.slice(4)) || {}).name || 'Player') : ((fkList().find(f => f.ci === +key.slice(3)) || {}).name || 'Player');
+  netTo(m.conn, { t: 'hres', x: role ? `🎭 ${who}: ${nrRoleLabel(role)} next round` : `🎲 ${who}: random role next round`, nr: nrViewFor() });
+  try { if (staffOpen()) renderAdmin(); } catch (e) {}
+}
+
+/* ---- helper actions (UI side) ---- */
+function helperRoster() {
+  if (NET.active && NET.client) return (NET.room && NET.room.list ? NET.room.list : []).filter(m => !m.host && m.rank !== 'admin' && !m.founder).map(m => ({ key: m.key, name: m.name, hex: COLORS[m.ci != null ? m.ci : m.prof.color].hex, me: m.key === NET.myKey }));
+  return nrRoster();
+}
+function helperCurRole(key) { return NET.active && NET.client ? (HELP.nr[key] || '') : nrCur(key); }
+function helperSetRole(key, role) {
+  if (!helperOn() && !isAdmin()) return { ok: false, error: 'Not a Helper' };
+  if (NET.active && NET.client) { netSendHost({ t: 'hact', k: 'role', key, role: role || null }); return { ok: true }; }
+  const r = nrSetLocal(key, role, 'helper'); if (r.ok) toast(r.msg, 1800); return r;
+}
+function helperMarkUsed() { if (!game.adminUsed) game.adminUsed = true; $('admNote').textContent = '🤝 Helper tools used — stats off'; show('admNote', true); }
+function helperApply() {
+  if (!helperOn() || !admInGame()) return;
+  ADM.speed = HELP.speed;
+  if (!!ADM.invis !== !!HELP.invis) { ADM.invis = !!HELP.invis; if (game.player) setGhostLook(game.player, ADM.invis || !game.player.alive); }
+  if ((HELP.speed !== 1 || HELP.invis) && !game.adminUsed) helperMarkUsed();
+}
+function helperSetSpeed(v) { if (!helperOn()) return false; HELP.speed = Math.max(1, Math.min(3, Math.round((+v || 1) * 2) / 2)); helperApply(); if (helperPanelOpen()) helperRender(); return true; }
+function helperSetInvis(on) { if (!helperOn()) return false; HELP.invis = !!on; helperApply(); if (helperPanelOpen()) helperRender(); return true; }
+const helperPanelOpen = () => !!$('helperPanel') && $('helperPanel').classList.contains('open');
+function openHelperPanel() { if (!helperOn()) return false; const P = $('helperPanel'); P.classList.remove('hidden'); requestAnimationFrame(() => requestAnimationFrame(() => { P.classList.add('open'); helperRender(); syncHelperChrome(); })); helperRender(); SFX.click(); return true; }
+function closeHelperPanel() { const P = $('helperPanel'); if (!P) return; P.classList.remove('open'); setTimeout(() => { if (!P.classList.contains('open')) P.classList.add('hidden'); }, 280); const f = $('helperFab'); if (f) f.classList.remove('on'); }
+function syncHelperChrome() {
+  const f = $('helperFab'); if (!f) return;
+  const want = helperOn() && (game.state !== 'menu' || NET.active) && !document.body.classList.contains('phoOn');
+  show('helperFab', want); f.classList.toggle('on', helperPanelOpen()); document.body.classList.toggle('helperFab', want);
+  if (!want && (helperPanelOpen() || !$('helperPanel').classList.contains('hidden'))) closeHelperPanel();
+  $('helperPanel').style.setProperty('--sb', staffReserve() + 'px');
+}
+function nrRowsHTML(roster, who, skipMe) {
+  const opts = nrRoleOptions();
+  return roster.filter(r => !(skipMe && r.me)).map(r => {
+    const cur = who === 'hp' ? helperCurRole(r.key) : nrCur(r.key);
+    return `<div class="nrrow"><span class="pdot" style="background:${hexCss(r.hex)}"></span><span class="pn">${escHtml(r.name)}${r.me ? ' (You)' : ''}</span><select class="ain nrsel" data-nr="${escHtml(r.key)}" data-who="${who}" aria-label="Next-round role for ${escHtml(r.name)}"><option value="">🎲 Random</option>${opts.map(([k, l]) => `<option value="${k}"${cur === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
+  }).join('');
+}
+function helperRender() {
+  if (!helperPanelOpen() || !helperOn()) return;
+  const roster = helperRoster();
+  setPanelHTML('hpRoles', nrRowsHTML(roster, 'hp', false) || '<div class="snote">Nobody to pick yet.</div>');
+  $('hpRoleNote').textContent = nrHns() ? 'Hide and Seek: pick Hider or Seeker. Applies when the next round starts, then clears.' : 'Applies when the next round starts, then clears.';
+  $('hpSpeedV').textContent = HELP.speed + 'x'; if (document.activeElement !== $('hpSpeed')) $('hpSpeed').value = HELP.speed;
+  const b = $('hpInvis'); b.classList.toggle('on', !!HELP.invis); b.querySelector('i').textContent = HELP.invis ? 'ON' : 'OFF';
+  $('hpNote').textContent = admInGame() ? 'Speed and invisibility work right now. Stats are off for this round once you use them.' : 'Speed and invisibility switch on when the round starts.';
+}
+function admNrRender() {
+  if (!isAdmin()) return;
+  const roster = nrRoster(), rows = nrRowsHTML(roster, 'adm', true), n = Object.keys(NR).filter(k => k !== 'me').length;
+  setPanelHTML('admNrList', rows || '<div class="snote">Start a lobby or a room to see players here.</div>');
+  $('admNrCount').textContent = n ? `${n} picked` : '';
+  show('admNrClear', n > 0);
+}
+function renderHelpersTab() {
+  if (!canGrant()) return;
+  const esc = escHtml, meK = curAcc() ? accKey(curAcc().username) : '';
+  let room = '';
+  if (NET.active && NET.host) {
+    const ms = NET.members.filter(m => !m.self && !m.left);
+    room = ms.map(m => { const on = !!m.helperOk;
+      const btn = m.rank === 'admin' ? '<span class="arl">Admin</span>' : isReservedName(m.name) ? '<span class="arl">Reserved</span>' : on ? `<button type="button" class="mini red" data-hrm="room:${esc(m.key)}">Remove</button>` : `<button type="button" class="mini blue" data-hmk="room:${esc(m.key)}">Add Helper</button>`;
+      return `<div class="arow">${on ? '<span class="hbadge">🤝</span>' : ''}<span class="an${on ? ' hlpn' : ''}">${esc(m.name)}</span>${m.acc ? '' : '<span class="arl">guest</span>'}${m.down ? '<span class="arl">📶</span>' : ''}${btn}</div>`; }).join('') || '<div class="snote">Nobody else is in your room yet.</div>';
+  } else room = `<div class="snote">${NET.active ? 'Only the host can add Helpers in a room.' : 'Create an online room to add Helpers from the players in it.'}</div>`;
+  setPanelHTML('hlpRoom', room);
+  const L = helpList();
+  setPanelHTML('hlpList', L.length ? L.map(e => `<div class="arow"><span class="hbadge">🤝</span><span class="an hlpn">${esc(e.u)}</span><button type="button" class="mini red" data-hrm="list:${esc(e.u)}">Remove</button></div>`).join('') : '<div class="snote">No saved Helpers yet.</div>');
+  const accs = Object.values(accAll()).filter(a => accKey(a.username) !== meK).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  setPanelHTML('hlpAccs', accs.length ? accs.map(a => { const btn = a.rank === 'admin' ? '<span class="arl">Admin</span>' : isReservedName(a.username) ? '<span class="arl">Reserved</span>' : a.helper ? `<button type="button" class="mini red" data-hrm="acc:${esc(a.username)}">Remove</button>` : `<button type="button" class="mini blue" data-hmk="acc:${esc(a.username)}">Add Helper</button>`;
+    return `<div class="arow">${accBadgeHTML(a)}<span class="an${a.helper ? ' hlpn' : ''}">${esc(a.username)}</span>${btn}</div>`; }).join('') : '<div class="snote">No other accounts on this device.</div>');
+}
+function initHelpers() {
+  const fab = $('helperFab'); if (!fab) return;
+  fab.onclick = e => { e.stopPropagation(); if (helperPanelOpen()) closeHelperPanel(); else openHelperPanel(); };
+  $('hpClose').onclick = () => { closeHelperPanel(); SFX.click(); };
+  $('hpSpeed').oninput = e => { helperSetSpeed(+e.target.value); };
+  $('hpInvis').onclick = () => { helperSetInvis(!HELP.invis); SFX.click(); };
+  $('admNrClear').onclick = () => { if (!isAdmin()) return; if (NET.active && !NET.host) { admSay('⚠ Host only', false); return; } nrClearAll(); admSay('🎲 All next-round role picks cleared', false); renderAdmin(); };
+  document.addEventListener('change', e => {
+    const s = e.target && e.target.closest ? e.target.closest('select[data-nr]') : null; if (!s) return;
+    const key = s.dataset.nr, role = s.value || null;
+    if (s.dataset.who === 'adm') {
+      if (!isAdmin()) return;
+      if (NET.active && !NET.host) { s.value = ''; admSay('⚠ Host only', false); return; }
+      const r = nrSetLocal(key, role, 'admin'); admSay(r.ok ? r.msg : '⚠ ' + r.error, false); renderAdmin();
+    } else if (s.dataset.who === 'hp') { const r = helperSetRole(key, role); if (!r.ok) toast('⚠ ' + (r.error || 'Not allowed'), 1800); }
+  });
+  $('staffPanel').addEventListener('click', e => {
+    const t = e.target.closest('[data-hmk],[data-hrm]'); if (!t || !canGrant()) return;
+    const on = !!t.dataset.hmk, ref = t.dataset.hmk || t.dataset.hrm, i = ref.indexOf(':'), kind = ref.slice(0, i), id = ref.slice(i + 1);
+    if (kind === 'room') { const m = NET.members.find(x => x.key === id); if (!m) return; const r = hostSetHelper(m, on); admSay(r.ok ? r.msg : '⚠ ' + r.error, false); }
+    else if (kind === 'acc') admSetHelper(id, on);
+    else if (kind === 'list') helperRemoveSaved(id);
+    renderHelpersTab();
+  });
+  setInterval(() => {
+    syncHelperChrome();
+    if (!helperOn() && (HELP.speed !== 1 || HELP.invis)) { HELP.speed = 1; HELP.invis = false; }
+    helperApply();
+    if (helperPanelOpen()) helperRender();
+    if (staffOpen() && isAdmin() && admTab === 'helpers') renderHelpersTab();
+  }, 500);
+}
+Object.assign(game.helpers, {
+  helper: {
+    state: () => ({ on: helperOn(), netOn: !!NET.helperOn, fab: isShown('helperFab'), panel: helperPanelOpen(), speed: HELP.speed, invis: HELP.invis, admSpeed: ADM.speed, admInvis: ADM.invis, nr: Object.assign({}, HELP.nr), used: !!game.adminUsed }),
+    grant: (who, on = true) => { const m = NET.members.find(x => !x.self && (x.key === who || x.name === who || x.acc === who)); return m ? hostSetHelper(m, on) : { ok: false, error: 'not found' }; },
+    members: () => NET.members.map(m => ({ key: m.key, name: m.name, acc: m.acc || null, helperOk: !!m.helperOk })),
+    setAcc: (name, on) => admSetHelper(name, on), list: () => helpList().map(e => e.u),
+    open: () => openHelperPanel(), close: () => closeHelperPanel(),
+    roster: () => helperRoster().map(r => ({ key: r.key, name: r.name, me: !!r.me })),
+    setRole: (key, role) => helperSetRole(key, role), setSpeed: v => helperSetSpeed(v), setInvis: on => helperSetInvis(on),
+    send: msg => netSendHost(msg), render: () => { helperRender(); return $('hpRoles').innerHTML.length; },
+  },
+  nr: {
+    state: () => ({ nr: JSON.parse(JSON.stringify(NR)), roster: nrRoster().map(r => ({ key: r.key, name: r.name, bot: r.bot })), mode: nrMode() }),
+    set: (key, role) => nrSetLocal(key, role || null, 'admin'), clear: () => nrClearAll(),
+    roleOf: name => { const p = game.players.find(x => x.name === name); return p ? { role: p.role, sub: p.sub || null } : null; },
+  },
+});
+
 
 /* ============ v19: "HE WAS WITH US..." — comms saboteur camera haunt ============
    Only the impostor who triggered the Communications sabotage sees this, and only
@@ -11240,8 +11580,10 @@ game.helpers.newyear = {
 };
 
 /* ============ v17 #10: What's New ============ */
-const WN_KEY = 'au3d_wn38';
+const WN_KEY = 'au3d_wn39';
 const WN17 = [
+  { ic: '💯', t: 'Max level 100', d: 'The level cap is now 100. Levels 51 to 100 take 5,000 XP each, earn a Veteran XP bonus (+1% per level above 50) and give bonus coins at levels 60, 70, 80, 90 and 100. Reach level 100 to show MAX and unlock the Max Level achievement.' },
+  { ic: '🤝', t: 'Staff tools', d: 'ŞEVKETReal can now pick roles for other players in the next round and appoint Helpers. A Helper gets a small panel with only next-round roles, speed and invisibility, and can be removed at any time.' },
   { ic: '🛰️', t: 'Online play', d: 'Online matches now start on the same ship and spawn as a solo game. In a room each color can only be used by one player — taken colors are locked in Customize. Voice chat On/Off applies to everyone in the room, ghosts can only talk to other ghosts, and the room name is no longer shown on the HUD during play.' },
   { ic: '🙈', t: 'Hide and Seek', d: 'Hide and Seek seekers now have a distinct in-game look: a dark red glowing visor, a red aura, a slightly bigger silhouette and an eerie red light (Hide and Seek only). Hide and Seek also opens on a themed role screen, and the Seeker Kill button uses hand-drawn splat art. In Settings you can pick Button Style: Animated or Classic. Art by Sedi Şirketi.' },
   { ic: '👑', t: 'Admin panel', d: 'The admin crown and PANEL now appear only when you are logged in as the Founder account (ŞEVKETReal) and admin is unlocked. Other accounts, guests and the welcome screen stay clean.' },
@@ -13048,7 +13390,7 @@ buildMap();
 roomLights.forEach(l => { l.userData.base = l.color.clone(); }); hemi.userData.base = hemi.color.clone(); envify(scene, 0.4);
 buildMenuScene();
 applyQuality();
-initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { au3dLogVisit('visit'); } catch (e) {} try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initCams(); initFpv(); renderAccUI(); try { initUI24(); } catch (e) {} try { initLdb26(); } catch (e) { console.warn('ldb26', e); } try { initS27(); } catch (e) { console.warn('s27', e); } goMenu('mLogin');
+initDaily(); initReplay(); initPhoto(); initVoice(); initSettings17(); initCon17(); initCos17(); initStats17(); initFreeplay17(); initNewYear17(); initWhatsNew17(); initFriends20(); initPubRooms(); initAccounts(); try { au3dLogVisit('visit'); } catch (e) {} try { initWardScroll23(); } catch (e) {} initAdmin(); initMod(); initHelpers(); initCams(); initFpv(); renderAccUI(); try { initUI24(); } catch (e) {} try { initLdb26(); } catch (e) { console.warn('ldb26', e); } try { initS27(); } catch (e) { console.warn('s27', e); } goMenu('mLogin');
 show('loading', false);
 loop();
 </script>
