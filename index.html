@@ -985,8 +985,13 @@ body.joy17 #hud #joyK{left:calc(50% - 25px)!important;top:calc(50% - 25px)!impor
 .st17b{font-size:11px;font-weight:900;border-radius:10px;padding:2px 7px;border:2px solid}.st17b.fo{color:#ffd700;border-color:#ffd700;background:#3b0066}.st17b.ad{color:#e0b0ff;border-color:#c084fc;background:#2a0050}.st17b.md{color:#6cb6ff;border-color:#6cb6ff}.st17b.lv{color:#ffe066;border-color:#ffe06688}
 .st17fav{font-size:12px;color:#ccd}.st17grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.st17grid div{background:#ffffff10;border-radius:10px;padding:6px;text-align:center}.st17grid b{display:block;font-size:18px}.st17grid span{font-size:11px;color:#9ab}
 .st17card h4{margin:8px 0 4px;font-size:13px;color:#9fd8ff}.st17bar{display:grid;grid-template-columns:110px 1fr 30px;gap:6px;align-items:center;font-size:12px;margin:3px 0}.st17bar div{height:14px;border-radius:7px;background:#ffffff14;overflow:hidden}.st17bar i{display:block;height:100%;border-radius:7px;min-width:4px}.st17bar b{text-align:right}.st17none{font-size:12px;color:#889}
-#fp17{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:35;display:flex;gap:5px;align-items:center;background:#0d1b2acc;border:2px solid #7dff8a;border-radius:12px;padding:4px 6px;font-size:12px;font-weight:800}#fp17 b{color:#7dff8a}#fp17 select{max-width:120px;background:#1b2233;color:#fff;border:1px solid #fff4;border-radius:7px;font-size:12px;padding:3px}#fp17 button{background:#1b2233;color:#fff;border:1px solid #fff4;border-radius:7px;padding:4px 6px;font-size:13px;cursor:pointer}
-@media (max-width:520px){#fp17{top:auto;bottom:178px}}
+#fp17{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:35;display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(454px,96vw);box-sizing:border-box;background:#0d1b2acc;border:2px solid #7dff8a;border-radius:12px;padding:4px 6px;font-size:12px;font-weight:800}#fp17 b{color:#7dff8a}#fp17 select{max-width:110px;background:#1b2233;color:#fff;border:1px solid #fff4;border-radius:7px;font-size:12px;padding:3px}#fp17 button{background:#1b2233;color:#fff;border:1px solid #fff4;border-radius:7px;padding:4px 6px;font-size:13px;cursor:pointer;min-height:28px}
+.fpN{display:inline-flex;align-items:center;gap:3px}.fpN b{min-width:22px;text-align:center;color:#7dff8a}#fp17 .fpN button{min-width:28px;padding:3px 6px}
+#fp17Set{position:fixed;left:50%;top:52px;transform:translateX(-50%);z-index:36;width:min(340px,94vw);box-sizing:border-box;background:#0d1b2af2;border:2px solid #7dff8a;border-radius:14px;padding:10px 12px 12px;color:#fff;font-size:13px;text-align:left}
+.fpSetH{font-weight:900;color:#7dff8a;margin:0 0 8px;font-size:14px}.fpSetRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-weight:800}
+.fpTog{min-width:52px;border-radius:999px;border:2px solid #fff4;background:#1b2233;color:#fff;padding:5px 10px;font-weight:800;cursor:pointer}.fpTog.on{border-color:#7dff8a;background:#7dff8a22;color:#c8ffd0}
+.fpSetHint{margin:8px 0 10px;font-size:12px;line-height:1.45;opacity:.9;font-weight:700}
+@media (max-width:520px){#fp17{top:auto;bottom:178px}#fp17Set{top:auto;bottom:230px}}
 .pmode.mfp .pmi{filter:drop-shadow(0 0 6px #7dff8a)}
 #tut17{z-index:97;background:#000c}#tut17 .card{width:min(400px,92vw);text-align:center;padding:16px}.tutIc{font-size:64px;line-height:1.1;animation:tutB 1.4s ease-in-out infinite}@keyframes tutB{50%{transform:translateY(-6px)}}.tutN{font-size:11px;color:#9ab;font-weight:800;letter-spacing:1px}#tut17 h3{margin:4px 0;font-size:22px}#tut17 p{font-size:14px;line-height:1.45;color:#dde}
 .tutDots{display:flex;gap:6px;justify-content:center;margin:10px 0}.tutDots i{width:10px;height:10px;border-radius:50%;background:#fff3}.tutDots i.on{background:#ffd34d;transform:scale(1.25)}.tutDots i.done{background:#7dff8a}.tutBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -1060,9 +1065,17 @@ body.zmbOn #aKill,body.zmbOn #aVent,body.zmbOn #aSab,body.zmbOn #aReport,body.zm
 #mPubRooms h2{margin:0 0 8px}
 .pubTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .pubTop .snote{margin:0;text-align:left;flex:1}
-#pubList{display:flex;flex-direction:column;gap:8px;max-height:min(58vh,520px);overflow:auto;text-align:left;margin:8px 0 10px}
+.pubFilters{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;text-align:left}
+.pubFRow{display:flex;align-items:center;gap:8px;min-width:0}
+.pubFLab{flex:none;width:58px;font-size:11px;font-weight:800;opacity:.75;letter-spacing:.4px;text-transform:uppercase}
+.pubFChips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1;padding:2px 0 4px;scrollbar-width:thin}
+.pubChip{flex:none;border:2px solid #ffffff33;background:#ffffff10;color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:32px}
+.pubChip.on{border-color:#7dff8a;background:#7dff8a22;color:#c8ffd0}
+.pubCount{font-size:12px;font-weight:800;opacity:.8;text-align:left;margin:2px 0 4px;min-height:16px}
+#pubList{display:flex;flex-direction:column;gap:8px;max-height:min(46vh,420px);overflow:auto;text-align:left;margin:8px 0 10px}
 .pubEmpty{padding:28px 12px;opacity:.85;font-weight:800;line-height:1.45}
 .pubRow{display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:14px;background:#ffffff0f;border:2px solid #ffffff22}
+.pubRow.full{opacity:.78}
 .pubMeta{flex:1;min-width:0}
 .pubMeta b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pubMeta span{display:block;font-size:12px;opacity:.8;margin-top:2px}
@@ -1637,7 +1650,13 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
     <button class="btn sm" data-go="mPlay">◀ BACK</button></div></div>
   <div id="mPubRooms" class="panel hidden"><div class="card">
     <div class="pubTop"><h2>🌍 PUBLIC ROOMS</h2><button type="button" class="btn sm" id="pubRefresh">🔄 REFRESH</button></div>
-    <div class="snote" id="pubHint">Open lobbies anyone can join. Auto-refreshes every 5 seconds.</div>
+    <div class="snote" id="pubHint">Open lobbies anyone can join. Filter by mode, map or space. Auto-refreshes every 5 seconds.</div>
+    <div id="pubFilters" class="pubFilters">
+      <div class="pubFRow" id="pubFModeRow"><span class="pubFLab">Mode</span><div class="pubFChips" id="pubFMode"></div></div>
+      <div class="pubFRow" id="pubFMapRow"><span class="pubFLab">Map</span><div class="pubFChips" id="pubFMap"></div></div>
+      <div class="pubFRow" id="pubFPlayRow"><span class="pubFLab">Players</span><div class="pubFChips" id="pubFPlay"></div></div>
+    </div>
+    <div id="pubCount" class="pubCount"></div>
     <div id="pubMsg" class="accmsg"></div>
     <div id="pubList"></div>
     <button class="btn sm" type="button" id="pubBack">◀ BACK</button>
@@ -1787,7 +1806,7 @@ window.UIB_CREDIT='UI by Sedi Şirketi';
 <div id="s17Set" class="ov hidden"><div class="card"><button type="button" id="s17X" aria-label="Close">✕</button><h2>⚙️ SETTINGS</h2><div id="s17Body"></div></div></div>
 <div id="st17" class="ov hidden"><div class="card"><button type="button" id="st17X" aria-label="Close">✕</button><h2>📊 PROFILE</h2><div id="st17Body"></div><div style="text-align:center;margin-top:10px"><button type="button" class="btn green sm" id="st17Share">🖼️ SHARE CARD</button></div></div></div>
 <div id="tut17" class="ov hidden"><div class="card"><div id="tut17Body"></div></div></div>
-<div id="fp17" class="hidden"><b>🧪 FREEPLAY</b><select id="fp17Role" aria-label="Role"></select><button type="button" id="fp17Tasks" title="Reset tasks">✅</button><button type="button" id="fp17Rev" title="Revive dummies">♻️</button><button type="button" id="fp17Exit" title="Exit">🚪</button></div>
+<div id="fp17" class="hidden"><b>🧪 FREEPLAY</b><select id="fp17Role" aria-label="Role"></select><span class="fpN" title="Number of dummies"><button type="button" id="fp17Minus" aria-label="Fewer dummies">−</button><b id="fp17Nlab">5</b><button type="button" id="fp17Plus" aria-label="More dummies">+</button></span><button type="button" id="fp17SetBtn" title="Practice settings">⚙️</button><button type="button" id="fp17Tasks" title="Reset tasks">✅</button><button type="button" id="fp17Rev" title="Revive dummies">♻️</button><button type="button" id="fp17Exit" title="Exit">🚪</button></div><div id="fp17Set" class="hidden"><div class="fpSetH">🧪 Practice settings</div><div class="fpSetRow"><span>Dummies</span><button type="button" id="fp17On" class="fpTog on">On</button></div><div class="fpSetRow"><span>Number</span><span class="fpN"><button type="button" id="fp17Minus2" aria-label="Fewer dummies">−</button><b id="fp17Nlab2">5</b><button type="button" id="fp17Plus2" aria-label="More dummies">+</button></span></div><p class="fpSetHint">Dummies stand at task stations around the map (Navigation, Reactor and more) so you can practice killing and reporting. Only you can report a body or press the emergency button — dummies never call a meeting.</p><button type="button" class="btn sm" id="fp17SetX">Close</button></div>
 <div id="zmbHud" class="hidden"></div>
 <div id="wn17" class="ov hidden"><div class="card" id="wn17Body"></div></div>
 <div id="pause" class="ov hidden"><div class="card" style="text-align:center;min-width:300px">
@@ -4341,7 +4360,7 @@ function newGame() {
   const me = createPlayer(P.color, P.name, 'local', P.hat, P.outfit, P.pet);
   game.players.push(me); game.player = me; setRankSprite(me, myRank()); applyX(me, myX());
   if (NET.host) netHostRoster(me); else {
-  const nBots = HN ? hnsBotTarget(admBotsDelta) : Math.max(S.impostorCount + 2, Math.min(10, COLORS.length - 1, S.botCount + admBotsDelta));
+  const nBots = game.freeplay ? Math.max(0, Math.min(10, S.botCount)) : (HN ? hnsBotTarget(admBotsDelta) : Math.max(S.impostorCount + 2, Math.min(10, COLORS.length - 1, S.botCount + admBotsDelta)));
   const roster = game.lobbyRoster && game.lobbyRoster.length === nBots && !game.lobbyRoster.some(r => r.ci === P.color) ? game.lobbyRoster : null;
   if (roster) for (const r of roster) game.players.push(createPlayer(r.ci, r.name, 'bot', r.hat, r.outfit, r.pet));
   else { const keep = (game.lobbyRoster || []).filter(r => r.ci !== P.color).slice(0, nBots); for (const r of keep) game.players.push(createPlayer(r.ci, r.name, 'bot', r.hat, r.outfit, r.pet));
@@ -4489,8 +4508,8 @@ function updateHUD() {
 /* ============ Core actions (by player id: ready for networking) ============ */
 const A = game.actions;
 A.kill = (killerId, victimId) => { if (game.zmb) return false; const k = byId(killerId), v = byId(victimId); if (game.hns && (hnsFrozen(k) || hnsHidden(v))) return false; if (phInvis(k)) return false; if (k && v && k.alive && v.alive && k.role === 'impostor' && v.role === 'crew') { if (isShielded(v)) { blockKill(k, v); return false; } kill(k, v); return true; } return false; };
-A.report = (playerId, victimId) => { if (game.hns || game.zmb) return false; const p = byId(playerId), b = game.bodies.find(b => b.victim.id === victimId); if (p && b && p.alive) { startMeeting({ type: 'report', caller: p, body: b }); return true; } return false; };
-A.emergency = playerId => { if (game.hns || game.zmb) return false; const p = byId(playerId); const left = p && p.emLeft != null ? p.emLeft : game.emergencyLeft; if (!p || !p.alive || left <= 0 || game.sabotage.type) return false; if (p.emLeft != null) p.emLeft--; else game.emergencyLeft--; if (p === game.player) game.emergencyLeft = p.emLeft != null ? p.emLeft : game.emergencyLeft; startMeeting({ type: 'emergency', caller: p }); return true; };
+A.report = (playerId, victimId) => { if (game.hns || game.zmb) return false; const p = byId(playerId), b = game.bodies.find(b => b.victim.id === victimId); if (p && isPracticeDummy(p)) return false; if (p && b && p.alive) { startMeeting({ type: 'report', caller: p, body: b }); return true; } return false; };
+A.emergency = playerId => { if (game.hns || game.zmb) return false; const p = byId(playerId); if (p && isPracticeDummy(p)) return false; const left = p && p.emLeft != null ? p.emLeft : game.emergencyLeft; if (!p || !p.alive || left <= 0 || game.sabotage.type) return false; if (p.emLeft != null) p.emLeft--; else game.emergencyLeft--; if (p === game.player) game.emergencyLeft = p.emLeft != null ? p.emLeft : game.emergencyLeft; startMeeting({ type: 'emergency', caller: p }); return true; };
 A.vote = (playerId, target) => castVote(byId(playerId), target);
 A.sabotage = (playerId, type) => { if (game.hns || game.zmb) return false; const p = byId(playerId); if (!p || p.role !== 'impostor' || game.sabotage.type) return false; startSabotage(type, p); return true; };
 A.fixSabotage = playerId => fixSabotage(byId(playerId));
@@ -4653,7 +4672,7 @@ function kill(killer, victim) {
   const sk = shownAs(killer) !== victim ? shownAs(killer) : killer;
   const stackIds = game._stackKill ? alivePlayers().filter(o => o !== victim && pdist(pos(o), vp) < 2.8).map(o => o.id) : null;
   for (const b of game.players) {
-    if (!b.isBot || !b.alive || b.role !== 'crew' || b === victim) continue;
+    if (!b.isBot || !b.alive || b.role !== 'crew' || b === victim || isPracticeDummy(b)) continue;
     const d = pdist(pos(b), vp);
     if (stackIds && stackIds.includes(b.id)) { for (const id of stackIds) if (id !== b.id) { b.sus[id] += 3; setReason(b, id, 'stack'); } b.mem.reason._stack = stackIds.filter(id => id !== b.id); b.ai.reportBody = body; b.ai.reportDelay = rand(0.4, 1); continue; }
     if (!invK && (b.mem ? canSee(b, vp, 11) : d < wr)) { b.sus[sk.id] = Math.max(b.sus[sk.id], 0) + 14; b.cleared.delete(sk.id); b.ai.witnessed = sk.id; if (b.mem) setReason(b, sk.id, 'kill', true); b.ai.reportBody = body; b.ai.reportDelay = rand(0.8, 2); }
@@ -4952,6 +4971,7 @@ function botFollow(b, dt) {
   return true;
 }
 function updateBot(b, dt) {
+  if (isPracticeDummy(b)) { if (b.ai) { b.ai.wantMeeting = false; b.ai.reportBody = null; } animate(b, false, dt); return; }
   if (game.hns) return hnsBot(b, dt);
   if (game.zmb) return zmbBot(b, dt);
   const ai = b.ai;
@@ -10949,7 +10969,7 @@ function noiseAlert(x, z, name) {
   // a crew bot that hears it goes and reports (the nearest one within 30 units)
   if (!NET.phase || NET.phase !== 'game' || NET.host) {
     const body = game.bodies.find(b => Math.abs(b.pos.x - x) < 0.6 && Math.abs(b.pos.z - z) < 0.6);
-    let best = null, bd = 30; for (const b of game.players) if (b.isBot && b.alive && b.role === 'crew' && !b.ai.reportBody) { const dd = pdist(pos(b), { x, z }); if (dd < bd) { bd = dd; best = b; } }
+    let best = null, bd = 30; for (const b of game.players) if (b.isBot && b.alive && b.role === 'crew' && !b.ai.reportBody && !isPracticeDummy(b)) { const dd = pdist(pos(b), { x, z }); if (dd < bd) { bd = dd; best = b; } }
     if (best && body) { best.ai.reportBody = body; best.ai.reportDelay = rand(2.5, 4.5); }
   }
 }
@@ -11282,25 +11302,118 @@ Object.assign(game.helpers, { stats17: { get: () => st17Get(), render: () => (op
    skippable, reopen from GUIDE. */
 const FP17 = { prev: null };
 const FP_ROLES = () => Object.entries(ADM_ROLES).map(([k, v]) => [k, v.label]);
+/* v40 practice dummies — stand at task stations; only real players report / call meetings */
+const FP40_KEY = 'au3d_fp40', FP40_MAX = 10;
+const FP40 = { n: 5, on: true, setOpen: false };
+const FP_SPOT_IDS = ['nav_chart', 'reac_num', 'weap_ast', 'elec_wires', 'med_scan', 'shld_prime', 'admin_swipe', 'stor_trash', 'o2_wires', 'comm_dl', 'ue_fuel', 'le_fuel', 'cafe_dl'];
+function isPracticeDummy(p) { return !!(p && (p.dummy || p.isDummy || (game.freeplay && p.isBot && p !== game.player))); }
+function fpLoad() {
+  let n = 5, on = true;
+  try { const o = JSON.parse(STORE.getItem(FP40_KEY) || '{}'); if (Number.isFinite(+o.n)) n = +o.n; if (o.on != null) on = !!o.on; } catch (e) {}
+  FP40.n = Math.max(0, Math.min(FP40_MAX, n | 0)); FP40.on = !!on; if (FP40.on && FP40.n <= 0) FP40.n = 5;
+}
+function fpSave() { try { STORE.setItem(FP40_KEY, JSON.stringify({ n: FP40.n, on: !!FP40.on })); } catch (e) {} }
+function fpWant() { return FP40.on ? FP40.n : 0; }
+function fpSpotList() {
+  const out = [];
+  for (const id of FP_SPOT_IDS) { const s = STATIONS.find(x => x.id === id); if (s) out.push(s); }
+  if (out.length < FP40_MAX) for (const s of STATIONS) if (!out.includes(s)) out.push(s);
+  return out;
+}
+function fpStandAt(s, k) {
+  const side = (k % 2 ? 1 : -1) * (0.8 + 0.7 * Math.floor(k / 2));
+  const x = s.sx + (s.fz ? side : 0), z = s.sz + (s.fx ? side : 0);
+  return (typeof admStandNear === 'function' && admStandNear(x, z, true)) || { x, z };
+}
+function fpMarkDummy(p) {
+  p.role = 'crew'; p.sub = null; p.dummy = true; p.isDummy = true; p.killCd = 999;
+  if (p.ai) { p.ai.path = []; p.ai.mode = 'idle'; p.ai.wantMeeting = false; p.ai.reportBody = null; }
+}
+function fpPlaceOne(p, idx, spots) {
+  const s = spots[idx % spots.length], k = Math.floor(idx / spots.length);
+  const st = fpStandAt(s, k);
+  p.mesh.position.set(st.x, 0, st.z);
+  p.rotY = Math.atan2(-(s.fx || 0), -(s.fz || 0)); p.mesh.rotation.y = p.rotY;
+  p.fpSpot = s.id; p.fpRoom = s.room;
+}
+function fpPlaceDummies(force) {
+  const spots = fpSpotList(), bots = game.players.filter(p => p.isBot);
+  const keep = new Set();
+  if (!force) for (const p of bots) if (p.fpSpot && p.alive) keep.add(p.fpSpot + '#' + p.id);
+  let slot = 0;
+  const takenSpot = new Set();
+  if (!force) for (const p of bots) if (p.fpSpot && p.alive) takenSpot.add(p.fpSpot);
+  for (const p of bots) {
+    fpMarkDummy(p);
+    if (!force && p.fpSpot && p.alive) continue;
+    while (slot < spots.length && takenSpot.has(spots[slot].id)) slot++;
+    fpPlaceOne(p, slot, spots); takenSpot.add(p.fpSpot); slot++;
+  }
+}
+function fpAddDummy() {
+  const used = new Set(game.players.map(p => p.colorIdx));
+  const free = COLORS.map((c, i) => i).filter(i => !used.has(i)); if (!free.length) return null;
+  const b = createPlayer(free[0], COLORS[free[0]].name, 'bot', 'none', 'none', 'none');
+  game.players.push(b); fpMarkDummy(b); b.tasks = [];
+  for (const o of game.players) { if (!o.sus) o.sus = {}; o.sus[b.id] = 0; b.sus[o.id] = 0; }
+  return b;
+}
+function fpSyncDummies(n, force) {
+  n = Math.max(0, Math.min(FP40_MAX, n | 0));
+  if (!game.freeplay) return n;
+  let bots = game.players.filter(p => p.isBot);
+  while (bots.length > n) { const b = bots.pop(); try { admKick(b); } catch (e) { if (b.mesh) scene.remove(b.mesh); if (b.petObj) scene.remove(b.petObj.root); game.players = game.players.filter(p => p !== b); } }
+  bots = game.players.filter(p => p.isBot);
+  while (bots.length < n) { if (!fpAddDummy()) break; bots = game.players.filter(p => p.isBot); }
+  fpPlaceDummies(!!force);
+  try { refreshTags(); refreshVisibility(); } catch (e) {}
+  return game.players.filter(p => p.isBot).length;
+}
+function fpSetCount(n) {
+  n = Math.max(0, Math.min(FP40_MAX, n | 0));
+  if (n <= 0) { FP40.on = false; } else { FP40.on = true; FP40.n = n; }
+  fpSave(); if (game.freeplay) fpSyncDummies(fpWant(), false); fpRender(); return fpWant();
+}
+function fpSetOn(on) { FP40.on = !!on; if (FP40.on && FP40.n <= 0) FP40.n = 5; fpSave(); if (game.freeplay) fpSyncDummies(fpWant(), !!on); fpRender(); return FP40.on; }
+function fpToggleSet(on) {
+  const P = $('fp17Set'); if (!P) return false;
+  FP40.setOpen = on == null ? !FP40.setOpen : !!on;
+  if (!game.freeplay) FP40.setOpen = false;
+  show('fp17Set', FP40.setOpen); return FP40.setOpen;
+}
+function fpDummyInfo() {
+  return game.players.filter(p => p.isBot).map(p => ({ name: p.name, room: roomAt(pos(p).x, pos(p).z), x: +pos(p).x.toFixed(2), z: +pos(p).z.toFixed(2), alive: !!p.alive, dummy: isPracticeDummy(p), spot: p.fpSpot || null }));
+}
+function fpNLabel() { return FP40.on ? String(FP40.n) : 'Off'; }
 function startFreeplay(roleKey = 'crew') {
   const R = ADM_ROLES[roleKey] || ADM_ROLES.crew, S = game.settings, L = game.lobbySettings;
   if (!FP17.prev) FP17.prev = { bc: S.botCount, imps: S.impostorCount, nc: S.noCooldown, ch: S.playerImpostorChance, fs: S.forceSub, mode: L.mode };
-  game.freeplay = { role: roleKey }; S.botCount = 5; S.impostorCount = 1; S.noCooldown = true;
+  game.freeplay = { role: roleKey }; S.botCount = fpWant(); S.impostorCount = 1; S.noCooldown = true;
   S.playerImpostorChance = R.team === 'impostor' ? 1 : 0; S.forceSub = R.sub || null; L.mode = 'classic';
   const offs = Object.values(ROLE_PREFIX).map(pf => [pf, L[pf + 'On']]); for (const [pf] of offs) L[pf + 'On'] = false;   // only the picked role
   try { ensureAudio(); goMenu(null); newGame(); } finally { L.mode = FP17.prev.mode; for (const [pf, v] of offs) L[pf + 'On'] = v; }
-  for (const p of game.players) if (p.isBot) { p.role = 'crew'; p.sub = null; p.dummy = true; p.killCd = 999; }
+  for (const p of game.players) if (p.isBot) fpMarkDummy(p);
+  try { fpPlaceDummies(true); } catch (e) { console.warn('fpPlace', e); }
   const me = game.player; me.tasks = pickTasks(99); game.totalTasks = me.role === 'crew' ? me.tasks.length : 0; game.doneTasks = 0;
   try { buildTaskList(); refreshTags(); } catch (e) {}
-  show('fp17'); fpRender(); return { role: me.role, sub: me.sub };
+  show('fp17'); fpToggleSet(false); fpRender(); return { role: me.role, sub: me.sub };
 }
 function fpRender() {
   const me = game.player; if (!me || !game.freeplay) return;
-  $('fp17Role').innerHTML = FP_ROLES().map(([k, l]) => `<option value="${k}"${k === game.freeplay.role ? ' selected' : ''}>${l}</option>`).join('');
+  const sel = $('fp17Role');
+  if (sel && sel !== document.activeElement) sel.innerHTML = FP_ROLES().map(([k, l]) => `<option value="${k}"${k === game.freeplay.role ? ' selected' : ''}>${l}</option>`).join('');
+  for (const id of ['fp17Nlab', 'fp17Nlab2']) { const el = $(id); if (el) el.textContent = fpNLabel(); }
+  const tog = $('fp17On'); if (tog) { tog.textContent = FP40.on ? 'On' : 'Off'; tog.classList.toggle('on', !!FP40.on); }
 }
-function fpRevive() { let n = 0; for (const p of game.players) if (p.isBot && !p.alive) { admRevive(p); n++; } try { refreshTags(); refreshVisibility(); } catch (e) {} toast(n ? `♻️ ${n} dummies are back` : 'All dummies are alive'); return n; }
+function fpRevive() { let n = 0; const spots = fpSpotList();
+  for (const p of game.players) if (p.isBot && !p.alive) {
+    const spot = p.fpSpot, room = p.fpRoom; admRevive(p);
+    const s = spots.find(x => x.id === spot) || spots.find(x => x.room === room);
+    if (s) fpPlaceOne(p, Math.max(0, spots.indexOf(s)), spots); n++;
+  }
+  try { refreshTags(); refreshVisibility(); } catch (e) {} toast(n ? `♻️ ${n} dummies are back at their stations` : 'All dummies are alive'); return n; }
 function fpCleanup() {
-  if (!game.freeplay) return; game.freeplay = null; show('fp17', false);
+  if (!game.freeplay) return; game.freeplay = null; show('fp17', false); fpToggleSet(false);
   const P = FP17.prev, S = game.settings; if (P) { S.botCount = P.bc; S.impostorCount = P.imps; S.noCooldown = P.nc; S.playerImpostorChance = P.ch; S.forceSub = P.fs; } FP17.prev = null;
   try { applyLobbySettings(); } catch (e) {}
 }
@@ -11331,17 +11444,31 @@ function tutAuto() {   // first launch only (not in automated test browsers)
   return true;
 }
 function initFreeplay17() {
+  fpLoad();
   $('bModeFp').onclick = () => { SFX.click(); startFreeplay('crew'); };
   $('fp17Role').onchange = e => startFreeplay(e.target.value);
   $('fp17Rev').onclick = () => fpRevive(); $('fp17Exit').onclick = () => fpExit();
   $('fp17Tasks').onclick = () => { const me = game.player; if (!me) return; me.tasks = pickTasks(99); buildTaskList(); toast('✅ All tasks reset'); };
+  const bump = d => { SFX.click(); const cur = fpWant(); fpSetCount(Math.max(0, (FP40.on ? FP40.n : 0) + d)); };
+  const bind = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+  bind('fp17Minus', () => bump(-1)); bind('fp17Plus', () => bump(1));
+  bind('fp17Minus2', () => bump(-1)); bind('fp17Plus2', () => bump(1));
+  bind('fp17SetBtn', () => { SFX.click(); fpToggleSet(); });
+  bind('fp17SetX', () => { SFX.click(); fpToggleSet(false); });
+  bind('fp17On', () => { SFX.click(); fpSetOn(!FP40.on); });
   $('tut17Body').addEventListener('click', e => { const b = e.target.closest('[data-tut]'); if (!b) return; const a = b.dataset.tut; SFX.click();
     if (a === 'next') { tutStep = Math.min(TUT.length - 1, tutStep + 1); tutRender(); } else if (a === 'back') { tutStep = Math.max(0, tutStep - 1); tutRender(); }
     else if (a === 'fp') { openTutorial(false); startFreeplay('crew'); } else openTutorial(false); });
   $('bTut17').onclick = () => openTutorial();
   FP17.auto = tutAuto();
 }
-Object.assign(game.helpers, { freeplay: { start: r => startFreeplay(r), revive: fpRevive, exit: fpExit, state: () => ({ on: !!game.freeplay, role: game.freeplay && game.freeplay.role, me: game.player && [game.player.role, game.player.sub], bar: isShown('fp17'), dummies: game.players.filter(p => p.isBot).length, alive: game.players.filter(p => p.isBot && p.alive).length, tasks: game.player ? game.player.tasks.length : 0, noCd: game.settings.noCooldown, state: game.state }) },
+Object.assign(game.helpers, { freeplay: { start: r => startFreeplay(r), revive: fpRevive, exit: fpExit,
+    state: () => ({ on: !!game.freeplay, role: game.freeplay && game.freeplay.role, me: game.player && [game.player.role, game.player.sub], bar: isShown('fp17'), dummies: game.players.filter(p => p.isBot).length, alive: game.players.filter(p => p.isBot && p.alive).length, tasks: game.player ? game.player.tasks.length : 0, noCd: game.settings.noCooldown, state: game.state, count: fpWant(), dummyOn: !!FP40.on, setOpen: !!FP40.setOpen, n: FP40.n }),
+    setCount: n => fpSetCount(n), setOn: on => fpSetOn(on), settings: () => ({ n: FP40.n, on: !!FP40.on, want: fpWant(), max: FP40_MAX }),
+    openSettings: () => fpToggleSet(true), closeSettings: () => fpToggleSet(false),
+    dummiesAt: () => fpDummyInfo(), isDummy: p => isPracticeDummy(typeof p === 'object' ? p : byId(p)),
+    view: (x, z) => { const me = game.player; if (!me) return false; me.mesh.position.set(x, 0, z + 3.6); cam.yaw = 0; cam.pitch = 0.48; cam.dist = 9; camTarget.set(x, 1, z + 1.2); return true; },
+    report: (pid, vid) => A.report(pid, vid), emergency: pid => A.emergency(pid) },
   tutorial: { open: () => openTutorial(), next: () => { tutStep = Math.min(TUT.length - 1, tutStep + 1); tutRender(); return tutStep; }, close: () => openTutorial(false), state: () => ({ shown: isShown('tut17'), step: tutStep, n: TUT.length, title: $('tut17Body').querySelector('h3') ? $('tut17Body').querySelector('h3').textContent : null }) } });
 
 /* ============ v17 surprise 3: Zombie (Infection) mode ============
@@ -11580,8 +11707,10 @@ game.helpers.newyear = {
 };
 
 /* ============ v17 #10: What's New ============ */
-const WN_KEY = 'au3d_wn39';
+const WN_KEY = 'au3d_wn40';
 const WN17 = [
+  { ic: '🧪', t: 'Practice dummies', d: 'In Freeplay, dummy crewmates now stand at task stations around the map — Navigation, Reactor and more — so you can practice killing and reporting. Only you can report a body or press the emergency button. Set how many dummies you want, or turn them off, from the Freeplay bar.' },
+  { ic: '🌍', t: 'Room filters', d: 'The Public Rooms list can be filtered by mode (Classic, Hide and Seek, and more later), map, or rooms that still have space.' },
   { ic: '💯', t: 'Max level 100', d: 'The level cap is now 100. Levels 51 to 100 take 5,000 XP each, earn a Veteran XP bonus (+1% per level above 50) and give bonus coins at levels 60, 70, 80, 90 and 100. Reach level 100 to show MAX and unlock the Max Level achievement.' },
   { ic: '🤝', t: 'Staff tools', d: 'ŞEVKETReal can now pick roles for other players in the next round and appoint Helpers. A Helper gets a small panel with only next-round roles, speed and invisibility, and can be removed at any time.' },
   { ic: '🛰️', t: 'Online play', d: 'Online matches now start on the same ship and spawn as a solo game. In a room each color can only be used by one player — taken colors are locked in Customize. Voice chat On/Off applies to everyone in the room, ghosts can only talk to other ghosts, and the room name is no longer shown on the HUD during play.' },
@@ -12192,7 +12321,7 @@ game.helpers.friends = {
 };
 
 /* ============ v22: Public rooms list (Supabase RPCs, works for guests) ============ */
-const PUB = { list: [], err: '', loading: false, scan: 0, beat: 0 };
+const PUB = { list: [], err: '', loading: false, scan: 0, beat: 0, filt: { mode: 'all', map: 'all', players: 'all' } };
 function pubNewToken() {
   try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
   const b = new Uint8Array(16); (crypto.getRandomValues || (a => { for (let i = 0; i < a.length; i++) a[i] = Math.random() * 256 | 0; }))(b);
@@ -12204,8 +12333,69 @@ function pubToken() { if (!NET.pubToken) NET.pubToken = pubNewToken(); return NE
 function pubHostName() { return String((game.profile && game.profile.name) || 'Player').trim().slice(0, 20) || 'Player'; }
 function pubMapId() { return (game.lobbySettings && game.lobbySettings.map) === 'snow' ? 'snow' : 'skeld'; }
 function pubModeId() { const m = game.lobbySettings && game.lobbySettings.mode; return m === 'hns' || m === 'zmb' ? m : 'classic'; }
-function pubMapLabel(m) { return m === 'snow' ? '❄️ Snow Base' : '🚀 The Skeld'; }
-function pubModeLabel(m) { return m === 'hns' ? 'Hide and Seek' : m === 'zmb' ? 'Zombie' : 'Classic'; }
+/* v40 public-room filters — data-driven so new modes (SNS / VNS / Roulette, …) can be added to ROOM_MODES later */
+const ROOM_MODES = [
+  { id: 'classic', label: 'Classic', short: 'Classic', icon: '🚀' },
+  { id: 'hns', label: 'Hide and Seek', short: 'HnS', icon: '🙈' },
+  { id: 'zmb', label: 'Zombie', short: 'Zombie', icon: '🧟' },
+  /* next version: { id: 'sns', label: 'SNS', short: 'SNS', icon: '🌙' }, { id: 'vns', label: 'VNS', short: 'VNS', icon: '👁️' }, { id: 'roulette', label: 'Roulette', short: 'Roulette', icon: '🎲' }, */
+];
+const ROOM_MAPS = [
+  { id: 'skeld', label: 'The Skeld', icon: '🚀' },
+  { id: 'snow', label: 'Snow Base', icon: '❄️' },
+];
+function pubTitleCase(id) {
+  const s = String(id || '').trim(); if (!s) return 'Classic';
+  if (/^[a-z]{2,5}$/i.test(s)) return s.toUpperCase();
+  return s.replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+function pubModeIdOf(r) { const m = String((r && r.mode) || 'classic'); return (m === 'normal' || m === 'classic' || !m) ? 'classic' : m; }
+function pubMapIdOf(r) { const m = String((r && r.map) || 'skeld'); return m || 'skeld'; }
+function pubModeEntry(id) { return ROOM_MODES.find(m => m.id === id) || { id, label: pubTitleCase(id), short: pubTitleCase(id), icon: '🎮' }; }
+function pubMapEntry(id) { return ROOM_MAPS.find(m => m.id === id) || { id, label: pubTitleCase(id), icon: '🗺️' }; }
+function pubModeCatalog() {
+  const out = ROOM_MODES.slice(), have = new Set(out.map(m => m.id));
+  for (const r of (PUB.list || [])) { const id = pubModeIdOf(r); if (!have.has(id)) { have.add(id); out.push(pubModeEntry(id)); } }
+  return out;
+}
+function pubMapCatalog() {
+  const out = ROOM_MAPS.slice(), have = new Set(out.map(m => m.id));
+  for (const r of (PUB.list || [])) { const id = pubMapIdOf(r); if (!have.has(id)) { have.add(id); out.push(pubMapEntry(id)); } }
+  return out;
+}
+function pubRoomOpen(r) { const n = +r.players || 0, mx = +r.max_players || NET_MAX; return n < mx && !r.in_game; }
+function pubFiltered() {
+  const f = PUB.filt || { mode: 'all', map: 'all', players: 'all' };
+  return (PUB.list || []).filter(r => {
+    if (f.mode !== 'all' && pubModeIdOf(r) !== f.mode) return false;
+    if (f.map !== 'all' && pubMapIdOf(r) !== f.map) return false;
+    if (f.players === 'open' && !pubRoomOpen(r)) return false;
+    return true;
+  });
+}
+function pubSetFilter(k, v) {
+  if (!PUB.filt) PUB.filt = { mode: 'all', map: 'all', players: 'all' };
+  if (k === 'mode' || k === 'map' || k === 'players') PUB.filt[k] = v || 'all';
+  pubRender(); return Object.assign({}, PUB.filt);
+}
+function pubChip(id, label, on) { return `<button type="button" class="pubChip${on ? ' on' : ''}" data-fv="${id}">${label}</button>`; }
+function pubRenderFilters() {
+  const box = $('pubFilters'); if (!box) return;
+  const f = PUB.filt || (PUB.filt = { mode: 'all', map: 'all', players: 'all' });
+  const modes = pubModeCatalog(), maps = pubMapCatalog();
+  const modeH = pubChip('all', 'All', f.mode === 'all') + modes.map(m => pubChip(m.id, `${m.icon} ${m.short || m.label}`, f.mode === m.id)).join('');
+  const mapH = pubChip('all', 'All', f.map === 'all') + maps.map(m => pubChip(m.id, `${m.icon} ${m.label}`, f.map === m.id)).join('');
+  const playH = pubChip('all', 'All rooms', f.players === 'all') + pubChip('open', 'Has space', f.players === 'open');
+  const set = (id, html, rowId, show) => { const el = $(id), row = $(rowId); if (el) el.innerHTML = html; if (row) row.style.display = show ? '' : 'none'; };
+  set('pubFMode', modeH, 'pubFModeRow', true);
+  set('pubFMap', mapH, 'pubFMapRow', maps.length > 1);
+  set('pubFPlay', playH, 'pubFPlayRow', true);
+  box.style.display = '';
+  const bind = (id, key) => { const el = $(id); if (!el || el._pf) return; el._pf = true; el.addEventListener('click', e => { const b = e.target.closest('[data-fv]'); if (!b) return; SFX.click(); pubSetFilter(key, b.dataset.fv); }); };
+  bind('pubFMode', 'mode'); bind('pubFMap', 'map'); bind('pubFPlay', 'players');
+}
+function pubMapLabel(m) { const e = pubMapEntry(m === 'snow' ? 'snow' : (m || 'skeld')); return (e.icon ? e.icon + ' ' : '') + e.label; }
+function pubModeLabel(m) { const e = pubModeEntry(!m || m === 'normal' ? 'classic' : m); return e.label; }
 function pubPlayers() { try { return hostCount(); } catch (e) { return (NET.members ? NET.members.filter(m => !m.left).length : 1) + (NET.bots || 0); } }
 function pubMax() { try { return typeof hnsNetMax === 'function' ? hnsNetMax() : NET_MAX; } catch (e) { return NET_MAX; } }
 
@@ -12262,17 +12452,30 @@ function pubOnClose(keep) { pubStopBeat(); if (NET.host) pubRemove(keep); }
 
 function pubRender() {
   const box = $('pubList'); if (!box) return;
+  try { pubRenderFilters(); } catch (e) {}
   if (PUB.err) $('pubMsg').textContent = PUB.err;
   else $('pubMsg').textContent = PUB.loading && !PUB.list.length ? 'Loading…' : '';
-  if (!PUB.list.length && !PUB.loading) {
+  const all = PUB.list || [], rows = pubFiltered();
+  const cnt = $('pubCount');
+  if (cnt) {
+    if (!all.length && !PUB.loading) cnt.textContent = '';
+    else if (PUB.loading && !all.length) cnt.textContent = '';
+    else cnt.textContent = rows.length === all.length ? (all.length + (all.length === 1 ? ' room' : ' rooms')) : (rows.length + ' of ' + all.length + ' rooms');
+  }
+  if (!all.length && !PUB.loading) {
     box.innerHTML = '<div class="pubEmpty">No public rooms right now. Host one!</div>';
     return;
   }
-  box.innerHTML = PUB.list.map(r => {
+  if (!rows.length) {
+    box.innerHTML = '<div class="pubEmpty">No rooms match these filters.</div>';
+    return;
+  }
+  box.innerHTML = rows.map(r => {
     const code = String(r.code || '').toUpperCase();
     const host = String(r.host_name || 'Player');
     const n = +r.players || 0, mx = +r.max_players || NET_MAX;
-    return `<div class="pubRow" data-code="${code}"><div class="pubMeta"><b>${host.replace(/[<>&]/g, s => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[s]))}</b><span>${pubMapLabel(r.map)} · ${pubModeLabel(r.mode)} · ${n}/${mx} players</span></div><button type="button" class="btn green sm pubJoin" data-code="${code}">JOIN</button></div>`;
+    const full = !pubRoomOpen(r);
+    return `<div class="pubRow${full ? ' full' : ''}" data-code="${code}"><div class="pubMeta"><b>${host.replace(/[<>&]/g, s => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[s]))}</b><span>${pubMapLabel(r.map)} · ${pubModeLabel(r.mode)} · ${n}/${mx} players${full ? ' · Full' : ''}</span></div><button type="button" class="btn green sm pubJoin" data-code="${code}">JOIN</button></div>`;
   }).join('');
   box.querySelectorAll('.pubJoin').forEach(b => { b.onclick = () => pubJoin(b.dataset.code); });
 }
@@ -12306,7 +12509,12 @@ function initPubRooms() {
     refresh: () => pubRefresh(), list: () => PUB.list.slice(),
     upsert: extra => pubUpsert(extra), remove: () => pubRemove(),
     sync: () => pubSync(),
-    state: () => ({ shown: isShown('mPubRooms'), n: PUB.list.length, err: PUB.err, loading: PUB.loading, beating: !!PUB.beat, token: NET.pubToken || null, pub: !!NET.pub, html: ($('pubList') && $('pubList').textContent) || '' })
+    filters: () => Object.assign({}, PUB.filt), setFilter: (k, v) => pubSetFilter(k, v),
+    filtered: () => pubFiltered().slice(),
+    setList: rows => { PUB.list = Array.isArray(rows) ? rows.slice() : []; PUB.err = ''; PUB.loading = false; pubRender(); return pubFiltered().slice(); },
+    catalog: () => ({ modes: pubModeCatalog().map(m => Object.assign({}, m)), maps: pubMapCatalog().map(m => Object.assign({}, m)) }),
+    modeLabel: m => pubModeLabel(m), mapLabel: m => pubMapLabel(m),
+    state: () => ({ shown: isShown('mPubRooms'), n: PUB.list.length, shownN: pubFiltered().length, err: PUB.err, loading: PUB.loading, beating: !!PUB.beat, token: NET.pubToken || null, pub: !!NET.pub, html: ($('pubList') && $('pubList').textContent) || '', filt: Object.assign({}, PUB.filt) })
   };
 }
 
