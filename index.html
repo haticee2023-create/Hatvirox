@@ -5244,7 +5244,7 @@ function updateMeeting(dt) {
     const left = S.discussionTime + S.voteTime - M.t;
     $('meetTimer').textContent = `Voting ends in: ${Math.max(0, Math.ceil(left))}s`;
     let changed = false;
-    for (const b of alivePlayers()) if (b.isBot && M.votes[b.id] === undefined && M.t >= M.voteAt[b.id]) { M.votes[b.id] = botVoteD(b); changed = true; if (M.q && Math.random() < 0.25 && canTalk(M, b, 5)) { const vt = M.votes[b.id]; say(M, b, 0.2, () => ({ t: vt === 'skip' ? pick(['skipped', 'i skipped']) : 'voted ' + nm(byId(vt)) })); } }
+    for (const b of alivePlayers()) if (b.isBot && M.votes[b.id] === undefined && M.t >= M.voteAt[b.id]) { M.votes[b.id] = botVoteD(b); changed = true; if (M.q && Math.random() < 0.25 && canTalk(M, b, 5)) { const vt = M.votes[b.id]; say(M, b, 0.2, () => ({ t: vt === 'skip' ? pick(BT.vote_skip()) : pick(BT.vote_for(byId(vt))) })); } }
     if (changed) renderCards();
     const all = alivePlayers().every(p => M.votes[p.id] !== undefined);
     if (all && M.allT === undefined) M.allT = M.t;
@@ -5446,6 +5446,933 @@ function huntTarget(b) {
   return lonely.length ? pick(lonely) : null;
 }
 
+/* ============ v42: doubled bot talk pools ============ */
+const BT = {
+  accuse_kill(n, M) {
+    return [
+    `${n} killed ${M.body ? nm(M.body.victim) : 'someone'} i saw it!!`,
+    `its ${n} i saw the kill`,
+    `${n} is imp 100% saw the kill`,
+    `I watched ${n} take out ${M.body ? nm(M.body.victim) : 'someone'} with my own eyes`,
+    `that was ${n}, I saw the whole thing happen`,
+    `don't let ${n} talk their way out, I saw the kill`
+    ];
+  },
+  accuse_vent(n) {
+    return [
+    `vote ${n} i saw him vent`,
+    `${n} vented!!`,
+    `${n} came out of the vent in front of me`,
+    `${n} popped out of a vent right next to me`,
+    `I watched ${n} climb into a vent, no question`,
+    `${n} used a vent, I was standing there`
+    ];
+  },
+  accuse_stack(n) {
+    return [
+    `stack kill, ${n} was in it`,
+    `it was a stack, ${n} was right next to the body`,
+    `everyone piled together and ${n} was in that group`,
+    `tight group around the body, ${n} was one of them`
+    ];
+  },
+  accuse_fake(n, why) {
+    return [
+    `${n} was faking ${verb(why.fake.name)} in ${rl(why.fake.room)}`,
+    `${n} fake tasked, bar didnt move`,
+    `${n} stood at ${verb(why.fake.name)} doing nothing`,
+    `${n} stood at ${verb(why.fake.name)} in ${rl(why.fake.room)} but the task never moved`,
+    `I watched ${n} pretend to work, nothing happened`,
+    `${n} was just hovering at ${verb(why.fake.name)}, no progress`
+    ];
+  },
+  accuse_near(n, why) {
+    return [
+    `${n} was in ${rl(why.near)} right before`,
+    `${n} was near the body`,
+    `i saw ${n} leaving ${rl(why.near)}`,
+    `${n} walked out of ${rl(why.near)} just before we found it`,
+    `I passed ${n} by the body in ${rl(why.near)}`,
+    `${n} was the last person I saw in ${rl(why.near)}`
+    ];
+  },
+  accuse_sus(n) {
+    return [
+    `${n} sus`,
+    `${n} kinda sus`,
+    `${n} was acting weird`,
+    `${n} following people`,
+    `something feels off about ${n}`,
+    `${n} has been trailing people all game`,
+    `I don't trust ${n} this round`,
+    `${n} is acting strange, keep an eye on them`
+    ];
+  },
+  alibi_with(room, c) {
+    return [
+    `i was in ${rl(room)} with ${nm(c)}`,
+    `im with ${nm(c)}, we were in ${rl(room)}`,
+    `${nm(c)} can back me up, we were both in ${rl(room)}`,
+    `ask ${nm(c)}, we stayed together in ${rl(room)}`
+    ];
+  },
+  alibi_task(room, task) {
+    return [
+    `i was in ${rl(room)} doing ${verb(task)}`,
+    `my tasks were in ${rl(room)}, I was doing ${verb(task)}`,
+    `stuck on ${verb(task)} in ${rl(room)} the whole time`
+    ];
+  },
+  alibi_alone(room) {
+    return [
+    `i was in ${rl(room)}`,
+    `${rl(room)}`,
+    `i was ${inRoom(room).toLowerCase()} alone`,
+    `I stayed in ${rl(room)} by myself`,
+    `just me in ${rl(room)}, didn't see anyone`,
+    `I was alone in ${rl(room)} finishing work`
+    ];
+  },
+  def_eng() {
+    return [
+    `im engineer, i can vent`,
+    `engineer here, vents are my thing`,
+    `im the engineer lol`,
+    `I'm the Engineer, vents are part of my job`,
+    `Engineer here, that's why I can use vents`,
+    `not shady, I actually have the Engineer role`
+    ];
+  },
+  def_visual(t) {
+    return [
+    `i did ${verb(t.mem.lastTask ? t.mem.lastTask.name : 'Submit Scan')} ask the others`,
+    `i did visual, im clear`,
+    `someone saw my scan`,
+    `I finished a visual, ${verb(t.mem.lastTask ? t.mem.lastTask.name : 'Submit Scan')}, someone must have seen it`,
+    `I did a visual task, I'm cleared`,
+    `check with whoever was nearby, they saw my visual`
+    ];
+  },
+  def_loud(a) {
+    return [
+    `${a} is sus for that`,
+    `why u accusing me ${a}?? sus`,
+    `${a} self report?`,
+    `${a} turning this on me is pretty convenient`,
+    `why is ${a} so focused on me all of a sudden?`,
+    `hold on ${a}, that accusation came out of nowhere`
+    ];
+  },
+  def_crew(a) {
+    return [
+    `wasnt me`,
+    `im crew`,
+    `proof?`,
+    `where ${a}?`,
+    `im literally doing tasks`,
+    `I have been on tasks the whole time`,
+    `I'm crew, I have no reason to do that`,
+    `got any actual proof, or just a guess?`,
+    `where was ${a} when this happened?`,
+    `that wasn't me, I was busy with tasks`
+    ];
+  },
+  def_fake_eng() {
+    return [
+    `im engineer`,
+    `engineer, i can vent`,
+    `im the engineer guys`,
+    `I'm Engineer, that's allowed`,
+    `guys I'm the Engineer, vents are normal for me`,
+    `Engineer role, I can use vents, chill`
+    ];
+  },
+  def_imp_selfrep(a) {
+    return [
+    `${a} self reported tho`,
+    `${a} self report`,
+    `self report lol`,
+    `${a} found it a little too fast, just saying`,
+    `why did ${a} report that so quickly?`,
+    `that report felt way too convenient`
+    ];
+  },
+  def_imp_counter(a) {
+    return [
+    `${a} is lying`,
+    `${a} is sus for that`,
+    `nah ${a} is the imp`,
+    `${a} is framing me`,
+    `I think ${a} is trying to pin this on me`,
+    `don't fall for ${a}, they're flipping this around`,
+    `${a} wants you looking at me instead of them`,
+    `that's a frame, I'm not buying ${a}'s story`
+    ];
+  },
+  def_default() {
+    return [
+    `what?? not me`,
+    `proof?`,
+    `i was doing tasks`,
+    `its not me i swear`,
+    `wait, that wasn't me at all`,
+    `I need to see proof before I accept that`,
+    `I was working on tasks, I wasn't even there`,
+    `please listen, I didn't do this`
+    ];
+  },
+  claim_real(claim, s) {
+    return [
+    `no im the ${claim}, ${nm(s)} is lying`,
+    `I'm the real ${claim}, ${nm(s)} is making that up`,
+    `there can't be two of us, ${nm(s)} is faking the ${claim} claim`
+    ];
+  },
+  claim_none(claim, s) {
+    return [
+    `there is no ${claim} this game ${nm(s)}`,
+    `${claim} is turned off this game, ${nm(s)}`,
+    `nice try ${nm(s)}, we have no ${claim} this round`
+    ];
+  },
+  claim_two(claim, s) {
+    return [
+    `two ${claim}s? someone is lying`,
+    `we can't have two ${claim}s, ${nm(s)} is bluffing`,
+    `one ${claim} only, so ${nm(s)} isn't telling the truth`
+    ];
+  },
+  where_room(M) {
+    return [
+    `${rl(M.body.room)}`,
+    `in ${rl(M.body.room)}`,
+    `${nm(M.body.victim)} dead in ${rl(M.body.room)}`,
+    `body was in ${rl(M.body.room)}`,
+    `I found ${nm(M.body.victim)} in ${rl(M.body.room)}`,
+    `${rl(M.body.room)}, that's where ${nm(M.body.victim)} was`
+    ];
+  },
+  vouch_alibi(s) {
+    return [
+    `ya i was with ${nm(s)}`,
+    `true, ${nm(s)} was with me`,
+    `${nm(s)} safe was with me`,
+    `I can confirm, ${nm(s)} was with me`,
+    `yes, I stayed with ${nm(s)}`,
+    `${nm(s)} is telling the truth, we were together`
+    ];
+  },
+  deny_alibi(s) {
+    return [
+    `no u werent with me ${nm(s)}`,
+    `${nm(s)} lying i was alone`,
+    `i didnt see u there??`,
+    `that's not true ${nm(s)}, I was by myself`,
+    `I never saw ${nm(s)} with me`,
+    `${nm(s)} wasn't with me, I would remember that`
+    ];
+  },
+  saw_defend(t, s, L) {
+    return [
+    `no ${nm(t)} ${L.mem.reason[t.id] === 'vent' ? 'vented' : 'killed'} i saw it. why defend ${nm(s)}?`,
+    `I saw ${nm(t)} ${L.mem.reason[t.id] === 'vent' ? 'use a vent' : 'do it'} myself. why is ${nm(s)} defending them?`,
+    `don't cover for ${nm(t)}, I watched it happen. ${nm(s)} should explain that`
+    ];
+  },
+  react_clear(t, L) {
+    return [
+    `no ${nm(t)} is safe, did visual`,
+    `${nm(t)} cleared i saw them do ${L.ai.sawVisual && L.ai.sawVisual.p === t ? verb(L.ai.sawVisual.task) : 'visual'}`,
+    `${nm(t)} is clear trust`,
+    `leave ${nm(t)} alone, I saw their visual`,
+    `${nm(t)} is cleared, I watched them finish ${L.ai.sawVisual && L.ai.sawVisual.p === t ? verb(L.ai.sawVisual.task) : 'a visual'}`,
+    `I'm sure ${nm(t)} is safe, visual is hard proof`
+    ];
+  },
+  react_agree(t) {
+    return [
+    `ya ${nm(t)} sus`,
+    `+1`,
+    `vote ${nm(t)}`,
+    `i agree ${nm(t)}`,
+    `${nm(t)} been sus all game`,
+    `yeah, ${nm(t)} has been off all game`,
+    `same here`,
+    `I'm voting ${nm(t)}`,
+    `agreed, ${nm(t)} makes sense`,
+    `I've had a bad feeling about ${nm(t)} since the start`
+    ];
+  },
+  react_doubt(t) {
+    return [
+    `proof?`,
+    `why ${nm(t)}?`,
+    `where?`,
+    `any proof or just vibes`,
+    `I need more than a feeling`,
+    `why would it be ${nm(t)} though?`,
+    `which room are we talking about?`,
+    `got any real info, or are we guessing?`
+    ];
+  },
+  react_bus(t) {
+    return [
+    `ya vote ${nm(t)}`,
+    `${nm(t)} kinda sus ngl`,
+    `+1`,
+    `I'm with you, vote ${nm(t)}`,
+    `${nm(t)} is looking worse and worse`,
+    `yeah, I'm in`
+    ];
+  },
+  react_vouch_imp(t, L) {
+    return [
+    `idk ${nm(t)} was with me in ${rl(L.mem.alibi ? L.mem.alibi.room : L.lastRoom)}`,
+    `${nm(t)} seemed fine to me`,
+    `nah ${nm(t)} was doing tasks`,
+    `I was with ${nm(t)} in ${rl(L.mem.alibi ? L.mem.alibi.room : L.lastRoom)}, they seemed normal`,
+    `I didn't get a bad feeling from ${nm(t)}`,
+    `${nm(t)} looked busy with tasks to me`
+    ];
+  },
+  react_follow(t) {
+    return [
+    `ya ${nm(t)} sus fr`,
+    `+1`,
+    `${nm(t)} for sure`,
+    `vote ${nm(t)}`,
+    `yes, ${nm(t)} is the one`,
+    `I'm with that`,
+    `${nm(t)} has to be it`,
+    `let's vote ${nm(t)} then`
+    ];
+  },
+  open_kill(k, v, room) {
+    return [
+    `${nm(k)} killed ${v} i saw it!!`,
+    `${nm(k)} KILLED ${v} in ${room}`,
+    `I saw ${nm(k)} take out ${v} in ${room}`,
+    `it was ${nm(k)}, they got ${v} right in ${room}`
+    ];
+  },
+  open_stack(room, xs) {
+    return [
+    `stack kill in ${room}! it was one of ${xs.join(', ')}`,
+    `everyone was stacked in ${room}, one of ${xs.join(', ')} did it`,
+    `group kill in ${room}: ${xs.join(', ')} were all there`
+    ];
+  },
+  open_frame_near(room, v, x) {
+    return [
+    `body in ${room}, ${nm(x)} was running from there`,
+    `${v} dead in ${room}. i saw ${nm(x)} near it`,
+    `found ${v} in ${room}, and ${nm(x)} was hurrying away`,
+    `${nm(x)} was right by ${v} in ${room}`
+    ];
+  },
+  open_body_imp(room, v) {
+    return [
+    `body in ${room}`,
+    `${v} dead in ${room}`,
+    `found ${v} in ${room} didnt see who`,
+    `${v} is down in ${room}, I didn't catch anyone`,
+    `body's in ${room}, no idea who did it`,
+    `I found ${v} in ${room} and I was alone`
+    ];
+  },
+  open_near_crew(v, room, x) {
+    return [
+    `${v} dead in ${room}, ${nm(x)} was near`,
+    `${v} was in ${room} and ${nm(x)} was close by`,
+    `I saw ${nm(x)} near ${v} in ${room}`
+    ];
+  },
+  open_body_crew(room, v) {
+    return [
+    `body in ${room}`,
+    `${v} dead in ${room}`,
+    `found ${v} in ${room} didnt see anyone`,
+    `${v} is in ${room}, I didn't see anyone else`,
+    `reported ${v} in ${room}, no one was with me`,
+    `body found in ${room}, that's all I know`
+    ];
+  },
+  open_emergency_frame(x) {
+    return [
+    `${nm(x)} was following me around`,
+    `${nm(x)} has been trailing me everywhere`,
+    `I called this because ${nm(x)} won't stop following me`
+    ];
+  },
+  open_emergency_check() {
+    return [
+    `just checking`,
+    `wanted to check in with everyone`,
+    `had a bad feeling, had to call it`
+    ];
+  },
+  open_emergency() {
+    return [
+    `emergency, anyone see anything?`,
+    `called to check, where is everyone?`,
+    `anyone notice something weird before I called?`,
+    `I needed a check-in, what has everyone been doing?`
+    ];
+  },
+  init_selfrep(caller) {
+    return [
+    `${nm(caller)} self report`,
+    `self report? ${nm(caller)} was alone with the body`,
+    `${nm(caller)} reported way too fast`,
+    `${nm(caller)} found that awfully quickly`,
+    `why was ${nm(caller)} alone with the body?`,
+    `that report from ${nm(caller)} came too fast for me`
+    ];
+  },
+  init_vouch(p, task) {
+    return [
+    `${nm(p)} did ${verb(task)}, ${nm(p)} safe`,
+    `${nm(p)} cleared, saw ${verb(task)}`,
+    `trust ${nm(p)} did visual`,
+    `I watched ${nm(p)} finish ${verb(task)}, they're safe`,
+    `visual on ${nm(p)}, I saw ${verb(task)} myself`,
+    `you can trust ${nm(p)}, that visual was real`
+    ];
+  },
+  init_where() {
+    return [
+    `where?`,
+    `where was the body?`,
+    `which room was the body in?`,
+    `can someone say the room first?`
+    ];
+  },
+  init_little_sus(s) {
+    return [
+    `${nm(s)} a little sus`,
+    `${nm(s)} is slightly off to me`,
+    `I'm a bit unsure about ${nm(s)}`
+    ];
+  },
+  init_skip() {
+    return [
+    `skip no info`,
+    `didnt see anything, skip`,
+    `idk skip`,
+    `no proof skip`,
+    `I need more info before I vote, skip`,
+    `nothing solid yet, I say skip`,
+    `I didn't see a thing, let's skip`,
+    `no proof means we should skip`
+    ];
+  },
+  init_agree(x) {
+    return [
+    `ya ${nm(x)} sus`,
+    `vote ${nm(x)}`,
+    `i agree ${nm(x)}`,
+    `${nm(x)} was weird all game`,
+    `yes, ${nm(x)} has been acting odd`,
+    `I'm in for voting ${nm(x)}`,
+    `same thought, ${nm(x)} stands out`,
+    `${nm(x)} has felt wrong since the first meeting`
+    ];
+  },
+  init_selfrep_imp(caller) {
+    return [
+    `${nm(caller)} self report`,
+    `self report? ${nm(caller)} found it real fast`,
+    `${nm(caller)} getting there first is pretty convenient`,
+    `that was a fast report from ${nm(caller)}`
+    ];
+  },
+  init_frame(x, room) {
+    return [
+    `i saw ${nm(x)} near ${room}`,
+    `${nm(x)} was alone in ${room}`,
+    `${nm(x)} was faking tasks`,
+    `I spotted ${nm(x)} hanging around ${room}`,
+    `${nm(x)} was by themselves in ${room}`,
+    `${nm(x)} looked like they were only pretending to work`
+    ];
+  },
+  init_imp_skip() {
+    return [
+    `skip no proof`,
+    `idk, skip?`,
+    `we have no info skip`,
+    `we really don't have enough, skip`,
+    `I'm not sure, maybe skip this one`,
+    `no clear info, skipping is safer`
+    ];
+  },
+  mention_react(me) {
+    return [
+    `what?`,
+    `me?`,
+    `what about me ${nm(me)}`,
+    `why me`,
+    `huh, why my name?`,
+    `wait, me? what did I do?`,
+    `why are you looking at me ${nm(me)}?`,
+    `I didn't do anything, why me?`
+    ];
+  },
+  skip_reply() {
+    return [
+    `ya skip`,
+    `skip`,
+    `ok skip`,
+    `yeah, skip is fine`,
+    `I'm skipping too`,
+    `okay, let's skip this one`
+    ];
+  },
+  vote_skip() {
+    return [
+    `skipped`,
+    `i skipped`,
+    `I'm skipping, not enough info`,
+    `skipped, still not sure`
+    ];
+  },
+  vote_for(p) {
+    return [
+    `voted ${nm(p)}`,
+    `I voted ${nm(p)}`,
+    `putting my vote on ${nm(p)}`
+    ];
+  },
+  no_vote(s) {
+    return [
+    `no vote ${nm(s)}`,
+    `don't skip, vote ${nm(s)}`,
+    `we should vote ${nm(s)}, not skip`
+    ];
+  },
+  sight_vent(o) {
+    return [
+    `${nm(o)} vented!`,
+    `I saw ${nm(o)} vent!!`,
+    `${nm(o)} came out of a vent`,
+    `I watched ${nm(o)} use a vent`,
+    `${nm(o)} went into a vent in front of me`,
+    `no doubt, ${nm(o)} was venting`
+    ];
+  },
+  sight_near_hot(o, room) {
+    return [
+    `I saw ${nm(o)} near ${room}`,
+    `${nm(o)} was in ${room}, right where the body was`,
+    `${nm(o)} was around ${room} just before the body showed up`,
+    `I spotted ${nm(o)} in ${room}, that's the body room`
+    ];
+  },
+  sight_near(o, room) {
+    return [
+    `I saw ${nm(o)} near ${room}`,
+    `${nm(o)} was in ${room}`,
+    `I passed ${nm(o)} by ${room}`,
+    `${nm(o)} spent time in ${room}`
+    ];
+  },
+  pdef_selfrep(n) {
+    return [
+    `self report? nah too early to say`,
+    `${n} just found it, chill`,
+    `${n} reporting it doesn't make them guilty yet`,
+    `they just found the body, let's think first`
+    ];
+  },
+  pdef_with(n, room) {
+    return [
+    `nah ${n} was with me in ${room}`,
+    `${n} was in ${room} with me, I can say that`,
+    `I was standing with ${n} in ${room}`
+    ];
+  },
+  pdef_tasks(n, room) {
+    return [
+    `i saw ${n} do tasks in ${room}`,
+    `${n} was working in ${room}, I saw them`,
+    `I watched ${n} do tasks in ${room}`
+    ];
+  },
+  pdef_counter(a) {
+    return [
+    `${a} is sus for that tho`,
+    `why is ${a} so quick to accuse`,
+    `${a} pushing hard, kinda sus`,
+    `${a} jumped on that accusation pretty fast`,
+    `why is ${a} pushing so hard already?`,
+    `${a} seems very eager to end this now`
+    ];
+  },
+  pdef_more_sus(c, n) {
+    return [
+    `${nm(c)} was way more sus than ${n}`,
+    `I'd look at ${nm(c)} before ${n}`,
+    `${nm(c)} has been weirder than ${n} all game`
+    ];
+  },
+  pdef_gotu() {
+    return [
+    `i got u`,
+    `relax ill defend`,
+    `dont panic`,
+    `I have your back`,
+    `stay calm, I'll talk for you`,
+    `don't worry, I'll handle this`
+    ];
+  },
+  kill_double() {
+    return [
+    `gg double 😈`,
+    `double kill ez`,
+    `clean`,
+    `two at once, nice`,
+    `clean double, let's stay quiet`,
+    `both down, act normal`
+    ];
+  },
+  kill_room(kroom) {
+    return [
+    `i killed in ${kroom}, dont go there`,
+    `done, ${kroom}. stay away`,
+    `got one in ${kroom} 🔪`,
+    `one down in ${kroom}, steer clear`,
+    `I finished one in ${kroom}, don't walk in`,
+    `${kroom} is messy, give it a moment`
+    ];
+  },
+  come_ping(room) {
+    return [
+    `come ${room}, 2 alone`,
+    `I'm in ${room} with two alone, come help`,
+    `${room}, two of them, I need you`
+    ];
+  },
+  vote_ok(t) {
+    return [
+    `ok voting ${nm(t)}`,
+    `${nm(t)} it is`,
+    `bet, ${nm(t)}`,
+    `alright, I'll vote ${nm(t)}`,
+    `${nm(t)} works for me`,
+    `okay, ${nm(t)} then`
+    ];
+  },
+  ok_skip() {
+    return [
+    `ok skip`,
+    `okay, I'll skip`,
+    `sure, skipping`
+    ];
+  },
+  after_meeting() {
+    return [
+    `after the meeting 😈`,
+    `after meeting`,
+    `once the meeting ends, I'm on it`,
+    `after this meeting, promise`
+    ];
+  },
+  kill_cd(cd) {
+    return [
+    `cd ${cd}s`,
+    `on cd, ${cd}s`,
+    `wait ${cd}s cd`,
+    `still cooling down, ${cd}s`,
+    `give me ${cd}s, not ready yet`,
+    `knife isn't ready, ${cd}s left`
+    ];
+  },
+  kill_go() {
+    return [
+    `on it`,
+    `ok 🔪`,
+    `going`,
+    `say less`,
+    `I'm going now`,
+    `got it, heading over`,
+    `okay, I'll take care of it`,
+    `understood, moving`
+    ];
+  },
+  coming() {
+    return [
+    `omw`,
+    `coming`,
+    `on my way`,
+    `heading to you now`,
+    `be there in a second`,
+    `coming, stay put`
+    ];
+  },
+  sab_already() {
+    return [
+    `already a sabo going`,
+    `there's already a sabotage running`,
+    `can't, one is already active`
+    ];
+  },
+  sab_cd(sec) {
+    return [
+    `sabo in ${sec}s`,
+    `sabotage ready in ${sec}s`,
+    `wait ${sec}s, sabotage is cooling down`
+    ];
+  },
+  sab_lights() {
+    return [
+    `lights out 😈`,
+    `lights done, go`,
+    `lights are down, go now`,
+    `I hit the lights, it's dark`
+    ];
+  },
+  sab_reactor() {
+    return [
+    `reactor going`,
+    `reactor up, they gonna run`,
+    `reactor is ticking, they'll run there`,
+    `I started reactor, get ready`
+    ];
+  },
+  no_vent() {
+    return [
+    `no vent near me`,
+    `I'm not close to a vent`,
+    `no vent in reach from here`
+    ];
+  },
+  venting() {
+    return [
+    `venting`,
+    `I'm taking a vent`,
+    `jumping in a vent now`
+    ];
+  },
+  defend_ack() {
+    return [
+    `i got u`,
+    `ill cover u`,
+    `ofc, i got ur back`,
+    `I've got your back`,
+    `I'll cover for you, don't worry`,
+    `of course, I'll defend you`
+    ];
+  },
+  wait_ack() {
+    return [
+    `ok waiting`,
+    `k`,
+    `ok i stay`,
+    `okay, I'll wait here`,
+    `got it, staying put`,
+    `I'll hold this spot`
+    ];
+  },
+  where_here(room) {
+    return [
+    `${room}`,
+    `I'm in ${room}`,
+    `right now I'm in ${room}`
+    ];
+  },
+  gg_ack() {
+    return [
+    `ez`,
+    `gg 😈`,
+    `lets go`,
+    `nice one`,
+    `good job`,
+    `we're doing great`
+    ];
+  },
+  imp_help() {
+    return [
+    `?`,
+    `ok`,
+    `lol`,
+    `say kill / come / sabo / vent / wait`,
+    `huh?`,
+    `okay?`,
+    `heh`,
+    `I can help with: kill, come, sabo, vent, wait`
+    ];
+  },
+  proactive_calm() {
+    return [
+    `act normal`,
+    `stay calm, dont overtalk`,
+    `blame someone else 👀`,
+    `play it cool, don't talk too much`,
+    `stay calm and blend in`,
+    `if they ask, point at someone else carefully`
+    ];
+  },
+  proactive_plan() {
+    return [
+    `who we blaming?`,
+    `lets push skip`,
+    `ill follow ur vote`,
+    `who should we point at?`,
+    `maybe we should push a skip this time`,
+    `I'll follow your vote, just say who`
+    ];
+  },
+  fk_join(name) {
+    return [
+    `👋 ${name} joined`,
+    `👋 ${name} hopped into the room`,
+    `${name} just joined the lobby`
+    ];
+  },
+  fk_leave(name) {
+    return [
+    `${name} left the room`,
+    `${name} left the lobby`,
+    `${name} headed out`
+    ];
+  },
+  fk_greet() {
+    return [
+    `hi everyone`,
+    `hey, good luck all`,
+    `hello, ready when you are`,
+    `hey team, let's have a good one`,
+    `hi, I'll do my tasks first`,
+    `hello hello`,
+    `hey, I'm ready`,
+    `good luck, stay safe out there`
+    ];
+  },
+  hns_catch() {
+    return [
+    `found you`,
+    `gotcha, no more hiding`,
+    `you can't hide from me`,
+    `caught, nice try`,
+    `there you are`,
+    `the hunt is over for you`
+    ];
+  },
+  sns_catch() {
+    return [
+    `you should have watched the twins`,
+    `I looked just like you, sorry`,
+    `shift complete`,
+    `you walked right up to your double`,
+    `that's how Shift and Seek works`,
+    `I had to look like you first`
+    ];
+  },
+  vns_catch() {
+    return [
+    `don't wait for a body, it won't last`,
+    `it'll be gone in a moment`,
+    `no report this time`,
+    `the trail fades fast`,
+    `by the time they look, you're gone`,
+    `Viper and Seek is quiet like that`
+    ];
+  }
+};
+const BT_META = {
+    accuse_kill: { before: 3, after: 6 },
+    accuse_vent: { before: 3, after: 6 },
+    accuse_stack: { before: 2, after: 4 },
+    accuse_fake: { before: 3, after: 6 },
+    accuse_near: { before: 3, after: 6 },
+    accuse_sus: { before: 4, after: 8 },
+    alibi_with: { before: 2, after: 4 },
+    alibi_task: { before: 1, after: 3 },
+    alibi_alone: { before: 3, after: 6 },
+    def_eng: { before: 3, after: 6 },
+    def_visual: { before: 3, after: 6 },
+    def_loud: { before: 3, after: 6 },
+    def_crew: { before: 5, after: 10 },
+    def_fake_eng: { before: 3, after: 6 },
+    def_imp_selfrep: { before: 3, after: 6 },
+    def_imp_counter: { before: 4, after: 8 },
+    def_default: { before: 4, after: 8 },
+    claim_real: { before: 1, after: 3 },
+    claim_none: { before: 1, after: 3 },
+    claim_two: { before: 1, after: 3 },
+    where_room: { before: 3, after: 6 },
+    vouch_alibi: { before: 3, after: 6 },
+    deny_alibi: { before: 3, after: 6 },
+    saw_defend: { before: 1, after: 3 },
+    react_clear: { before: 3, after: 6 },
+    react_agree: { before: 5, after: 10 },
+    react_doubt: { before: 4, after: 8 },
+    react_bus: { before: 3, after: 6 },
+    react_vouch_imp: { before: 3, after: 6 },
+    react_follow: { before: 4, after: 8 },
+    open_kill: { before: 2, after: 4 },
+    open_stack: { before: 1, after: 3 },
+    open_frame_near: { before: 2, after: 4 },
+    open_body_imp: { before: 3, after: 6 },
+    open_near_crew: { before: 1, after: 3 },
+    open_body_crew: { before: 3, after: 6 },
+    open_emergency_frame: { before: 1, after: 3 },
+    open_emergency_check: { before: 1, after: 3 },
+    open_emergency: { before: 2, after: 4 },
+    init_selfrep: { before: 3, after: 6 },
+    init_vouch: { before: 3, after: 6 },
+    init_where: { before: 2, after: 4 },
+    init_little_sus: { before: 1, after: 3 },
+    init_skip: { before: 4, after: 8 },
+    init_agree: { before: 4, after: 8 },
+    init_selfrep_imp: { before: 2, after: 4 },
+    init_frame: { before: 3, after: 6 },
+    init_imp_skip: { before: 3, after: 6 },
+    mention_react: { before: 4, after: 8 },
+    skip_reply: { before: 3, after: 6 },
+    vote_skip: { before: 2, after: 4 },
+    vote_for: { before: 1, after: 3 },
+    no_vote: { before: 1, after: 3 },
+    sight_vent: { before: 3, after: 6 },
+    sight_near_hot: { before: 2, after: 4 },
+    sight_near: { before: 2, after: 4 },
+    pdef_selfrep: { before: 2, after: 4 },
+    pdef_with: { before: 1, after: 3 },
+    pdef_tasks: { before: 1, after: 3 },
+    pdef_counter: { before: 3, after: 6 },
+    pdef_more_sus: { before: 1, after: 3 },
+    pdef_gotu: { before: 3, after: 6 },
+    kill_double: { before: 3, after: 6 },
+    kill_room: { before: 3, after: 6 },
+    come_ping: { before: 1, after: 3 },
+    vote_ok: { before: 3, after: 6 },
+    ok_skip: { before: 1, after: 3 },
+    after_meeting: { before: 2, after: 4 },
+    kill_cd: { before: 3, after: 6 },
+    kill_go: { before: 4, after: 8 },
+    coming: { before: 3, after: 6 },
+    sab_already: { before: 1, after: 3 },
+    sab_cd: { before: 1, after: 3 },
+    sab_lights: { before: 2, after: 4 },
+    sab_reactor: { before: 2, after: 4 },
+    no_vent: { before: 1, after: 3 },
+    venting: { before: 1, after: 3 },
+    defend_ack: { before: 3, after: 6 },
+    wait_ack: { before: 3, after: 6 },
+    where_here: { before: 1, after: 3 },
+    gg_ack: { before: 3, after: 6 },
+    imp_help: { before: 4, after: 8 },
+    proactive_calm: { before: 3, after: 6 },
+    proactive_plan: { before: 3, after: 6 },
+    fk_join: { before: 1, after: 3 },
+    fk_leave: { before: 1, after: 3 },
+    fk_greet: { before: 0, after: 8 },
+    hns_catch: { before: 0, after: 6 },
+    sns_catch: { before: 0, after: 6 },
+    vns_catch: { before: 0, after: 6 }
+};
+const BT_NEW_PLAIN = ["with my own eyes", ", I saw the whole thing happen", "talk their way out, I saw the kill", "popped out of a vent right next to me", "climb into a vent, no question", "used a vent, I was standing there", "everyone piled together and", "tight group around the body,", "but the task never moved", "pretend to work, nothing happened", "was just hovering at", "just before we found it", "by the body in", "was the last person I saw in", "something feels off about", "has been trailing people all game", "I don't trust", "is acting strange, keep an eye on them", "can back me up, we were both in", ", we stayed together in", "my tasks were in", "the whole time", "I stayed in", ", didn't see anyone", "I was alone in", "I'm the Engineer, vents are part of my job", "Engineer here, that's why I can use vents", "not shady, I actually have the Engineer role", ", someone must have seen it", "I did a visual task, I'm cleared", "check with whoever was nearby, they saw my visual", "turning this on me is pretty convenient", "so focused on me all of a sudden?", ", that accusation came out of nowhere", "I have been on tasks the whole time", "I'm crew, I have no reason to do that", "got any actual proof, or just a guess?", "when this happened?", "that wasn't me, I was busy with tasks", "I'm Engineer, that's allowed", "guys I'm the Engineer, vents are normal for me", "Engineer role, I can use vents, chill", "found it a little too fast, just saying", "report that so quickly?", "that report felt way too convenient", "is trying to pin this on me", ", they're flipping this around", "wants you looking at me instead of them", "that's a frame, I'm not buying", "wait, that wasn't me at all", "I need to see proof before I accept that", "I was working on tasks, I wasn't even there", "please listen, I didn't do this", "is making that up", "there can't be two of us,", "is turned off this game,", ", we have no", "we can't have two", "isn't telling the truth", "body was in", ", that's where", "I can confirm,", "yes, I stayed with", "is telling the truth, we were together", ", I was by myself", "I never saw", "wasn't with me, I would remember that", "defending them?", ", I watched it happen.", "alone, I saw their visual", "is cleared, I watched them finish", "is safe, visual is hard proof", "has been off all game", "same here", "I'm voting", "makes sense", "I've had a bad feeling about", "I need more than a feeling", "why would it be", "which room are we talking about?", "got any real info, or are we guessing?", "I'm with you, vote", "is looking worse and worse", "yeah, I'm in", ", they seemed normal", "I didn't get a bad feeling from", "looked busy with tasks to me", "is the one", "I'm with that", "has to be it", "let's vote", "take out", ", they got", "everyone was stacked in", "were all there", "was hurrying away", "was right by", ", I didn't catch anyone", ", no idea who did it", "and I was alone", "was close by", ", I didn't see anyone else", ", no one was with me", ", that's all I know", "has been trailing me everywhere", "won't stop following me", "wanted to check in with everyone", "had a bad feeling, had to call it", "anyone notice something weird before I called?", "I needed a check-in, what has everyone been doing?", "found that awfully quickly", "alone with the body?", "came too fast for me", ", they're safe", "visual on", ", that visual was real", "which room was the body in?", "can someone say the room first?", "is slightly off to me", "I'm a bit unsure about", "I need more info before I vote, skip", "nothing solid yet, I say skip", "I didn't see a thing, let's skip", "no proof means we should skip", "has been acting odd", "I'm in for voting", "same thought,", "has felt wrong since the first meeting", "getting there first is pretty convenient", "that was a fast report from", "hanging around", "was by themselves in", "looked like they were only pretending to work", "we really don't have enough, skip", "I'm not sure, maybe skip this one", "no clear info, skipping is safer", "huh, why my name?", "wait, me? what did I do?", "why are you looking at me", "I didn't do anything, why me?", "yeah, skip is fine", "I'm skipping too", "okay, let's skip this one", "I'm skipping, not enough info", "skipped, still not sure", "putting my vote on", "don't skip, vote", "we should vote", "use a vent", "went into a vent in front of me", "was venting", "just before the body showed up", ", that's the body room", "I passed", "spent time in", "reporting it doesn't make them guilty yet", "they just found the body, let's think first", "with me, I can say that", "I was standing with", "was working in", "do tasks in", "jumped on that accusation pretty fast", "pushing so hard already?", "seems very eager to end this now", "I'd look at", "has been weirder than", "I have your back", "stay calm, I'll talk for you", "don't worry, I'll handle this", "two at once, nice", "clean double, let's stay quiet", "both down, act normal", ", steer clear", "I finished one in", "is messy, give it a moment", "with two alone, come help", ", two of them, I need you", "alright, I'll vote", "works for me", "okay, I'll skip", "sure, skipping", "once the meeting ends, I'm on it", "after this meeting, promise", "still cooling down,", "s, not ready yet", "knife isn't ready,", "I'm going now", "got it, heading over", "okay, I'll take care of it", "understood, moving", "heading to you now", "be there in a second", "coming, stay put", "there's already a sabotage running", "can't, one is already active", "sabotage ready in", "s, sabotage is cooling down", "lights are down, go now", "I hit the lights, it's dark", "reactor is ticking, they'll run there", "I started reactor, get ready", "I'm not close to a vent", "no vent in reach from here", "I'm taking a vent", "jumping in a vent now", "I've got your back", "I'll cover for you, don't worry", "of course, I'll defend you", "okay, I'll wait here", "got it, staying put", "I'll hold this spot", "right now I'm in", "nice one", "good job", "we're doing great", "I can help with: kill, come, sabo, vent, wait", "play it cool, don't talk too much", "stay calm and blend in", "if they ask, point at someone else carefully", "who should we point at?", "maybe we should push a skip this time", "I'll follow your vote, just say who", "hopped into the room", "just joined the lobby", "left the lobby", "headed out", "hi everyone", "hey, good luck all", "hello, ready when you are", "hey team, let's have a good one", "hi, I'll do my tasks first", "hello hello", "hey, I'm ready", "good luck, stay safe out there", "found you", "gotcha, no more hiding", "you can't hide from me", "caught, nice try", "there you are", "the hunt is over for you", "you should have watched the twins", "I looked just like you, sorry", "shift complete", "you walked right up to your double", "that's how Shift and Seek works", "I had to look like you first", "don't wait for a body, it won't last", "it'll be gone in a moment", "no report this time", "the trail fades fast", "by the time they look, you're gone", "Viper and Seek is quiet like that"];
+function btCount(name) { const m = BT_META[name]; return m ? m.after : 0; }
 /* ---------- meeting talk engine ---------- */
 function styl(b, t) {
   const s = b.pers ? b.pers.style : 'logic';
@@ -5461,6 +6388,17 @@ function post(M, p, text, meta) {
   M.log.push({ p: p.id, text, meta: meta || {} });
   if (meta) hear(M, p, meta);
 }
+
+game.helpers.botTalk = {
+  meta: () => BT_META,
+  names: () => Object.keys(BT_META),
+  count: n => btCount(n),
+  newPlain: () => BT_NEW_PLAIN.slice(),
+  pools: () => Object.fromEntries(Object.keys(BT_META).map(k => [k, BT_META[k]])),
+  pick: (n, ...a) => (BT[n] ? pick(BT[n](...a)) : ''),
+  post: (M, p, text, meta) => post(M, p, text, meta),
+};
+
 const canTalk = (M, p, max = 4) => p && p.alive && (M.said[p.id] || 0) < max && M.phase !== 'reveal' && !M.ended;
 function meetTick(M) {
   if (M.phase === 'reveal' || M.ended) return;
@@ -5476,12 +6414,12 @@ function meetTick(M) {
 }
 function accuseLine(b, t, M) {
   const why = b.mem.reason[t.id], n = nm(t);
-  if (why === 'kill') return { t: pick([`${n} killed ${M.body ? nm(M.body.victim) : 'someone'} i saw it!!`, `its ${n} i saw the kill`, `${n} is imp 100% saw the kill`]), meta: { acc: t.id, w: 7, why: 'kill' } };
-  if (why === 'vent') return { t: pick([`vote ${n} i saw him vent`, `${n} vented!!`, `${n} came out of the vent in front of me`]), meta: { acc: t.id, w: 6.5, why: 'vent' } };
-  if (why === 'stack') return { t: pick([`stack kill, ${n} was in it`, `it was a stack, ${n} was right next to the body`]), meta: { acc: t.id, w: 1.6, why: 'stack' } };
-  if (why && why.fake) return { t: pick([`${n} was faking ${verb(why.fake.name)} in ${rl(why.fake.room)}`, `${n} fake tasked, bar didnt move`, `${n} stood at ${verb(why.fake.name)} doing nothing`]), meta: { acc: t.id, w: 3.2, why: 'fake' } };
-  if (why && why.near) return { t: pick([`${n} was in ${rl(why.near)} right before`, `${n} was near the body`, `i saw ${n} leaving ${rl(why.near)}`]), meta: { acc: t.id, w: 2.2, why: 'near' } };
-  return { t: pick([`${n} sus`, `${n} kinda sus`, `${n} was acting weird`, `${n} following people`]), meta: { acc: t.id, w: 1.4, why: 'sus' } };
+  if (why === 'kill') return { t: pick(BT.accuse_kill(n, M)), meta: { acc: t.id, w: 7, why: 'kill' } };
+  if (why === 'vent') return { t: pick(BT.accuse_vent(n)), meta: { acc: t.id, w: 6.5, why: 'vent' } };
+  if (why === 'stack') return { t: pick(BT.accuse_stack(n)), meta: { acc: t.id, w: 1.6, why: 'stack' } };
+  if (why && why.fake) return { t: pick(BT.accuse_fake(n, why)), meta: { acc: t.id, w: 3.2, why: 'fake' } };
+  if (why && why.near) return { t: pick(BT.accuse_near(n, why)), meta: { acc: t.id, w: 2.2, why: 'near' } };
+  return { t: pick(BT.accuse_sus(n)), meta: { acc: t.id, w: 1.4, why: 'sus' } };
 }
 function companionOf(p) {
   const room = p.lastRoom; let best = null, bt = 0;
@@ -5493,28 +6431,28 @@ function alibiLine(b) {
   if (b.role === 'impostor' && (!b.mem.alibi || b.mem.alibi.room === bodyRoom)) { const s2 = pick(STATIONS.filter(s => !s.visual && s.room !== bodyRoom)); b.mem.alibi = { room: s2.room, task: s2.name }; }
   const c = companionOf(b), room = b.role === 'impostor' ? b.mem.alibi.room : b.lastRoom;
   const task = b.role === 'impostor' ? (b.mem.alibi && b.mem.alibi.task) : (b.mem.lastTask && b.mem.lastTask.room === room ? b.mem.lastTask.name : null);
-  if (c && (b.role === 'crew' || c.role === 'impostor' || room === b.lastRoom) && Math.random() < 0.6) return { t: pick([`i was in ${rl(room)} with ${nm(c)}`, `im with ${nm(c)}, we were in ${rl(room)}`]), meta: { alibi: room, with: c.id } };
-  if (task) return { t: `i was in ${rl(room)} doing ${verb(task)}`, meta: { alibi: room } };
-  return { t: pick([`i was in ${rl(room)}`, `${rl(room)}`, `i was ${inRoom(room).toLowerCase()} alone`]), meta: { alibi: room } };
+  if (c && (b.role === 'crew' || c.role === 'impostor' || room === b.lastRoom) && Math.random() < 0.6) return { t: pick(BT.alibi_with(room, c)), meta: { alibi: room, with: c.id } };
+  if (task) return { t: pick(BT.alibi_task(room, task)), meta: { alibi: room } };
+  return { t: pick(BT.alibi_alone(room)), meta: { alibi: room } };
 }
 function didVisualFor(t) { return game.players.some(o => o.isBot && o.alive && o.cleared.has(t.id)); }
 function defenseLine(t, accuser, M, meta) {
   const a = nm(accuser);
   if (t.role === 'crew') {
-    if (t.sub === 'engineer' && meta.why === 'vent') return { t: pick(['im engineer, i can vent', 'engineer here, vents are my thing', 'im the engineer lol']), meta: { claim: 'engineer' } };
-    if (didVisualFor(t)) return { t: pick([`i did ${verb(t.mem.lastTask ? t.mem.lastTask.name : 'Submit Scan')} ask the others`, 'i did visual, im clear', 'someone saw my scan']), meta: { defend: 1 } };
-    if (t.pers.style === 'loud' && Math.random() < 0.5) return { t: pick([`${a} is sus for that`, `why u accusing me ${a}?? sus`, `${a} self report?`]), meta: { acc: accuser.id, w: 1.1, why: 'counter' } };
+    if (t.sub === 'engineer' && meta.why === 'vent') return { t: pick(BT.def_eng()), meta: { claim: 'engineer' } };
+    if (didVisualFor(t)) return { t: pick(BT.def_visual(t)), meta: { defend: 1 } };
+    if (t.pers.style === 'loud' && Math.random() < 0.5) return { t: pick(BT.def_loud(a)), meta: { acc: accuser.id, w: 1.1, why: 'counter' } };
     if (Math.random() < 0.6) return alibiLine(t);
-    return { t: pick(['wasnt me', 'im crew', 'proof?', `where ${a}?`, 'im literally doing tasks']), meta: { defend: 1 } };
+    return { t: pick(BT.def_crew(a)), meta: { defend: 1 } };
   }
   // impostor: lie
-  if (meta.why === 'vent' && game.lobbySettings.engOn && Math.random() < 0.5) return { t: pick(['im engineer', 'engineer, i can vent', 'im the engineer guys']), meta: { claim: 'engineer' } };
+  if (meta.why === 'vent' && game.lobbySettings.engOn && Math.random() < 0.5) return { t: pick(BT.def_fake_eng()), meta: { claim: 'engineer' } };
   if ((meta.w >= 4 || t.pers.style === 'loud') && Math.random() < 0.55) {
     const selfRep = M.type === 'report' && M.caller === accuser;
-    return { t: pick(selfRep ? [`${a} self reported tho`, `${a} self report`, 'self report lol'] : [`${a} is lying`, `${a} is sus for that`, `nah ${a} is the imp`, `${a} is framing me`]), meta: { acc: accuser.id, w: 1.8, why: 'counter' } };
+    return { t: pick(selfRep ? BT.def_imp_selfrep(a) : BT.def_imp_counter(a)), meta: { acc: accuser.id, w: 1.8, why: 'counter' } };
   }
   if (Math.random() < 0.6) return alibiLine(t);
-  return { t: pick(['what?? not me', 'proof?', 'i was doing tasks', 'its not me i swear']), meta: { defend: 1 } };
+  return { t: pick(BT.def_default()), meta: { defend: 1 } };
 }
 function hear(M, s, meta) {
   const now = game.time;
@@ -5525,20 +6463,20 @@ function hear(M, s, meta) {
     const fake = !LS[pf + 'On'] || who.length > (LS[pf + 'Count'] || 1);
     for (const L of alivePlayers()) {
       if (!L.isBot || L === s || L.role !== 'crew') continue;
-      if (L.sub === meta.claim && (LS[pf + 'Count'] || 1) === 1) { L.sus[s.id] += 6; if (!M.claimCall) { M.claimCall = 1; say(M, L, rand(0.7, 1.4), () => ({ t: `no im the ${meta.claim}, ${nm(s)} is lying`, meta: { acc: s.id, w: 4, why: 'lie' } })); } }
-      else if (fake) { L.sus[s.id] += 2.5; if (!M.claimCall) { M.claimCall = 1; say(M, L, rand(0.8, 1.6), () => ({ t: !LS[pf + 'On'] ? `there is no ${meta.claim} this game ${nm(s)}` : `two ${meta.claim}s? someone is lying`, meta: { acc: s.id, w: 2.5, why: 'lie' } })); } }
+      if (L.sub === meta.claim && (LS[pf + 'Count'] || 1) === 1) { L.sus[s.id] += 6; if (!M.claimCall) { M.claimCall = 1; say(M, L, rand(0.7, 1.4), () => ({ t: pick(BT.claim_real(meta.claim, s)), meta: { acc: s.id, w: 4, why: 'lie' } })); } }
+      else if (fake) { L.sus[s.id] += 2.5; if (!M.claimCall) { M.claimCall = 1; say(M, L, rand(0.8, 1.6), () => ({ t: pick(LS[pf + 'On'] ? BT.claim_two(meta.claim, s) : BT.claim_none(meta.claim, s)), meta: { acc: s.id, w: 2.5, why: 'lie' } })); } }
       else L.sus[s.id] -= L.pers.style === 'logic' ? 3 : 4.5;
     }
   }
   if (meta.where && M.type === 'report' && M.caller !== s && M.caller.isBot) {
-    say(M, M.caller, rand(0.8, 1.6), () => ({ t: pick([`${rl(M.body.room)}`, `in ${rl(M.body.room)}`, `${nm(M.body.victim)} dead in ${rl(M.body.room)}`]) }));
+    say(M, M.caller, rand(0.8, 1.6), () => ({ t: pick(BT.where_room(M)) }));
   }
   if (meta.alibi && meta.with != null) {
     const X = byId(meta.with);
     if (X && X.isBot && X.alive && X !== s) {
       const seen = X.mem.seen[s.id], real = seen && seen.room === meta.alibi && now - seen.t < 45;
-      if (real || (X.role === 'impostor' && (s.role === 'impostor' || Math.random() < 0.5))) say(M, X, rand(0.8, 1.8), () => ({ t: pick([`ya i was with ${nm(s)}`, `true, ${nm(s)} was with me`, `${nm(s)} safe was with me`]), meta: { vouch: s.id, w: 1.5 } }));
-      else if (X.role === 'crew') say(M, X, rand(0.8, 1.8), () => ({ t: pick([`no u werent with me ${nm(s)}`, `${nm(s)} lying i was alone`, 'i didnt see u there??']), meta: { acc: s.id, w: 3, why: 'lie' } }));
+      if (real || (X.role === 'impostor' && (s.role === 'impostor' || Math.random() < 0.5))) say(M, X, rand(0.8, 1.8), () => ({ t: pick(BT.vouch_alibi(s)), meta: { vouch: s.id, w: 1.5 } }));
+      else if (X.role === 'crew') say(M, X, rand(0.8, 1.8), () => ({ t: pick(BT.deny_alibi(s)), meta: { acc: s.id, w: 3, why: 'lie' } }));
     }
   }
   if (meta.vouch != null) {
@@ -5547,7 +6485,7 @@ function hear(M, s, meta) {
       if (!L.isBot || L === s || L === t) continue;
       const trust = L.cleared.has(s.id) ? 1.3 : (L.sus[s.id] || 0) > 4 ? 0.2 : 1;
       if (L.role === 'crew') {
-        if (isWitnessedHard(L, t.id)) { L.sus[s.id] += 2; if (!M.contra) { M.contra = 1; say(M, L, rand(0.8, 1.6), () => ({ t: `no ${nm(t)} ${L.mem.reason[t.id] === 'vent' ? 'vented' : 'killed'} i saw it. why defend ${nm(s)}?`, meta: { acc: t.id, w: 4, why: L.mem.reason[t.id] } })); } }
+        if (isWitnessedHard(L, t.id)) { L.sus[s.id] += 2; if (!M.contra) { M.contra = 1; say(M, L, rand(0.8, 1.6), () => ({ t: pick(BT.saw_defend(t, s, L)), meta: { acc: t.id, w: 4, why: L.mem.reason[t.id] } })); } }
         else L.sus[t.id] -= (meta.w || 1.5) * trust;
       }
     }
@@ -5561,18 +6499,18 @@ function hear(M, s, meta) {
       if (L.role === 'impostor' && t === game.player && isPartner(L)) { partnerHear(M, L, t, s, meta, rec); continue; }
       const trust = L.cleared.has(s.id) ? 1.3 : (L.sus[s.id] || 0) > 4 ? 0.25 : 1;
       if (L.role === 'crew') {
-        if (L.cleared.has(t.id) && meta.w < 6) { L.sus[s.id] += 0.6; if (reactors < 2) { reactors++; say(M, L, rand(0.7, 1.6), () => ({ t: pick([`no ${nm(t)} is safe, did visual`, `${nm(t)} cleared i saw them do ${L.ai.sawVisual && L.ai.sawVisual.p === t ? verb(L.ai.sawVisual.task) : 'visual'}`, `${nm(t)} is clear trust`]), meta: { vouch: t.id, w: 2 } })); } continue; }
+        if (L.cleared.has(t.id) && meta.w < 6) { L.sus[s.id] += 0.6; if (reactors < 2) { reactors++; say(M, L, rand(0.7, 1.6), () => ({ t: pick(BT.react_clear(t, L)), meta: { vouch: t.id, w: 2 } })); } continue; }
         const f = L.pers.follow;
         L.sus[t.id] += meta.w * 0.45 * trust * (0.6 + f * 0.6);
         if (reactors < 2 && Math.random() < 0.6) {
-          if ((L.sus[t.id] >= L.pers.acc && Math.random() < 0.4 + f * 0.5)) { reactors++; say(M, L, rand(0.8, 2), () => ({ t: pick([`ya ${nm(t)} sus`, '+1', `vote ${nm(t)}`, `i agree ${nm(t)}`, `${nm(t)} been sus all game`]), meta: { acc: t.id, w: 0.9, why: 'agree' } })); }
-          else if (meta.w < 3 && L.pers.style === 'logic' && Math.random() < 0.5) { reactors++; say(M, L, rand(0.8, 2), () => ({ t: pick(['proof?', `why ${nm(t)}?`, 'where?', 'any proof or just vibes']), meta: meta.why === 'sus' ? { where: 1 } : {} })); }
+          if ((L.sus[t.id] >= L.pers.acc && Math.random() < 0.4 + f * 0.5)) { reactors++; say(M, L, rand(0.8, 2), () => ({ t: pick(BT.react_agree(t)), meta: { acc: t.id, w: 0.9, why: 'agree' } })); }
+          else if (meta.w < 3 && L.pers.style === 'logic' && Math.random() < 0.5) { reactors++; say(M, L, rand(0.8, 2), () => ({ t: pick(BT.react_doubt(t)), meta: meta.why === 'sus' ? { where: 1 } : {} })); }
         }
       } else {
         if (t.role === 'impostor') {
-          if (rec.score >= 6 && rec.by.size >= 2 && Math.random() < 0.55 && reactors < 2) { reactors++; L.mem.bus = t.id; say(M, L, rand(1, 2.2), () => ({ t: pick([`ya vote ${nm(t)}`, `${nm(t)} kinda sus ngl`, '+1']), meta: { acc: t.id, w: 0.8, why: 'agree' } })); }
-          else if (reactors < 2 && Math.random() < 0.5) { reactors++; say(M, L, rand(1, 2.2), () => ({ t: pick([`idk ${nm(t)} was with me in ${rl(L.mem.alibi ? L.mem.alibi.room : L.lastRoom)}`, `${nm(t)} seemed fine to me`, `nah ${nm(t)} was doing tasks`]), meta: { vouch: t.id, w: 0.8 } })); }
-        } else if (reactors < 2 && Math.random() < 0.3 + L.pers.follow * 0.45) { reactors++; say(M, L, rand(0.9, 2.2), () => ({ t: pick([`ya ${nm(t)} sus fr`, '+1', `${nm(t)} for sure`, `vote ${nm(t)}`]), meta: { acc: t.id, w: 1, why: 'agree' } })); }
+          if (rec.score >= 6 && rec.by.size >= 2 && Math.random() < 0.55 && reactors < 2) { reactors++; L.mem.bus = t.id; say(M, L, rand(1, 2.2), () => ({ t: pick(BT.react_bus(t)), meta: { acc: t.id, w: 0.8, why: 'agree' } })); }
+          else if (reactors < 2 && Math.random() < 0.5) { reactors++; say(M, L, rand(1, 2.2), () => ({ t: pick(BT.react_vouch_imp(t, L)), meta: { vouch: t.id, w: 0.8 } })); }
+        } else if (reactors < 2 && Math.random() < 0.3 + L.pers.follow * 0.45) { reactors++; say(M, L, rand(0.9, 2.2), () => ({ t: pick(BT.react_follow(t)), meta: { acc: t.id, w: 1, why: 'agree' } })); }
       }
     }
     if (t.isBot && (M.said[t.id] || 0) < 5 && !M.defended[t.id + '_' + s.id]) { M.defended[t.id + '_' + s.id] = 1; M.q.push({ at: M.t + rand(0.6, 1.4), p: t, max: 5, fn: () => defenseLine(t, s, M, meta) }); }
@@ -5581,22 +6519,22 @@ function hear(M, s, meta) {
 function openingLine(c, M) {
   if (M.type === 'report') {
     const body = M.body, v = nm(body.victim), room = rl(body.room);
-    if (c.role === 'crew' && c.ai.witnessed != null && byId(c.ai.witnessed).alive) { const k = byId(c.ai.witnessed); return { t: pick([`${nm(k)} killed ${v} i saw it!!`, `${nm(k)} KILLED ${v} in ${room}`]), meta: { acc: k.id, w: 7, why: 'kill' } }; }
-    if (c.role === 'crew' && c.mem.reason._stack) { const xs = c.mem.reason._stack.filter(id => byId(id).alive).map(id => nm(byId(id))); return { t: `stack kill in ${room}! it was one of ${xs.join(', ')}`, meta: {} }; }
+    if (c.role === 'crew' && c.ai.witnessed != null && byId(c.ai.witnessed).alive) { const k = byId(c.ai.witnessed); return { t: pick(BT.open_kill(k, v, room)), meta: { acc: k.id, w: 7, why: 'kill' } }; }
+    if (c.role === 'crew' && c.mem.reason._stack) { const xs = c.mem.reason._stack.filter(id => byId(id).alive).map(id => nm(byId(id))); return { t: pick(BT.open_stack(room, xs)), meta: {} }; }
     if (c.role === 'impostor') {
       const crew = alivePlayers().filter(o => o.role === 'crew' && o !== c);
-      if (Math.random() < c.pers.frame && crew.length) { const x = pick(crew.filter(o => c.mem.seen[o.id] && game.time - c.mem.seen[o.id].t < 25).concat(crew).slice(0, 3)); return { t: pick([`body in ${room}, ${nm(x)} was running from there`, `${v} dead in ${room}. i saw ${nm(x)} near it`]), meta: { acc: x.id, w: 2.2, why: 'near' } }; }
-      return { t: pick([`body in ${room}`, `${v} dead in ${room}`, `found ${v} in ${room} didnt see who`]), meta: {} };
+      if (Math.random() < c.pers.frame && crew.length) { const x = pick(crew.filter(o => c.mem.seen[o.id] && game.time - c.mem.seen[o.id].t < 25).concat(crew).slice(0, 3)); return { t: pick(BT.open_frame_near(room, v, x)), meta: { acc: x.id, w: 2.2, why: 'near' } }; }
+      return { t: pick(BT.open_body_imp(room, v)), meta: {} };
     }
     const near = alivePlayers().filter(o => o !== c && c.mem.reason[o.id] && c.mem.reason[o.id].near);
-    if (near.length) { const x = pick(near); return { t: `${v} dead in ${room}, ${nm(x)} was near`, meta: { acc: x.id, w: 2, why: 'near' } }; }
-    return { t: pick([`body in ${room}`, `${v} dead in ${room}`, `found ${v} in ${room} didnt see anyone`]), meta: {} };
+    if (near.length) { const x = pick(near); return { t: pick(BT.open_near_crew(v, room, x)), meta: { acc: x.id, w: 2, why: 'near' } }; }
+    return { t: pick(BT.open_body_crew(room, v)), meta: {} };
   }
-  if (c.role === 'impostor') { const crew = alivePlayers().filter(o => o.role === 'crew'); const x = pick(crew); return x ? { t: `${nm(x)} was following me around`, meta: { acc: x.id, w: 1.6, why: 'sus' } } : { t: 'just checking' }; }
+  if (c.role === 'impostor') { const crew = alivePlayers().filter(o => o.role === 'crew'); const x = pick(crew); return x ? { t: pick(BT.open_emergency_frame(x)), meta: { acc: x.id, w: 1.6, why: 'sus' } } : { t: pick(BT.open_emergency_check()) }; }
   { const vl = c.role === 'crew' ? vitalsLine(c, M) : null; if (vl) return vl; }
   const [s, v] = topSus(c);
   if (s && v >= 3) return accuseLine(c, s, M);
-  return { t: pick(['emergency, anyone see anything?', 'called to check, where is everyone?']), meta: {} };
+  return { t: pick(BT.open_emergency()), meta: {} };
 }
 function initiative(b, M) {
   const n = x => nm(x);
@@ -5605,27 +6543,27 @@ function initiative(b, M) {
     { const vl = vitalsLine(b, M); if (vl) return vl; }
     const [s, v] = topSus(b);
     if (s && isWitnessedHard(b, s.id) && (!M.acc[s.id] || !M.acc[s.id].by.has(b.id))) return accuseLine(b, s, M);
-    if (M.type === 'report' && b.mem.selfRepSus === M.caller.id && M.caller.alive && !M.selfRepSaid) { M.selfRepSaid = 1; return { t: pick([`${n(M.caller)} self report`, `self report? ${n(M.caller)} was alone with the body`, `${n(M.caller)} reported way too fast`]), meta: { acc: M.caller.id, w: 2.4, why: 'selfrep' } }; }
+    if (M.type === 'report' && b.mem.selfRepSus === M.caller.id && M.caller.alive && !M.selfRepSaid) { M.selfRepSaid = 1; return { t: pick(BT.init_selfrep(M.caller)), meta: { acc: M.caller.id, w: 2.4, why: 'selfrep' } }; }
     if (s && v >= b.pers.acc && (!M.acc[s.id] || !M.acc[s.id].by.has(b.id))) return accuseLine(b, s, M);
     const w = b.ai.sawVisual;
-    if (w && w.p.alive && w.p !== b && !M.vouched[w.p.id]) { M.vouched[w.p.id] = 1; return { t: pick([`${n(w.p)} did ${verb(w.task)}, ${n(w.p)} safe`, `${n(w.p)} cleared, saw ${verb(w.task)}`, `trust ${n(w.p)} did visual`]), meta: { vouch: w.p.id, w: 2.5 } }; }
+    if (w && w.p.alive && w.p !== b && !M.vouched[w.p.id]) { M.vouched[w.p.id] = 1; return { t: pick(BT.init_vouch(w.p, w.task)), meta: { vouch: w.p.id, w: 2.5 } }; }
     if (!M.alibi[b.id]) { M.alibi[b.id] = 1; return alibiLine(b); }
-    if (M.type === 'report' && !M.whereAsked) { M.whereAsked = 1; return { t: pick(['where?', 'where was the body?']), meta: { where: 1 } }; }
-    if (s && v >= 1.5) return { t: `${n(s)} a little sus`, meta: { acc: s.id, w: 0.8, why: 'sus' } };
-    return { t: pick(['skip no info', 'didnt see anything, skip', 'idk skip', 'no proof skip']), meta: { skip: 1 } };
+    if (M.type === 'report' && !M.whereAsked) { M.whereAsked = 1; return { t: pick(BT.init_where()), meta: { where: 1 } }; }
+    if (s && v >= 1.5) return { t: pick(BT.init_little_sus(s)), meta: { acc: s.id, w: 0.8, why: 'sus' } };
+    return { t: pick(BT.init_skip()), meta: { skip: 1 } };
   }
   // impostor
   if (isPartner(b) && game.player.alive && M.acc[game.player.id] && !M.pdefInit && M.acc[game.player.id].score < 9) { M.pdefInit = 1; const by = [...M.acc[game.player.id].by].map(byId)[0]; return partnerDefLine(b, game.player, by, {}, M); }
   const crewAcc = Object.entries(M.acc).map(([id, r]) => [byId(+id), r]).filter(([p, r]) => p && p.alive && p.role === 'crew' && r.score >= 1.5 && !r.by.has(b.id)).sort((a, c) => c[1].score - a[1].score);
-  if (crewAcc.length && Math.random() < 0.5 + b.pers.follow * 0.4) { const x = crewAcc[0][0]; return { t: pick([`ya ${n(x)} sus`, `vote ${n(x)}`, `i agree ${n(x)}`, `${n(x)} was weird all game`]), meta: { acc: x.id, w: 1.2, why: 'agree' } }; }
+  if (crewAcc.length && Math.random() < 0.5 + b.pers.follow * 0.4) { const x = crewAcc[0][0]; return { t: pick(BT.init_agree(x)), meta: { acc: x.id, w: 1.2, why: 'agree' } }; }
   if (Math.random() < b.pers.frame * 0.7 && !M.framed[b.id]) {
     M.framed[b.id] = 1;
     const crew = alivePlayers().filter(o => o.role === 'crew' && o !== b && !didVisualFor(o));
-    if (M.type === 'report' && M.caller.role === 'crew' && M.caller !== b && Math.random() < 0.3) return { t: pick([`${n(M.caller)} self report`, `self report? ${n(M.caller)} found it real fast`]), meta: { acc: M.caller.id, w: 2, why: 'selfrep' } };
-    if (crew.length) { const x = pick(crew); const room = M.type === 'report' ? rl(M.body.room) : rl(pick(ROOMS).name); return { t: pick([`i saw ${n(x)} near ${room}`, `${n(x)} was alone in ${room}`, `${n(x)} was faking tasks`]), meta: { acc: x.id, w: 2, why: 'frame' } }; }
+    if (M.type === 'report' && M.caller.role === 'crew' && M.caller !== b && Math.random() < 0.3) return { t: pick(BT.init_selfrep_imp(M.caller)), meta: { acc: M.caller.id, w: 2, why: 'selfrep' } };
+    if (crew.length) { const x = pick(crew); const room = M.type === 'report' ? rl(M.body.room) : rl(pick(ROOMS).name); return { t: pick(BT.init_frame(x, room)), meta: { acc: x.id, w: 2, why: 'frame' } }; }
   }
   if (!M.alibi[b.id]) { M.alibi[b.id] = 1; return alibiLine(b); }
-  return { t: pick(['skip no proof', 'idk, skip?', 'we have no info skip']), meta: { skip: 1 } };
+  return { t: pick(BT.init_imp_skip()), meta: { skip: 1 } };
 }
 function initMeetingTalk(M) {
   Object.assign(M, { dup: {}, q: [], said: {}, log: [], acc: {}, defended: {}, alibi: {}, vouched: {}, framed: {}, skips: 0, nextFree: 0 });
@@ -5674,8 +6612,8 @@ function onPlayerChat(M, text) {
   addChat(me, text); M.said[me.id] = (M.said[me.id] || 0) + 1;
   M.log.push({ p: me.id, text, meta });
   hear(M, me, meta);
-  if (meta.mention != null) { const t = byId(meta.mention); if (t && t.isBot) say(M, t, rand(0.6, 1.4), () => (Math.random() < 0.5 ? alibiLine(t) : { t: pick(['what?', 'me?', `what about me ${nm(me)}`, 'why me']) })); }
-  if (meta.skip && !meta.acc) { const b = pick(alivePlayers().filter(o => o.isBot)); if (b) say(M, b, rand(0.8, 1.8), () => { const [s, v] = topSus(b); return s && v >= b.pers.vote ? { t: `no vote ${nm(s)}`, meta: { acc: s.id, w: 1, why: 'agree' } } : { t: pick(['ya skip', 'skip', 'ok skip']), meta: { skip: 1 } }; }); }
+  if (meta.mention != null) { const t = byId(meta.mention); if (t && t.isBot) say(M, t, rand(0.6, 1.4), () => (Math.random() < 0.5 ? alibiLine(t) : { t: pick(BT.mention_react(me)) })); }
+  if (meta.skip && !meta.acc) { const b = pick(alivePlayers().filter(o => o.isBot)); if (b) say(M, b, rand(0.8, 1.8), () => { const [s, v] = topSus(b); return s && v >= b.pers.vote ? { t: pick(BT.no_vote(s)), meta: { acc: s.id, w: 1, why: 'agree' } } : { t: pick(BT.skip_reply()), meta: { skip: 1 } }; }); }
   if (meta.where && M.type === 'emergency' && M.caller.isBot) say(M, M.caller, rand(0.8, 1.6), () => openingLine(M.caller, M));
 }
 function botVote(b) {
@@ -5777,7 +6715,7 @@ function partnerKill(b, v, isDouble) {
   const ordered = !!b.ai.killOrder;
   b.killCd = ordered ? S.killCooldown : (S.botKillCooldown * 1.35 + rand(0, 8)) * diffKill(); b.ai.chase = null; b.ai.double = null; b.ai.killOrder = null;
   const kroom = rs(roomAt(pos(b).x, pos(b).z));
-  if (isDouble) impSay(b, pick(['gg double 😈', 'double kill ez', 'clean']), 1.5); else impSay(b, pick([`i killed in ${kroom}, dont go there`, `done, ${kroom}. stay away`, `got one in ${kroom} 🔪`]), 1.2);
+  if (isDouble) impSay(b, pick(BT.kill_double()), 1.5); else impSay(b, pick(BT.kill_room(kroom)), 1.2);
   game.lastKillT = game.time;
   if (game.state !== 'playing') return;
   if (isDouble) { /* v37: no in-match kill toast */ }
@@ -5808,7 +6746,7 @@ function playerPingPartner() {
   toast(`📍 ${b.name}: on my way!`, 2200);
 }
 function partnerPingPlayer(b, why) {
-  impSay(b, `come ${rs(roomAt(pos(b).x, pos(b).z))}, 2 alone`, 0.2);
+  impSay(b, pick(BT.come_ping(rs(roomAt(pos(b).x, pos(b).z)))), 0.2);
   game.partnerPing = { x: pos(b).x, z: pos(b).z, t: 9, from: b };
   $('pingAlert').textContent = `📍 Partner pinged you! ${why}`; show('pingAlert'); show('pingArrow');
   beep(700, 0.09, 'square', 0.06); beep(940, 0.12, 'square', 0.06, 0, 0.12);
@@ -5908,11 +6846,11 @@ function partnerDefLine(L, t, s, meta, M) {
   const n = nm(t), a = s ? nm(s) : null, room = rl(t.lastRoom || 'Cafeteria');
   const crewOthers = alivePlayers().filter(o => o.role === 'crew' && o !== s);
   const opts = [];
-  if (meta && meta.why === 'selfrep') opts.push({ t: pick(['self report? nah too early to say', `${n} just found it, chill`]), meta: { vouch: t.id, w: 1.4 } });
-  opts.push({ t: `nah ${n} was with me in ${room}`, meta: { vouch: t.id, w: 1.6 } });
-  opts.push({ t: `i saw ${n} do tasks in ${room}`, meta: { vouch: t.id, w: 1.4 } });
-  if (s && s.role === 'crew') opts.push({ t: pick([`${a} is sus for that tho`, `why is ${a} so quick to accuse`, `${a} pushing hard, kinda sus`]), meta: { acc: s.id, w: 1.4, why: 'counter' } });
-  if (crewOthers.length) { const c = pick(crewOthers); opts.push({ t: `${nm(c)} was way more sus than ${n}`, meta: { acc: c.id, w: 1.2, why: 'sus' } }); }
+  if (meta && meta.why === 'selfrep') opts.push({ t: pick(BT.pdef_selfrep(n)), meta: { vouch: t.id, w: 1.4 } });
+  opts.push({ t: pick(BT.pdef_with(n, room)), meta: { vouch: t.id, w: 1.6 } });
+  opts.push({ t: pick(BT.pdef_tasks(n, room)), meta: { vouch: t.id, w: 1.4 } });
+  if (s && s.role === 'crew') opts.push({ t: pick(BT.pdef_counter(a)), meta: { acc: s.id, w: 1.4, why: 'counter' } });
+  if (crewOthers.length) { const c = pick(crewOthers); opts.push({ t: pick(BT.pdef_more_sus(c, n)), meta: { acc: c.id, w: 1.2, why: 'sus' } }); }
   return pick(opts);
 }
 function partnerHear(M, L, t, s, meta, rec) {
@@ -5920,7 +6858,7 @@ function partnerHear(M, L, t, s, meta, rec) {
   const strong = !!L.ai.defendStrong;
   if (!strong && ((['kill', 'vent'].includes(meta.why) && meta.w >= 4 && s.isBot) || rec.score >= 9)) return;
   M.pdef = M.pdef || {};
-  if (!M.impGot) { M.impGot = 1; impSay(L, pick(['i got u', 'relax ill defend', 'dont panic']), 0.5); }
+  if (!M.impGot) { M.impGot = 1; impSay(L, pick(BT.pdef_gotu()), 0.5); }
   if ((M.pdef[s.id] && !(strong && M.pdef[s.id] < 2)) || (!strong && Math.random() > 0.9)) return;
   M.pdef[s.id] = (M.pdef[s.id] || 0) + 1;
   M.q.push({ at: M.t + rand(0.9, 1.9), p: L, max: 5, fn: () => partnerDefLine(L, t, s, meta, M) });
@@ -5984,38 +6922,38 @@ function impCommand(text) {
   const cd = Math.ceil(Math.max(0, b.killCd));
   if (has(/^(vote|oyla|oy|at|kick|eject)$/) || /oyla/.test(n)) {
     const t = findColor(n);
-    if (t && t !== game.player && t !== b) { ai.voteFor = t.id; impSay(b, pick([`ok voting ${nm(t)}`, `${nm(t)} it is`, `bet, ${nm(t)}`])); return; }
-    if (has(/^skip/)) { ai.voteFor = 'skip'; impSay(b, 'ok skip'); return; }
+    if (t && t !== game.player && t !== b) { ai.voteFor = t.id; impSay(b, pick(BT.vote_ok(t))); return; }
+    if (has(/^skip/)) { ai.voteFor = 'skip'; impSay(b, pick(BT.ok_skip())); return; }
   }
   if (has(/^(kil+o?|kill+|kll|klll|kil+i?|oldur\w*|olduR|murder|kes|katlet\w*)$/) || has(/^kil/) || has(/^oldur/)) {
     const kt = findColor(n); ai.killOrder = { until: game.time + 60, target: kt && kt.role === 'crew' ? kt : null }; ai.stay = 0;
-    if (game.state === 'meeting') { impSay(b, 'after the meeting 😈'); return; }
-    impSay(b, cd > 0 ? pick([`cd ${cd}s`, `on cd, ${cd}s`, `wait ${cd}s cd`]) : pick(['on it', 'ok 🔪', 'going', 'say less']));
+    if (game.state === 'meeting') { impSay(b, pick(BT.after_meeting())); return; }
+    impSay(b, cd > 0 ? pick(BT.kill_cd(cd)) : pick(BT.kill_go()));
     return;
   }
   if (has(/^(come|cmon|gel|gelsene|buraya|here|ping|yanima|yanim)$/) || has(/^gel/)) {
-    if (game.state === 'meeting') { impSay(b, 'after meeting'); return; }
-    ai.ping = { t: 25, re: 0 }; ai.chase = null; ai.stay = 0; impSay(b, pick(['omw', 'coming', 'on my way'])); return;
+    if (game.state === 'meeting') { impSay(b, pick(BT.after_meeting())); return; }
+    ai.ping = { t: 25, re: 0 }; ai.chase = null; ai.stay = 0; impSay(b, pick(BT.coming())); return;
   }
   if (has(/^(sabo\w*|sabotaj\w*|lights?|isik\w*|reactor|reaktor\w*|elektrik)$/)) {
-    if (game.state === 'meeting') { impSay(b, 'after meeting'); return; }
-    if (game.sabotage.type) { impSay(b, 'already a sabo going'); return; }
-    if (sabCdLeft() > 0) { impSay(b, `sabo in ${Math.ceil(sabCdLeft())}s`); return; }
+    if (game.state === 'meeting') { impSay(b, pick(BT.after_meeting())); return; }
+    if (game.sabotage.type) { impSay(b, pick(BT.sab_already())); return; }
+    if (sabCdLeft() > 0) { impSay(b, pick(BT.sab_cd(Math.ceil(sabCdLeft())))); return; }
     const type = has(/^(reactor|reaktor\w*)$/) ? 'reactor' : 'lights';
     startSabotage(type, b); game.cooldowns.botSab = 45;
-    impSay(b, type === 'lights' ? pick(['lights out 😈', 'lights done, go']) : pick(['reactor going', 'reactor up, they gonna run']), 0.3); return;
+    impSay(b, type === 'lights' ? pick(BT.sab_lights()) : pick(BT.sab_reactor()), 0.3); return;
   }
   if (has(/^(vent\w*|ventle|kac\w*|run|escape)$/)) {
-    if (game.state === 'meeting') { impSay(b, 'after meeting'); return; }
+    if (game.state === 'meeting') { impSay(b, pick(BT.after_meeting())); return; }
     let vi = -1, vd = 15; VENTS.forEach((v, i) => { const d = pdist(v, pos(b)); if (d < vd) { vd = d; vi = i; } });
-    if (vi < 0) { impSay(b, 'no vent near me'); return; }
-    ai.ventIdx = vi; ai.ping = null; ai.chase = null; setPath(b, VENTS[vi].x, VENTS[vi].z + 0.9, 'ventEscape'); impSay(b, 'venting'); return;
+    if (vi < 0) { impSay(b, pick(BT.no_vent())); return; }
+    ai.ventIdx = vi; ai.ping = null; ai.chase = null; setPath(b, VENTS[vi].x, VENTS[vi].z + 0.9, 'ventEscape'); impSay(b, pick(BT.venting())); return;
   }
-  if (has(/^(defend|def|savun\w*|koru\w*|cover|alibi)$/)) { ai.defendStrong = true; impSay(b, pick(['i got u', 'ill cover u', 'ofc, i got ur back'])); return; }
-  if (has(/^(wait|bekle|stop|dur|stay|kal)$/)) { ai.ping = null; ai.hold = 0; ai.killOrder = null; ai.stay = game.time + 30; impSay(b, pick(['ok waiting', 'k', 'ok i stay'])); return; }
-  if (has(/^(where|nerde|nerdesin|neredesin|wru)$/)) { impSay(b, `${rs(roomAt(pos(b).x, pos(b).z))}`); return; }
-  if (has(/^(gg|nice|good|iyi|helal|eyw|eyv)$/)) { impSay(b, pick(['ez', 'gg 😈', 'lets go'])); return; }
-  impSay(b, pick(['?', 'ok', 'lol', 'say kill / come / sabo / vent / wait']));
+  if (has(/^(defend|def|savun\w*|koru\w*|cover|alibi)$/)) { ai.defendStrong = true; impSay(b, pick(BT.defend_ack())); return; }
+  if (has(/^(wait|bekle|stop|dur|stay|kal)$/)) { ai.ping = null; ai.hold = 0; ai.killOrder = null; ai.stay = game.time + 30; impSay(b, pick(BT.wait_ack())); return; }
+  if (has(/^(where|nerde|nerdesin|neredesin|wru)$/)) { impSay(b, pick(BT.where_here(rs(roomAt(pos(b).x, pos(b).z))))); return; }
+  if (has(/^(gg|nice|good|iyi|helal|eyw|eyv)$/)) { impSay(b, pick(BT.gg_ack())); return; }
+  impSay(b, pick(BT.imp_help()));
 }
 function impPlayerSay(text) {
   const v = text.trim().slice(0, 60); if (!v || !impAvailable()) return;
@@ -6048,8 +6986,8 @@ function impMeetingOpen(M) {
   const on = impAvailable(); show('chatTabs', on); setImpTab(false);
   if (!on) return;
   const b = partnerBot(), me = game.player;
-  if (game.time - (game.lastKillT == null ? -99 : game.lastKillT) < 25) impSay(b, pick(['act normal', 'stay calm, dont overtalk', 'blame someone else 👀']), 2);
-  else if (Math.random() < 0.4) impSay(b, pick(['who we blaming?', 'lets push skip', 'ill follow ur vote']), 2.5);
+  if (game.time - (game.lastKillT == null ? -99 : game.lastKillT) < 25) impSay(b, pick(BT.proactive_calm()), 2);
+  else if (Math.random() < 0.4) impSay(b, pick(BT.proactive_plan()), 2.5);
 }
 // partner proactive gameplay messages (called from partnerThink)
 function impProactive(b) {
@@ -6291,27 +7229,106 @@ function setLook(p, hex, hat, outfit, pet) {
   attachPet(p, pet, hex, scene);
   if (!p.alive || (ADM.invis && p === game.player)) setGhostLook(p, true);
 }
-function shiftSmoke(p) {
-  const P = pos(p); PFX.emit('smoke', P.x, 1.0, P.z, 34, { col: 0x9b4dff, col2: 0x3a0f6b, spread: 0.9 }); PFX.emit('spark', P.x, 1.2, P.z, 16, { col: 0xd9a8ff, col2: 0x7b3fe4, spread: 0.7 });
-  if (game.player && pdist(pos(game.player), P) < 14) { beep(240, 0.35, 'sawtooth', 0.05, 380); beep(520, 0.25, 'sine', 0.05, -260, 0.12); }
+function bodyHex(p) { return p && p.hex != null ? p.hex : 0xd71e22; }
+function bodyShade(hex) { try { return shadeOf(hex); } catch (e) { return new THREE.Color(hex).multiplyScalar(0.55).getHex(); } }
+const ROLEFX = { last: null, n: 0 };
+function recRoleFx(kind, p, hex) { ROLEFX.last = { kind, id: p && p.id, name: p && p.name, hex: (hex >>> 0), t: game.time }; ROLEFX.n++; }
+function rolePuff(p, kind, hex) {
+  if (!p) return;
+  const c = hex != null ? hex : bodyHex(p), c2 = bodyShade(c), P = pos(p);
+  recRoleFx(kind || 'puff', p, c);
+  const heavy = kind === 'vanish' || kind === 'appear';
+  PFX.emit('smoke', P.x, 0.85, P.z, heavy ? 52 : 38, { col: c, col2: c2, spread: 1.08 });
+  PFX.emit('smoke', P.x, 1.55, P.z, 24, { col: c, col2: 0xffffff, spread: 0.62, alpha: 0.75 });
+  PFX.emit('spark', P.x, 1.15, P.z, heavy ? 36 : 28, { col: c, col2: 0xffffff, spread: 0.85 });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.72, 40), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.95, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(P.x, 0.06, P.z); ring.userData.fx = true;
+  addFx(ring, 0.7, (o, k) => { const Q = pos(p); o.scale.setScalar(1 + k * 5.2); o.material.opacity = 0.95 * (1 - k); o.position.set(Q.x, 0.06, Q.z); }, o => { o.geometry.dispose(); o.material.dispose(); });
+  const swirl = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.075, 10, 36), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false }));
+  swirl.position.set(P.x, 1.0, P.z); swirl.userData.fx = true;
+  addFx(swirl, 0.75, (o, k, dt) => {
+    const Q = pos(p);
+    o.position.set(Q.x, 0.35 + k * 1.9, Q.z);
+    o.rotation.y += (dt || 0.016) * 14;
+    o.rotation.x = 0.55 * Math.sin(k * Math.PI * 2);
+    o.scale.setScalar(0.85 + Math.sin(k * Math.PI) * 0.7);
+    o.material.opacity = 0.95 * (1 - k);
+  }, o => { o.geometry.dispose(); o.material.dispose(); });
+  const me = game.player;
+  if (me && pdist(pos(me), P) < 14) {
+    if (kind === 'appear') { beep(300, 0.4, 'sine', 0.05, 320); noise(0.5, 0.04, 1600); }
+    else if (kind === 'vanish') { beep(620, 0.4, 'sine', 0.05, -420); noise(0.5, 0.04, 1600); }
+    else { beep(240, 0.35, 'sawtooth', 0.05, 380); beep(520, 0.25, 'sine', 0.05, -260, 0.12); }
+  }
 }
+function roleMorph(p, midFn) {
+  const mesh = p && p.mesh;
+  if (!mesh) { if (midFn) midFn(); return; }
+  if (p._morphEnd) try { p._morphEnd(); } catch (e) {}
+  let mid = false;
+  const g = new THREE.Group(); g.userData.fx = true;
+  const finish = () => {
+    try { mesh.scale.set(1, 1, 1); } catch (e) {}
+    if (!mid) { mid = true; if (midFn) midFn(); }
+    p._morphEnd = null; p.morphing = false;
+  };
+  p._morphEnd = finish; p.morphing = true;
+  addFx(g, 0.72, (o, k) => {
+    const w = Math.sin(k * Math.PI);
+    mesh.scale.set(1 - 0.5 * w, 1 + 0.28 * w, 1 - 0.5 * w);
+    if (!mid && k >= 0.42) { mid = true; if (midFn) midFn(); }
+  }, finish);
+}
+function roleVanishAnim(p, appear) {
+  const mesh = p && p.mesh; if (!mesh) return;
+  if (p._vanEnd) try { p._vanEnd(); } catch (e) {}
+  p.phAnim = appear ? 'appear' : 'vanish';
+  const g = new THREE.Group(); g.userData.fx = true;
+  const finish = () => {
+    try { mesh.scale.set(1, 1, 1); } catch (e) {}
+    if (appear) { if (p.alive && p.model && !p.phOn) setGhostLook(p, false); }
+    else if (p === game.player && p.alive && p.phOn) setGhostLook(p, true);
+    else if (p.model && p.alive && !p.phOn) setGhostLook(p, false);
+    else if (p.model && p !== game.player) setGhostLook(p, false);
+    p.phAnim = null; p._vanEnd = null;
+  };
+  p._vanEnd = finish;
+  if (appear) {
+    if (p.alive && p.model) setGhostLook(p, true);
+    mesh.scale.set(0.15, 0.15, 0.15);
+    addFx(g, 0.65, (o, k) => { const s = 0.15 + 0.85 * k; mesh.scale.set(s, s, s); }, finish);
+  } else {
+    addFx(g, 0.65, (o, k) => {
+      const s = Math.max(0.08, 1 - 0.88 * k); mesh.scale.set(s, s, s);
+      if (p.model && p.model.mats) for (const m of p.model.mats) { m.transparent = true; m.opacity = Math.max(0.05, 1 - k); m.depthWrite = false; m.needsUpdate = true; }
+    }, finish);
+  }
+}
+function shiftSmoke(p, kind) { rolePuff(p, kind || 'shift', bodyHex(p)); }
 function applyShift(p, t) {
   if (!p || !t || p === t || p.disg != null) return false;
   const L = game.lobbySettings;
   p.disg = t.id; p.disgUntil = game.time + svShfDur(); v11s('shift'); if (p.pet0 == null) p.pet0 = p.pet || 'none';
-  shiftSmoke(p); setLook(p, t.hex, t.hat, t.outfit, t.pet0 != null ? t.pet0 : t.pet || 'none');
-  if (p.rankSpr) p.rankSpr.visible = false;
-  refreshTags();
+  const look = () => {
+    setLook(p, t.hex, t.hat, t.outfit, t.pet0 != null ? t.pet0 : t.pet || 'none');
+    if (p.rankSpr) p.rankSpr.visible = false;
+    refreshTags();
+  };
+  shiftSmoke(p, 'shift');
+  roleMorph(p, look);
   if (p === game.player) { toast(`🎭 You look like ${t.name} for ${svShfDur()}s`); closePicker(); }
   return true;
 }
 function clearShift(p, quiet) {
   if (!p || p.disg == null) return;
   p.disg = null; p.disgUntil = 0; p.shfReady = game.time + (game.settings.noCooldown ? 0 : svShfCd());
-  if (!quiet && game.state === 'playing') shiftSmoke(p);
-  setLook(p, p.hex, p.hat, p.outfit, p.pet0 != null ? p.pet0 : p.pet); p.pet0 = null;
-  if (p.rankSpr) p.rankSpr.visible = true;
-  refreshTags();
+  const look = () => {
+    setLook(p, p.hex, p.hat, p.outfit, p.pet0 != null ? p.pet0 : p.pet); p.pet0 = null;
+    if (p.rankSpr) p.rankSpr.visible = true;
+    refreshTags();
+  };
+  if (!quiet && game.state === 'playing') { shiftSmoke(p, 'unshift'); roleMorph(p, look); }
+  else look();
   if (p === game.player && !quiet) toast('🎭 Your disguise wore off');
 }
 A.shift = (pid, tid) => {
@@ -7178,6 +8195,8 @@ Object.assign(game.helpers, {
   sfx: k => { ensureAudio(); if (SFX[k]) SFX[k](); return !!actx; },
   emote: id => A.emote(game.player.id, id),
   fxSeek(k, hold = true) { for (const f of FXL) { f.t = f.dur * k; try { if (f.upd) f.upd(f.obj, k, 0); } catch (e) {} } fxHold = !!hold; return FXL.length; },
+  roleFx: () => ({ last: ROLEFX.last ? { kind: ROLEFX.last.kind, id: ROLEFX.last.id, name: ROLEFX.last.name, hex: ROLEFX.last.hex, t: ROLEFX.last.t } : null, n: ROLEFX.n, morphing: !!(game.player && game.player.morphing), phAnim: (game.player && game.player.phAnim) || null, lime: 0x50ef39 }),
+  clearShift: (quiet) => { if (!game.player || game.player.disg == null) return false; clearShift(game.player, !!quiet); return true; },
   sabState: () => ({ type: game.sabotage.type, timer: +(game.sabotage.timer || 0).toFixed(1), code: game.sabotage.code || null, pads: Object.assign({}, game.sabotage.pads || {}), cd: +sabCdLeft().toFixed(1), fixers: Object.fromEntries(Object.entries(game.sabotage.fixers || {}).map(([k, b]) => [k, b && b.name])), closed: doorRooms().filter(r => roomDoorsClosed(r)), doorCd: Object.fromEntries(doorRooms().map(r => [r, +Math.max(0, doorState(r).cd - game.time).toFixed(1)])), by: game.sabotage.by != null ? game.sabotage.by : null }),
   doSab: t => doSabotage(t), doDoor: r => doDoor(r), openSabMap: on => openSabMap(on), o2Pad: (key, code) => A.o2Pad(game.player.id, key, code), doorRooms: () => doorRooms().slice(), panelPos: k => PANELS[k] ? { x: PANELS[k].sx, z: PANELS[k].sz } : null, setSabCd: s => { game.sabCdUntil = game.time + s; },
   lastKa: () => game.lastKa || null,
@@ -8015,10 +9034,10 @@ function fkMake() {
 function fkAdd() {
   if (!NET.host || NET.phase !== 'room' || hostCount() >= Math.min(NET_MAX, hnsNetMax())) return false;
   const f = fkMake(); if (!f) return false;
-  FK.list.push(f); toast(`👋 ${f.name} joined`); try { SFX.click(); } catch (e) {} hostRoomBroadcast(); return true;
+  FK.list.push(f); toast(pick(BT.fk_join(f.name))); if (Math.random() < 0.55) setTimeout(() => { try { if (FK.list.some(x => x.key === f.key)) toast(f.name + ': ' + pick(BT.fk_greet())); } catch (e) {} }, 800); try { SFX.click(); } catch (e) {} hostRoomBroadcast(); return true;
 }
 function fkRemove(n = 1) {
-  let k = 0; while (n-- > 0 && FK.list.length) { const f = FK.list.splice(Math.floor(Math.random() * FK.list.length), 1)[0]; toast(`${f.name} left the room`); k++; }
+  let k = 0; while (n-- > 0 && FK.list.length) { const f = FK.list.splice(Math.floor(Math.random() * FK.list.length), 1)[0]; toast(pick(BT.fk_leave(f.name))); k++; }
   if (k) hostRoomBroadcast(); return k;
 }
 function fkTick() {
@@ -8679,7 +9698,7 @@ function hnsOnCatch(killer, victim, vp) {
   const H = game.hns; if (!H) return;
   hnsSound(vp.x, vp.z, 2);
   if (killer === game.player) { H.catches++; progCount('hnscatch', 1, 20); }
-  if (victim === game.player) H.caught = true;
+  if (victim === game.player) { H.caught = true; if (killer && killer.isBot) { try { toast(killer.name + ': ' + pick(BT.hns_catch()), 2600); } catch (e) {} } }
   else { const left = aliveCrew().length; toast(`🔪 ${victim.name} was caught! ${left} hider${left === 1 ? '' : 's'} left`, 2200); }
   if (victim.hnsVent) victim.hnsVent = null;
 }
@@ -10094,10 +11113,7 @@ Object.assign(ADM_ROLES, { tracker: { team: 'crew', sub: 'tracker', label: '📡
 const phInvis = p => !!(p && p.phOn);
 const trkActive = p => !!(p && p.trkT != null && (p.trkUntil || 0) > game.time);
 const r15cd = k => (game.settings.noCooldown ? 0 : game.lobbySettings[k]);
-function r15Smoke(p, appear) {
-  const P = pos(p); PFX.emit('smoke', P.x, 0.9, P.z, 40, { col: 0x8b3dff, col2: 0x24093f, spread: 1.0 }); PFX.emit('smoke', P.x, 1.6, P.z, 18, { col: 0xc9a2ff, col2: 0x4a1d80, spread: 0.6 });
-  const me = game.player; if (me && pdist(pos(me), P) < 14) { beep(appear ? 300 : 620, 0.4, 'sine', 0.05, appear ? 320 : -420); noise(0.5, 0.04, 1600); }
-}
+function r15Smoke(p, appear) { rolePuff(p, appear ? 'appear' : 'vanish', bodyHex(p)); }
 /* -- Tracker -- */
 function applyTrack(p, t, dur) {
   p.trkT = t.id; p.trkUntil = game.time + dur; R15.stats.track++; v11s('track');
@@ -10136,7 +11152,8 @@ function setVanish(p, on, until) {
   if (!!p.phOn === !!on) { if (on) p.phUntil = until; return; }
   p.phOn = !!on; p.phUntil = on ? until : 0; R15.stats[on ? 'vanish' : 'appear']++; v11s(on ? 'vanish' : 'appear');
   r15Smoke(p, !on);
-  if (p === game.player) { if (p.alive) setGhostLook(p, on); toast(on ? `👻 You vanished for ${Math.round(until - game.time)}s — no kills or vents while invisible` : '👻 You are visible again'); }
+  roleVanishAnim(p, !on);
+  if (p === game.player) { toast(on ? `👻 You vanished for ${Math.round(until - game.time)}s — no kills or vents while invisible` : '👻 You are visible again'); }
   if (!on) p.phReady = game.time + r15cd('phaCd');
 }
 function hostVanish(p) {
@@ -10158,7 +11175,7 @@ function doVanish() {
 // hide invisible phantoms (and their pets) from everyone else, only while drawing
 const r15Hidden = [];
 function phHide(on) {
-  if (on) { const me = game.player; if (!game.players) return; for (const p of game.players) if (p.phOn && p !== me) { r15Hidden.push([p.mesh, p.mesh.visible]); p.mesh.visible = false; if (p.petObj) { r15Hidden.push([p.petObj.root, p.petObj.root.visible]); p.petObj.root.visible = false; } } }
+  if (on) { const me = game.player; if (!game.players) return; for (const p of game.players) if (p.phOn && p !== me && !p.phAnim) { r15Hidden.push([p.mesh, p.mesh.visible]); p.mesh.visible = false; if (p.petObj) { r15Hidden.push([p.petObj.root, p.petObj.root.visible]); p.petObj.root.visible = false; } } }
   else { for (const [o, v] of r15Hidden) o.visible = v; r15Hidden.length = 0; }
 }
 /* -- per frame -- */
@@ -11154,10 +12171,10 @@ function diffOnMeeting(M) {
       const L = sightLines(b, M).filter(x => x.o.alive && x.o !== b).slice(0, n);
       L.forEach((x, i) => say(M, b, rand(0.8, 1.6) + i * rand(0.8, 1.4), () => {
         DIFF17.lines++;
-        if (x.k === 'vent') { DIFF17.vents++; b.sus[x.o.id] = Math.max(b.sus[x.o.id] || 0, 8); return { t: pick([`${nm(x.o)} vented!`, `I saw ${nm(x.o)} vent!!`, `${nm(x.o)} came out of a vent`]), meta: { acc: x.o.id, w: 6.5, why: 'vent' } }; }
+        if (x.k === 'vent') { DIFF17.vents++; b.sus[x.o.id] = Math.max(b.sus[x.o.id] || 0, 8); return { t: pick(BT.sight_vent(x.o)), meta: { acc: x.o.id, w: 6.5, why: 'vent' } }; }
         DIFF17.sight++;
         const hot = M.type === 'report' && M.body && x.room === M.body.room;
-        return { t: hot ? pick([`I saw ${nm(x.o)} near ${x.room}`, `${nm(x.o)} was in ${x.room}, right where the body was`]) : pick([`I saw ${nm(x.o)} near ${x.room}`, `${nm(x.o)} was in ${x.room}`]), meta: hot ? { acc: x.o.id, w: 2.4, why: 'near' } : { info: 1 } };
+        return { t: hot ? pick(BT.sight_near_hot(x.o, x.room)) : pick(BT.sight_near(x.o, x.room)), meta: hot ? { acc: x.o.id, w: 2.4, why: 'near' } : { info: 1 } };
       }));
     } else if (b.role === 'impostor' && !(M.alibi && M.alibi[b.id])) {
       say(M, b, rand(1.4, 3.2), () => { DIFF17.alibis++; if (M.alibi) M.alibi[b.id] = 1; return alibiLine(b); });   // fake alibi before anyone asks
@@ -11772,8 +12789,10 @@ game.helpers.newyear = {
 };
 
 /* ============ v17 #10: What's New ============ */
-const WN_KEY = 'au3d_wn41';
+const WN_KEY = 'au3d_wn42';
 const WN17 = [
+  { ic: '✨', t: 'Role animations', d: 'Shapeshift and Phantom vanish now play a short swirl-and-puff instead of an instant swap. The puff uses your own body color, so a lime player vanishes in lime, and everyone online sees the same effect. Works when you shift, un-shift, vanish or reappear.' },
+  { ic: '💬', t: 'Chatty bots', d: 'Bots now know twice as many lines in meetings, partner chat and lobby greetings. Accusations, defenses, alibis, votes, reactions, Hide and Seek, SNS and VNS callouts, and the look-alike players who fill a public room all have a bigger, more natural vocabulary. English only, still kid-friendly, still by Sedi Şirketi.' },
   { ic: '🎭', t: 'SNS: Shift and Seek', d: 'A new mode. Impostors must shapeshift into the crewmate they want to eliminate, then kill that exact player. Killing while not disguised, or killing someone else, freezes the impostor for 10 seconds. No meetings, no reports, no vents; only Comms can be sabotaged. Crew win by finishing every task, impostors by eliminating everyone.' },
   { ic: '🐍', t: 'VNS: Viper and Seek', d: 'Same no-meeting rules, but every kill leaves a body that dissolves after a few seconds, and the impostor is frozen in place until it is gone. Pick your moment!' },
   { ic: '🎡', t: 'Roulette', d: 'Each round a spinning wheel picks a random mode: Normal, Hide and Seek, Zombie, SNS or VNS. Choose which modes are on the wheel in the lobby settings. Works with bots and online, and Public Rooms can be filtered by the new modes.' },
@@ -13725,6 +14744,7 @@ function svKillOK(k, v) {
 function svAfterKill(k, v, body) {
   if (game.sv === 'vns') { const s = body && body.dissolveAt != null ? body.dissolveAt - game.time : game.lobbySettings.vnsDissolve; svFreeze(k, Math.max(0.6, s + 0.05), 'vns', true); }
   else if (game.sv === 'sns' && !NET.client && k.disg != null) { clearShift(k); fxAll({ k: 'unshift', p: k.id }); }
+  if (k && k.isBot && v === game.player) { try { toast(k.name + ': ' + pick(game.sv === 'vns' ? BT.vns_catch() : BT.sns_catch()), 2600); } catch (e) {} }
 }
 function svIceMesh(p) {
   const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), new THREE.MeshBasicMaterial({ color: 0x9fe7ff, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
