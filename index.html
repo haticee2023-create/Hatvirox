@@ -1430,6 +1430,13 @@ body:not(.joy17) #joyK{left:26px;top:26px;width:44px;height:44px}
 #rrWin{--cw:78px;height:calc(var(--cw) + 14px)}#rrTrack{top:7px}.rrc .i{font-size:26px}.rrc{font-size:10.5px;gap:2px}
 #rrSpin .rrbox{gap:7px}#rrRes{min-height:36px}
 }
+/* v49: phones — no live blur behind panels (very slow on mobile GPUs); a solid see-through background instead */
+@media (pointer:coarse), (max-width:760px) {
+  #staffPanel, #helperPanel, #emoteWheel { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  #staffPanel { background:rgba(8,12,28,.94)!important; }
+  #helperPanel { background:rgba(7,22,24,.97)!important; }
+  #emoteWheel { background:rgba(4,7,20,.86)!important; }
+}
 </style>
 </head>
 <body>
@@ -1964,6 +1971,11 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* v49: one timer drives the small UI refreshers instead of a dozen separate setIntervals (network timers keep their own) */
+var TK49L;
+function tk49Run() { const now = performance.now(); for (const t of TK49L) if (now >= t.due) { t.due += t.ms; if (t.due < now) t.due = now + t.ms; try { t.fn(); } catch (e) { if (!t.w) { t.w = 1; console.warn('tk49', e); } } } }
+function tk49(fn, ms) { if (!TK49L) { TK49L = []; setInterval(tk49Run, 100); } const t = { fn, ms, due: performance.now() + ms }; TK49L.push(t); return t; }
 
 /* ===== RANK CODES =====
    Put ONLY the SHA-256 hash (hex) of each secret code here - never the code itself.
@@ -2996,7 +3008,7 @@ function syncStaffChrome() {
 }
 const staffOpen = () => $('staffPanel').classList.contains('open');
 function toggleStaffPanel() { if (staffOpen()) closeStaffPanel(); else openStaffPanel(); }
-setInterval(() => syncStaffChrome(), 400); addEventListener('resize', () => syncStaffChrome());
+tk49(() => syncStaffChrome(), 400); addEventListener('resize', () => syncStaffChrome());
 function syncStaffUI() {
   const st = isStaff(), r = staffRank();
   show('staffBtn', st); $('staffBtn').classList.toggle('mod', r === 'mod');
@@ -3060,7 +3072,7 @@ const game = window.game = {
 /* ============ Renderer / post-processing ============ */
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer:coarse)').matches || innerWidth < 760 ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -3096,11 +3108,9 @@ const roomLights = [];
 const baseLight = { hemi: 0.9, sun: 1.35, room: 42 };
 function applyQuality() {
   const hi = game.settings.quality === 'high';
-  renderer.setPixelRatio(hi ? Math.min(devicePixelRatio, 2) : 1);
-  composer.setPixelRatio(hi ? Math.min(devicePixelRatio, 2) : 1);
-  onResize();
   sun.castShadow = hi; if (GFX.lobbySun) GFX.lobbySun.castShadow = hi; applyGfxQuality(hi); if (typeof gfxMedApply === 'function') gfxMedApply();
   $('pQuality').textContent = 'GRAPHICS: ' + (typeof gfxLabel === 'function' ? gfxLabel() : hi ? 'HIGH' : 'LOW');
+  perf49Quality();   // v49: pixel ratio (adaptive), light pool size, LOW materials, shadow refresh
 }
 
 /* ============ Textures & helpers ============ */
@@ -5361,7 +5371,7 @@ function updateLighting(dt) {
   for (const l of roomLights) { const b = l.userData.base; if (!b) continue; if (melt) { l.color.copy(b).lerp(GFX_RED, 0.45 + pulse * 0.45); l.intensity *= 0.9 + pulse * 0.25; } else l.color.lerp(b, k); }
   if (hemi.userData.base) { if (melt) hemi.color.copy(hemi.userData.base).lerp(GFX_RED, 0.3 + pulse * 0.3); else hemi.color.lerp(hemi.userData.base, k); }
   // sharper soft shadows on HIGH: the shadow box follows the camera
-  if (sun.castShadow) { const tx = Math.round(camTarget.x / 0.5) * 0.5, tz = Math.round(camTarget.z / 0.5) * 0.5; sun.target.position.set(tx, 0, tz); sun.position.set(tx + 30, 70, tz + 35); }
+  if (sun.castShadow) { const tx = sh49Snap(camTarget.x), tz = sh49Snap(camTarget.z); sun.target.position.set(tx, 0, tz); sun.position.set(tx + 30, 70, tz + 35); }
 }
 const GFX_RED = new THREE.Color(0xff2a1a);
 
@@ -7562,7 +7572,7 @@ function tp46Partner(b, text) {   // impostor partner: player wrote something th
   const r = text ? tp46Find(text) : null; if (!r || !r.topic) return null;
   const t = tp46Line(r.topic, { n: nm(game.player) }); impSay(b, t); return t;
 }
-setInterval(() => {   // the impostor partner sometimes chats about random things while playing (rare)
+tk49(() => {   // the impostor partner sometimes chats about random things while playing (rare)
   try {
     if (game.state !== 'playing' || NET.active) return;
     const b = partnerBot(); if (!b || Math.random() > 0.008) return;
@@ -9924,7 +9934,7 @@ function initAdmin() {
     else if (t.dataset.mkmod) admSetMod(t.dataset.mkmod, true);
     else if (t.dataset.unmod) admSetMod(t.dataset.unmod, false);
   });
-  setInterval(() => { if (staffOpen() && isAdmin()) renderAdmin(); }, 700);
+  tk49(() => { if (staffOpen() && isAdmin()) renderAdmin(); }, 700);
 }
 
 /* ============ Founder Set bonus: trail, pet sparkles, reveal burst ============ */
@@ -11455,7 +11465,7 @@ function hnsLighting(dt) {
   const fin = H.final && game.state === 'playing', pulse = fin ? 0.5 + 0.5 * Math.sin(game.time * 4) : 0;
   for (const l of roomLights) { l.intensity += (baseLight.room * room - l.intensity) * k; const b = l.userData.base; if (!b) continue; if (fin) l.color.copy(b).lerp(GFX_RED, 0.25 + pulse * 0.3); else l.color.lerp(b, k); }
   if (hemi.userData.base) hemi.color.lerp(hemi.userData.base, k);
-  if (sun.castShadow) { const tx = Math.round(camTarget.x / 0.5) * 0.5, tz = Math.round(camTarget.z / 0.5) * 0.5; sun.target.position.set(tx, 0, tz); sun.position.set(tx + 30, 70, tz + 35); }
+  if (sun.castShadow) { const tx = sh49Snap(camTarget.x), tz = sh49Snap(camTarget.z); sun.target.position.set(tx, 0, tz); sun.position.set(tx + 30, 70, tz + 35); }
   return true;
 }
 function hnsMapDots(ctx, dot, big) {
@@ -11854,7 +11864,7 @@ function initMod() {
   });
   $('modGS').oninput = e => { $('modGSV').textContent = (+e.target.value) + 'x'; };
   $('modGS').onchange = e => modAct('gs', +e.target.value);
-  setInterval(() => { if (staffOpen() && isModMe()) modRender(); if (staffOpen() && admTab === 'perm' && canGrant()) renderPerm(); }, 700);
+  tk49(() => { if (staffOpen() && isModMe()) modRender(); if (staffOpen() && admTab === 'perm' && canGrant()) renderPerm(); }, 700);
 }
 Object.assign(game.helpers, {
   mod: {
@@ -12364,7 +12374,7 @@ function fpvFlashlight(L, me) {
 }
 function initFpv() {
   $('fpvBtn').onclick = e => { e.stopPropagation(); fpvToggle(); };
-  setInterval(fpvSyncBtn, 400); addEventListener('resize', () => { FPV.was = null; });
+  tk49(fpvSyncBtn, 400); addEventListener('resize', () => { FPV.was = null; });
 }
 Object.assign(game.helpers, {
   fpv: { on: () => fpvOn(), pref: () => FPV.pref, mode: () => fpMode(), toggle: () => fpvToggle(), pitch: () => +FPV.pitch.toFixed(3), cam: () => [+camera.position.x.toFixed(2), +camera.position.y.toFixed(2), +camera.position.z.toFixed(2)], hold: s => fpvHold(s), fov: () => camera.fov, look: (yaw, pitch) => { cam.yaw = yaw; FPV.pitch = pitch; }, fl: () => [+HNS_FL.position.y.toFixed(2), +HNS_FL.intensity.toFixed(1)] },
@@ -12571,7 +12581,7 @@ function sbPrint(x, z, rot, id) {
   p.position.set(x, 0.04, z); p.rotation.y = rot; p.userData.t = game.time; p.userData.id = id; p.userData.mat.opacity = 0.5; p.visible = true;
 }
 function sbFrame(dt) {
-  const live = SB.on && game.player && !['menu', 'lobby'].includes(game.state);
+  const live = SB.on && game.player && game.state !== 'menu' && game.state !== 'lobby';
   if (!live) { if (SB.wind) sbWind(false); return; }
   if (!SB.wind && actx) sbWind(true);
   if (SB.snow) stepSnow(SB.snow, dt, game.time, camTarget.x, camTarget.z);
@@ -13403,7 +13413,7 @@ function vcFrame(force) {
   }
   vcIcons(me);
 }
-setInterval(() => { try { if (VC.on || VC.sprites.size) vcFrame(); } catch (e) { console.warn('voice', e); } }, 100);
+tk49(() => { try { if (VC.on || VC.sprites.size) vcFrame(); } catch (e) { console.warn('voice', e); } }, 100);
 setInterval(() => { try { if (vcActive()) vcSyncCalls(); } catch (e) {} }, 3000);   // re-dial a call that dropped or was refused
 // can I hear this key right now? (used for the talk icons so ghosts' talk never leaks to the living)
 function vcAudibleKey(key, me) {
@@ -13460,7 +13470,7 @@ function vcStaffHTML() {
     return `<div class="vcrow${mu ? ' mu' : ''}"><span class="vcn">${VC.talk.has(m.key) && !mu ? '🔊 ' : ''}${escHtml(m.name)}</span>${prot ? '<span class="snote">protected</span>' : `<button type="button" class="abtn ${mu ? 'green' : 'red'}" data-vmute="${escHtml(m.key)}" data-on="${mu ? 0 : 1}">${mu ? '🔊 Unmute' : '🔇 Mute'}</button>`}</div>`; }).join('');
 }
 function vcStaffRender() { for (const el of document.querySelectorAll('.vcStaff')) { const h = vcStaffHTML(); if (el._h !== h) { el._h = h; el.innerHTML = h; } } }
-setInterval(() => { if (staffOpen()) vcStaffRender(); }, 600);
+tk49(() => { if (staffOpen()) vcStaffRender(); }, 600);
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-vmute]'); if (!t) return; e.stopPropagation(); e.preventDefault();
   const r = myRank(); if (!NET.active || (r !== 'admin' && r !== 'mod')) return;
@@ -13473,7 +13483,7 @@ function initVoice() {
   document.body.insertAdjacentHTML('beforeend', '<button id="vcBtn" class="hidden" type="button" aria-label="Push to talk (T)" title="Hold to talk (T) · tap to lock"><span class="vci">🎤</span><span class="vck">T</span></button>');
   vcBindPtt($('vcBtn')); vcBindPtt($('roomMic'));
   $('roomVoice').onclick = () => { if (!NET.host) return; game.lobbySettings.voice = !vcSettingOn(); saveLobbySettings(); SFX.click(); hostRoomBroadcast(); toast(vcSettingOn() ? '🎤 Voice chat ON for this room' : '🔇 Voice chat OFF for this room'); };
-  setInterval(vcUI, 400);
+  tk49(vcUI, 400);
 }
 game.helpers.voice = {
   state: () => ({ on: VC.on, mic: VC.micState, why: VC.micWhy || null, talking: VC.talking, lock: VC.lock, ptt: VC.ptt, mutedMe: VC.mutedMe, muted: [...VC.muted], talk: [...VC.talk], myKey: NET.myKey, myPeer: vcMyPeer(), peers: VC.peers.map(x => ({ ...x })),
@@ -13512,7 +13522,7 @@ const gfxLevel = () => game.settings.quality === 'low' ? 'low' : (game.settings.
 const gfxLabel = () => ({ low: 'LOW', med: 'MEDIUM', high: 'HIGH' })[gfxLevel()];
 function gfxMedApply() {   // after applyQuality(): medium = high materials but 1x pixels and no sun shadows
   if (game.settings.quality !== 'high' || !game.settings.gfxMed) return;
-  renderer.setPixelRatio(1); composer.setPixelRatio(1); onResize(); sun.castShadow = false; if (GFX.lobbySun) GFX.lobbySun.castShadow = false;
+  sun.castShadow = false; if (GFX.lobbySun) GFX.lobbySun.castShadow = false; pr49Apply(true);
 }
 function setGfx(l, manual = true) {
   l = l === 'low' || l === 'med' ? l : 'high';
@@ -14364,7 +14374,7 @@ function ny17AdmToggle() {
   admSay(`🎆 New Year event ${ny17Forced() ? 'FORCED ON' : 'back to auto (Dec 20 – Jan 7)'}${admInGame() ? ' — applies from the next game' : ''}`, false); ny17AdmRender(); ny17Count();
 }
 function initNewYear17() {
-  const b = $('admNy17'); if (b) b.onclick = ny17AdmToggle; ny17AdmRender(); ny17Count(); setInterval(ny17Count, 1000);
+  const b = $('admNy17'); if (b) b.onclick = ny17AdmToggle; ny17AdmRender(); ny17Count(); tk49(ny17Count, 1000);
 }
 game.helpers.newyear = {
   on: () => nyOn(), dateOn: d => ny17DateOn(d ? new Date(d) : new Date()), forced: () => ny17Forced(), toggle: () => ny17AdmToggle(),
@@ -14546,8 +14556,11 @@ game.helpers.rr48 = {
 
 const WN48 = {"en": {"ic": "📱", "t": "Play sideways, fullscreen, fair roles", "d": "The game now fits phones held sideways: the task panel folds with one tap and nothing covers the joystick. New ⛶ fullscreen button (add the game to your home screen to hide Chrome's bars). New Role Roulette: a spin shows your team's roles and lands on the one you really got, and roles now follow the lobby counts and chances exactly."}, "tr": {"ic": "📱", "t": "Yatay oyna, tam ekran, adil roller", "d": "Oyun artık telefon yan tutulunca rahat sığıyor: görev paneli tek dokunuşla kapanıp açılıyor ve hiçbir şey joystick'in üstüne binmiyor. Yeni ⛶ tam ekran tuşu var (oyunu ana ekrana ekle, Chrome çubukları kaybolsun). Yeni Rol Ruleti: çark takımındaki rolleri gösterip gerçekten aldığın role düşüyor, roller de artık lobideki sayı ve şanslara tam uyuyor."}, "es": {"ic": "📱", "t": "Juega en horizontal, pantalla completa, roles justos", "d": "El juego ahora cabe en móviles en horizontal: el panel de tareas se pliega con un toque y nada tapa el joystick. Nuevo botón ⛶ de pantalla completa (añade el juego a la pantalla de inicio para ocultar las barras de Chrome). Nueva Ruleta de Roles: el giro muestra los roles de tu equipo y se detiene en el que realmente te tocó, y los roles ahora siguen exactamente las cantidades y probabilidades de la sala."}, "pt": {"ic": "📱", "t": "Jogue deitado, tela cheia, funções justas", "d": "O jogo agora cabe em celulares na horizontal: o painel de tarefas recolhe com um toque e nada cobre o joystick. Novo botão ⛶ de tela cheia (adicione o jogo à tela inicial para esconder as barras do Chrome). Nova Roleta de Funções: o giro mostra as funções do seu time e para na que você realmente recebeu, e as funções agora seguem exatamente as quantidades e chances da sala."}, "fr": {"ic": "📱", "t": "Joue à l'horizontale, plein écran, rôles équitables", "d": "Le jeu tient maintenant sur les téléphones tenus à l'horizontale : le panneau des tâches se replie d'un toucher et rien ne cache le joystick. Nouveau bouton ⛶ plein écran (ajoute le jeu à l'écran d'accueil pour masquer les barres de Chrome). Nouvelle Roulette des rôles : le tirage montre les rôles de ton équipe et s'arrête sur celui que tu as vraiment reçu, et les rôles suivent maintenant exactement les nombres et les chances du salon."}, "de": {"ic": "📱", "t": "Quer spielen, Vollbild, faire Rollen", "d": "Das Spiel passt jetzt auf quer gehaltene Handys: Das Aufgabenpanel klappt mit einem Tipp zu und nichts verdeckt den Joystick. Neuer ⛶ Vollbild-Button (füge das Spiel zum Startbildschirm hinzu, um die Chrome-Leisten auszublenden). Neue Rollen-Roulette: Der Spin zeigt die Rollen deines Teams und bleibt bei der Rolle stehen, die du wirklich hast, und die Rollen folgen jetzt genau den Anzahlen und Chancen der Lobby."}, "ru": {"ic": "📱", "t": "Играй вбок, полный экран, честные роли", "d": "Игра теперь помещается на телефоне в горизонтальном положении: панель заданий сворачивается одним касанием, и ничто не закрывает джойстик. Новая кнопка ⛶ полного экрана (добавь игру на главный экран, чтобы скрыть панели Chrome). Новая Рулетка ролей: она показывает роли твоей команды и останавливается на той, что тебе действительно выпала, а роли теперь точно следуют количеству и шансам из лобби."}, "id": {"ic": "📱", "t": "Main menyamping, layar penuh, peran adil", "d": "Game sekarang pas di ponsel yang dipegang menyamping: panel tugas bisa dilipat dengan satu ketukan dan tidak ada yang menutupi joystick. Ada tombol ⛶ layar penuh baru (tambahkan game ke layar utama untuk menyembunyikan bilah Chrome). Roulette Peran baru: putarannya menampilkan peran timmu dan berhenti di peran yang benar-benar kamu dapat, dan peran kini mengikuti jumlah dan peluang di lobi dengan tepat."}};
 for (const L of Object.keys(WN_L)) if (WN48[L]) WN_L[L].unshift(WN48[L]);
-const WN_KEY = 'au3d_wn48';
+const WN49 = {"en": {"ic": "⚡", "t": "Much smoother on phones", "d": "Same game, same look — but far lighter for your phone: the map is drawn in a few big pieces instead of hundreds, only the lights near you are calculated, shadows are no longer redrawn every frame, and the picture sharpness adjusts itself when the FPS drops. LOW graphics are now even lighter."}, "tr": {"ic": "⚡", "t": "Telefonda çok daha akıcı", "d": "Aynı oyun, aynı görüntü — ama telefonu çok daha az yoruyor: harita yüzlerce parça yerine birkaç büyük parça halinde çiziliyor, sadece yakınındaki ışıklar hesaplanıyor, gölgeler artık her karede yeniden çizilmiyor ve FPS düşünce görüntü keskinliği kendini ayarlıyor. DÜŞÜK grafik artık daha da hafif."}, "es": {"ic": "⚡", "t": "Mucho más fluido en móviles", "d": "El mismo juego y el mismo aspecto, pero mucho más ligero para tu móvil: el mapa se dibuja en pocas piezas grandes en vez de cientos, solo se calculan las luces cercanas, las sombras ya no se redibujan en cada fotograma y la nitidez se ajusta sola cuando bajan los FPS. Los gráficos BAJOS ahora son aún más ligeros."}, "pt": {"ic": "⚡", "t": "Muito mais fluido no celular", "d": "O mesmo jogo e o mesmo visual, mas bem mais leve para o seu celular: o mapa é desenhado em poucas peças grandes em vez de centenas, só as luzes perto de você são calculadas, as sombras não são mais redesenhadas a cada quadro e a nitidez se ajusta sozinha quando o FPS cai. Os gráficos BAIXOS ficaram ainda mais leves."}, "fr": {"ic": "⚡", "t": "Bien plus fluide sur mobile", "d": "Le même jeu, le même rendu, mais bien plus léger pour ton téléphone : la carte est dessinée en quelques grandes pièces au lieu de centaines, seules les lumières proches sont calculées, les ombres ne sont plus redessinées à chaque image et la netteté s'ajuste toute seule quand les FPS baissent. Les graphismes BAS sont encore plus légers."}, "de": {"ic": "⚡", "t": "Viel flüssiger auf dem Handy", "d": "Gleiches Spiel, gleicher Look – aber viel leichter für dein Handy: Die Karte wird in wenigen großen Teilen statt Hunderten gezeichnet, nur die Lichter in deiner Nähe werden berechnet, Schatten werden nicht mehr in jedem Bild neu gezeichnet und die Bildschärfe passt sich selbst an, wenn die FPS sinken. NIEDRIGE Grafik ist jetzt noch leichter."}, "ru": {"ic": "⚡", "t": "Намного плавнее на телефоне", "d": "Та же игра и тот же вид, но телефону гораздо легче: карта рисуется несколькими большими частями вместо сотен, рассчитывается только свет рядом с тобой, тени больше не перерисовываются каждый кадр, а чёткость сама подстраивается, когда FPS падает. НИЗКАЯ графика стала ещё легче."}, "id": {"ic": "⚡", "t": "Jauh lebih lancar di ponsel", "d": "Game yang sama, tampilan yang sama — tapi jauh lebih ringan untuk ponselmu: peta digambar dalam beberapa bagian besar, bukan ratusan, hanya lampu di dekatmu yang dihitung, bayangan tidak lagi digambar ulang setiap frame, dan ketajaman gambar menyesuaikan sendiri saat FPS turun. Grafik RENDAH sekarang lebih ringan lagi."}};
+for (const L of Object.keys(WN_L)) if (WN49[L]) WN_L[L].unshift(WN49[L]);
+const WN_KEY = 'au3d_wn49';
 const WN17 = [
+  WN49.en,
   WN48.en,
   WN47.en,
   WN46.en,
@@ -15028,7 +15041,7 @@ function initCloud18() {
   addEventListener('online', () => { const a = curAcc(); if (a && a.cloudDirty) cloudSchedule(500); });
   addEventListener('pagehide', () => { const a = curAcc(); if (a && a.uid && a.cloudDirty) cloudPush({ keepalive: true }); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { const a = curAcc(); if (a && a.uid && a.cloudDirty) cloudPush({ keepalive: true }); } });
-  setInterval(() => { if (isShown('mProfile')) cloudStatusUI(); }, 1500);
+  tk49(() => { if (isShown('mProfile')) cloudStatusUI(); }, 1500);
   // came back from an email link (password reset / email confirm)
   const h = cloudHash();
   if (h && h.access_token) {
@@ -15924,7 +15937,7 @@ function s27OnEnd(w) {
 }
 function initS27() {
   document.body.insertAdjacentHTML('beforeend', '<div id="ban27" class="ban27"></div><div id="fin27" class="hidden"></div>');
-  setInterval(() => { try { s27Tick(); } catch (e) {} }, 250);
+  tk49(() => { try { s27Tick(); } catch (e) {} }, 250);
 }
 Object.assign(game.helpers, { s27: {
   clearVib: () => { S27.vib = []; },
@@ -15934,6 +15947,308 @@ Object.assign(game.helpers, { s27: {
   hatMeshes: id => { let n = 0; buildHat(id, 0xff0000).traverse(o => { if (o.isMesh) n++; }); return n; }, setVib: on => { S17.vib = !!on; s17Save(); },
 } });
 
+/* ============ v49: performance — same look, far less GPU work on phones ============ */
+// MB49 static batcher · LP49 light pool · SH49 static sun shadow · PR49 adaptive pixel ratio · TK49 timer hub (top of module)
+const P49 = { mb: true, lp: true, sh: true, pr: true, lamb: true };
+try { const q = new URLSearchParams(location.search).get('perf49'); if (q === 'off') for (const k of Object.keys(P49)) P49[k] = false; } catch (e) {}
+const HIDE49 = 1 << 30;   // a layer no camera ever enables: merged sources and pooled lights live here
+const _o3add = THREE.Object3D.prototype.add, _o3BR = THREE.Object3D.prototype.onBeforeRender;
+const _v49 = new THREE.Vector3(), _v49b = new THREE.Vector3(), _n49 = new THREE.Matrix3(), _c49 = new THREE.Color();
+function root49(o) { let p = o; while (p.parent) p = p.parent; return p; }
+function visIn49(o, top) { for (let p = o; p; p = p.parent) { if (!p.visible) return 0; if (p === top) return 1; } return -1; }   // 1 shown, 0 hidden, -1 detached
+
+/* ---- MB49: merge static map meshes per material + 24-unit cell (frustum culling still works per cell) ---- */
+const MB49 = { batches: new Map(), pend: new Map(), black: new WeakSet(), tog: new WeakMap(), owner: new WeakMap(), scanAt: 0, merged: 0, unmerged: 0, rebuilds: 0, lambs: new Map() };
+const MB49_CELL = 32;
+function mb49Excl() {
+  const s = new Set();
+  for (const p of game.players || []) { if (p.mesh) s.add(p.mesh); if (p.petObj && p.petObj.root) s.add(p.petObj.root); if (p.model && p.model.group) s.add(p.model.group); }
+  for (const b of game.bodies || []) if (b.mesh) s.add(b.mesh);
+  return s;
+}
+function mb49Ok(o, ex) {
+  if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.userData.mb49 || o.userData.fx || MB49.black.has(o) || MB49.owner.has(o)) return false;
+  const m = o.material, g = o.geometry;
+  if (!m || Array.isArray(m) || m.transparent || m.opacity < 1 || !m.visible || m.alphaTest > 0 || m.isShaderMaterial) return false;
+  if (!g || !g.attributes.position || g.attributes.position.itemSize !== 3 || g.drawRange.start !== 0 || g.drawRange.count !== Infinity || Object.keys(g.morphAttributes).length || g.attributes.tangent) return false;
+  if (o.renderOrder !== 0 || o.onBeforeRender !== _o3BR || o.layers.mask === HIDE49 || !o.frustumCulled) return false;
+  for (const n in g.attributes) if (g.attributes[n].isInterleavedBufferAttribute) return false;
+  for (let p = o; p; p = p.parent) { if (ex.has(p) || p.isCamera || (p.userData && (p.userData.fx || p.userData.hnsMask))) return false; if (p === scene) return true; }
+  return false;
+}
+const MB49_TEX = ['map', 'emissiveMap', 'normalMap', 'bumpMap', 'aoMap', 'lightMap', 'alphaMap', 'roughnessMap', 'metalnessMap', 'displacementMap', 'specularMap', 'gradientMap', 'matcap'];
+const MB49_NUM = ['emissiveIntensity', 'roughness', 'metalness', 'opacity', 'side', 'flatShading', 'fog', 'vertexColors', 'wireframe', 'depthWrite', 'depthTest', 'toneMapped', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'shininess', 'aoMapIntensity', 'lightMapIntensity', 'bumpScale', 'colorWrite', 'blending', 'dithering'];
+function mb49VCE(m) { return !!(m.emissive && m.color && m.emissive.r === m.color.r && m.emissive.g === m.color.g && m.emissive.b === m.color.b && (m.emissive.r + m.emissive.g + m.emissive.b) > 0 && !m.emissiveMap); }
+function mb49EmisVC(sh) { sh.fragmentShader = sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive * vColor.rgb;'); }
+function mb49VC(o) { const m = o.material; return !!(m.color && !m.vertexColors && !o.geometry.attributes.color && (m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial)); }
+function mb49MatSig(m, vc) {   // materials made with the same settings render the same: share one batch (base colour goes into vertex colours)
+  const vce = vc && mb49VCE(m);
+  let k = m.type + ':' + (vc ? 'VC' : m.color ? m.color.r + ',' + m.color.g + ',' + m.color.b : '') + ':' + (vce ? 'VCE' : m.emissive ? m.emissive.r + ',' + m.emissive.g + ',' + m.emissive.b : '') + ':' + (m.specular ? m.specular.getHex() : '');
+  for (const n of MB49_NUM) if (m[n] !== undefined) k += ':' + m[n];
+  for (const n of MB49_TEX) if (m[n]) k += ':' + n + m[n].uuid;
+  if (m.envMap) k += ':env' + m.envMap.uuid + m.envMapIntensity;
+  if (m.normalMap) k += ':ns' + m.normalScale.x + ',' + m.normalScale.y;
+  if (m.onBeforeCompile && m.onBeforeCompile.toString() !== THREE.Material.prototype.onBeforeCompile.toString()) k += ':obc' + m.uuid;
+  if (m.defines) k += ':def' + JSON.stringify(m.defines);
+  if (m.clippingPlanes && m.clippingPlanes.length) k += ':clip' + m.uuid;
+  return k;
+}
+// per distinct source material: a numeric snapshot checked every frame (a glowing panel that pulses on its own leaves its batch)
+const MB49_MAT = new Map();
+function mb49MatSnap(m) {
+  let e = MB49_MAT.get(m); if (e) { e.n++; return e; }
+  e = { m, n: 1, a: new Float64Array(12), t: MB49_TEX.map(n => m[n] || null), bad: false }; mb49MatFill(m, e.a); MB49_MAT.set(m, e); return e;
+}
+function mb49MatFill(m, a) { const c = m.color, e = m.emissive; a[0] = c ? c.r : 0; a[1] = c ? c.g : 0; a[2] = c ? c.b : 0; a[3] = e ? e.r : 0; a[4] = e ? e.g : 0; a[5] = e ? e.b : 0; a[6] = m.emissiveIntensity || 0; a[7] = m.opacity; a[8] = m.roughness || 0; a[9] = m.metalness || 0; a[10] = m.visible ? 1 : 0; a[11] = m.transparent ? 1 : 0; }
+function mb49MatSame(e) {
+  const m = e.m, a = e.a, c = m.color, em = m.emissive;
+  if ((c && (a[0] !== c.r || a[1] !== c.g || a[2] !== c.b)) || (em && (a[3] !== em.r || a[4] !== em.g || a[5] !== em.b)) || a[6] !== (m.emissiveIntensity || 0) || a[7] !== m.opacity || a[8] !== (m.roughness || 0) || a[9] !== (m.metalness || 0) || a[10] !== (m.visible ? 1 : 0) || a[11] !== (m.transparent ? 1 : 0)) return false;
+  for (let i = 0; i < MB49_TEX.length; i++) if ((m[MB49_TEX[i]] || null) !== e.t[i]) return false;
+  return true;
+}
+function mb49MatCheck() { for (const e of MB49_MAT.values()) e.bad = !mb49MatSame(e); }
+function mb49MatDrop(m) { const e = MB49_MAT.get(m); if (e && --e.n <= 0) MB49_MAT.delete(m); }
+function mb49Sig(g) { return Object.keys(g.attributes).sort().map(n => n + g.attributes[n].itemSize).join(','); }
+function mb49Key(o) {
+  const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
+  _v49.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);
+  return mb49MatSig(o.material, mb49VC(o)) + '|' + mb49Sig(g) + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + '|' + o.layers.mask + '|' + Math.floor(_v49.x / MB49_CELL) + ',' + Math.floor(_v49.z / MB49_CELL);
+}
+function mb49Snap(o) { return { o, mat: o.material, geo: o.geometry, ver: o.geometry.attributes.position.version, mask: o.layers.mask, mau: o.matrixAutoUpdate, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), mw: o.matrixWorld.elements.slice() }; }
+function mb49Same(s) {
+  const o = s.o, e = o.matrixWorld.elements, w = s.mw;
+  for (let i = 0; i < 16; i++) if (e[i] !== w[i]) return false;
+  return o.material === s.mat && o.geometry === s.geo && s.geo.attributes.position.version === s.ver && o.position.equals(s.p) && o.quaternion.equals(s.q) && o.scale.equals(s.s);
+}
+function mb49Geo(srcs, vc) {
+  const names = Object.keys(srcs[0].geo.attributes); let nv = 0, ni = 0;
+  for (const s of srcs) { const g = s.geo, c = g.attributes.position.count; nv += c; ni += g.index ? g.index.count : c; }
+  const out = {}; for (const n of names) out[n] = new Float32Array(nv * srcs[0].geo.attributes[n].itemSize);
+  const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), col = vc ? new Float32Array(nv * 3) : null;
+  let vo = 0, io = 0;
+  for (const s of srcs) {
+    const o = s.o, g = s.geo, cnt = g.attributes.position.count, M = o.matrixWorld; _n49.getNormalMatrix(M);
+    for (const n of names) {
+      const a = g.attributes[n], k = a.itemSize, d = out[n];
+      if (n === 'position') for (let i = 0; i < cnt; i++) { _v49.fromBufferAttribute(a, i).applyMatrix4(M); d[(vo + i) * 3] = _v49.x; d[(vo + i) * 3 + 1] = _v49.y; d[(vo + i) * 3 + 2] = _v49.z; }
+      else if (n === 'normal') for (let i = 0; i < cnt; i++) { _v49.fromBufferAttribute(a, i).applyNormalMatrix(_n49); d[(vo + i) * 3] = _v49.x; d[(vo + i) * 3 + 1] = _v49.y; d[(vo + i) * 3 + 2] = _v49.z; }
+      else for (let i = 0; i < cnt; i++) { const j = (vo + i) * k; d[j] = a.getX(i); if (k > 1) d[j + 1] = a.getY(i); if (k > 2) d[j + 2] = a.getZ(i); if (k > 3) d[j + 3] = a.getW(i); }
+    }
+    if (col) { const c = s.mat.color; for (let i = 0; i < cnt; i++) { col[(vo + i) * 3] = c.r; col[(vo + i) * 3 + 1] = c.g; col[(vo + i) * 3 + 2] = c.b; } }
+    const flip = M.determinant() < 0;
+    if (g.index) { const I = g.index; for (let i = 0; i + 2 < I.count; i += 3) { idx[io++] = I.getX(i) + vo; if (flip) { idx[io++] = I.getX(i + 2) + vo; idx[io++] = I.getX(i + 1) + vo; } else { idx[io++] = I.getX(i + 1) + vo; idx[io++] = I.getX(i + 2) + vo; } } }
+    else for (let i = 0; i + 2 < cnt; i += 3) { idx[io++] = vo + i; idx[io++] = vo + (flip ? i + 2 : i + 1); idx[io++] = vo + (flip ? i + 1 : i + 2); }
+    vo += cnt;
+  }
+  const geo = new THREE.BufferGeometry(); for (const n of names) geo.setAttribute(n, new THREE.BufferAttribute(out[n], srcs[0].geo.attributes[n].itemSize));
+  if (col) geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.setIndex(new THREE.BufferAttribute(io < idx.length ? idx.slice(0, io) : idx, 1)); geo.computeBoundingSphere(); geo.computeBoundingBox(); return geo;
+}
+function mb49Release(s, restore) {   // give a source back to the normal renderer
+  const o = s.o; MB49.owner.delete(o); if (s.me) { mb49MatDrop(s.mat); s.me = null; }
+  if (o.layers.mask === HIDE49) o.layers.mask = s.mask;
+  o.matrixAutoUpdate = s.mau; if (s.mau) o.updateMatrix();
+  if (restore) MB49.unmerged++;
+}
+function mb49Build(b) {
+  if (b.mesh) { scene.remove(b.mesh); b.mesh.geometry.dispose(); b.mesh = null; }
+  if (b.srcs.length < 2) { for (const s of b.srcs) mb49Release(s, false); b.srcs = []; MB49.batches.delete(b.key); return; }
+  const s0 = b.srcs[0].o, mesh = new THREE.Mesh(mb49Geo(b.srcs, b.vc), b.mat);
+  mesh.castShadow = s0.castShadow; mesh.receiveShadow = s0.receiveShadow; mesh.layers.mask = b.mask; mesh.matrixAutoUpdate = false; mesh.userData.mb49 = true; mesh.name = 'mb49';
+  _o3add.call(scene, mesh); b.mesh = mesh; MB49.rebuilds++;
+  for (const s of b.srcs) { s.o.layers.mask = HIDE49; s.o.matrixAutoUpdate = false; }
+  mb49LambApply(b); sh49Dirty();
+}
+// once per frame, right after the matrices are updated and before anything is drawn
+function mb49Check() {
+  let dirty = null; mb49MatCheck();
+  for (const b of MB49.batches.values()) {
+    let bad = null;
+    for (const s of b.srcs) {
+      const o = s.o; let why = 0;
+      if (o.layers.mask !== HIDE49) why = 2; else if (!mb49Same(s) || s.me.bad) why = 2;
+      else { const v = visIn49(o, scene); if (v === 0) why = 1; else if (v < 0) why = 3; }
+      if (why) { (bad || (bad = [])).push(s); s.why = why; }
+    }
+    if (bad) {
+      for (const s of bad) {
+        mb49Release(s, true);
+        if (s.why === 2) MB49.black.add(s.o); else if (s.why === 1) { const t = (MB49.tog.get(s.o) || 0) + 1; MB49.tog.set(s.o, t); if (t > 2) MB49.black.add(s.o); }
+      }
+      b.srcs = b.srcs.filter(s => !bad.includes(s)); (dirty || (dirty = [])).push(b);
+    }
+  }
+  if (dirty) for (const b of dirty) mb49Build(b);
+}
+function mb49Scan(now) {
+  const ex = mb49Excl(), seen = new Set(), add = new Map();
+  scene.traverse(o => {
+    if (!mb49Ok(o, ex)) return; if (visIn49(o, scene) !== 1) return;
+    seen.add(o); const pd = MB49.pend.get(o);
+    if (!pd) { MB49.pend.set(o, mb49Snap(o)); return; }
+    if (!mb49Same(pd) || pd.mask !== o.layers.mask) { MB49.pend.set(o, mb49Snap(o)); return; }
+    MB49.pend.delete(o); const k = mb49Key(o); let l = add.get(k); if (!l) add.set(k, l = []); l.push(pd);
+  });
+  for (const o of [...MB49.pend.keys()]) if (!seen.has(o)) MB49.pend.delete(o);
+  for (const [k, l] of add) {
+    let b = MB49.batches.get(k);
+    if (!b) { if (l.length < 2) { MB49.pend.set(l[0].o, l[0]); continue; } const vc = mb49VC(l[0].o); let bm = l[0].mat; if (vc) { const vce = mb49VCE(bm); bm = bm.clone(); bm.color.setRGB(1, 1, 1); bm.vertexColors = true; bm.userData.mb49 = 1; if (vce) { bm.emissive.setRGB(1, 1, 1); bm.userData.vce = 1; bm.onBeforeCompile = mb49EmisVC; bm.customProgramCacheKey = () => 'mb49vce'; } } b = { key: k, mat: bm, vc, mask: l[0].mask, srcs: [], mesh: null }; MB49.batches.set(k, b); }
+    for (const s of l) { s.me = mb49MatSnap(s.mat); b.srcs.push(s); MB49.owner.set(s.o, b); MB49.merged++; }
+    mb49Build(b);
+  }
+}
+function mb49Clear() { for (const b of [...MB49.batches.values()]) { for (const s of b.srcs) mb49Release(s, false); b.srcs = []; mb49Build(b); } MB49.pend.clear(); }
+/* LOW: merged map batches draw with a matched Lambert copy of their material (no specular GGX per light) */
+function mb49LambOn() { return P49.lamb && game.settings.quality === 'low'; }
+function mb49Lamb(m) {
+  if (!m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.envMap || m.normalMap || m.metalnessMap || m.roughnessMap || (m.metalness || 0) > 0.5) return null;
+  let l = MB49.lambs.get(m);
+  if (!l) { l = new THREE.MeshLambertMaterial({ map: m.map, side: m.side, fog: m.fog, flatShading: m.flatShading, vertexColors: m.vertexColors, emissiveMap: m.emissiveMap, aoMap: m.aoMap, lightMap: m.lightMap }); l.userData.src49 = m; if (m.userData.vce) { l.onBeforeCompile = mb49EmisVC; l.customProgramCacheKey = () => 'mb49vce'; } MB49.lambs.set(m, l); }
+  return l;
+}
+function mb49LambSync() {   // follow the original material (pulses, sabotage tints) every frame: a few dozen colour copies
+  for (const [m, l] of MB49.lambs) {
+    // diffuse of a 0.55-rough dielectric-ish standard material is darkened by metalness; specular adds back a little
+    const k = (1 - (m.metalness || 0)) + 0.04 + (m.metalness || 0) * 0.35;
+    l.color.copy(m.color).multiplyScalar(k); l.emissive.copy(m.emissive); l.emissiveIntensity = m.emissiveIntensity; l.visible = m.visible;
+    if (l.map !== m.map) { l.map = m.map; l.needsUpdate = true; }
+  }
+}
+function mb49LambApply(b) { if (!b.mesh) return; const want = mb49LambOn() ? mb49Lamb(b.mat) || b.mat : b.mat; if (b.mesh.material !== want) b.mesh.material = want; }
+function mb49LambAll() { for (const b of MB49.batches.values()) mb49LambApply(b); }
+
+/* ---- LP49: every point light of the map feeds a small fixed pool of real lights (the most relevant ones near you) ---- */
+const LP49 = { srcs: [], slots: [], amb: null, scanAt: 0, focus: new THREE.Vector3(), pos: new THREE.Vector3(), ambCol: new THREE.Color(0, 0, 0), sc: [] };
+const lp49Want = () => game.settings.quality === 'low' ? 3 : 5;
+function lp49Ensure() {
+  const want = lp49Want();
+  while (LP49.slots.length < want) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.userData.lp49 = 1; l.matrixAutoUpdate = true; _o3add.call(scene, l); LP49.slots.push({ l, src: null, w: 0 }); }
+  while (LP49.slots.length > want) { const s = LP49.slots.pop(); scene.remove(s.l); }
+  if (!LP49.amb) { LP49.amb = new THREE.AmbientLight(0xffffff, 0); LP49.amb.userData.lp49 = 1; _o3add.call(scene, LP49.amb); }
+  for (const s of LP49.slots) if (s.l.parent !== scene) _o3add.call(scene, s.l);
+  if (LP49.amb.parent !== scene) _o3add.call(scene, LP49.amb);
+}
+function lp49Scan() {
+  scene.traverse(o => { if (o.isPointLight && !o.userData.lp49 && !o.userData.lp49s && !o.castShadow) { o.userData.lp49s = { mask: o.layers.mask }; o.layers.mask = HIDE49; LP49.srcs.push(o); } });
+}
+function lp49Release() { for (const o of LP49.srcs) { if (o.layers.mask === HIDE49) o.layers.mask = o.userData.lp49s.mask; delete o.userData.lp49s; } LP49.srcs.length = 0; for (const s of LP49.slots) { s.src = null; s.w = 0; s.l.intensity = 0; } if (LP49.amb) LP49.amb.intensity = 0; }
+function lp49Fall(l, d) {   // three.js r160 punctual light attenuation
+  const f = 1 / Math.max(Math.pow(Math.max(d, 0.01), l.decay), 0.01);
+  if (l.distance > 0) { const x = d / l.distance, q = Math.max(0, Math.min(1, 1 - x * x * x * x)); return f * q * q; }
+  return f;
+}
+const lp49Cmp = (a, b) => b.userData.lp49v - a.userData.lp49v;
+function lp49Frame(dt) {
+  lp49Ensure();
+  const F = LP49.focus; if (game.player && game.player.mesh) F.set(camTarget.x, 1, camTarget.z); else F.copy(camera.position);
+  const sc = LP49.sc; sc.length = 0;
+  for (let i = LP49.srcs.length - 1; i >= 0; i--) {
+    const o = LP49.srcs[i], v = visIn49(o, scene);
+    if (v < 0 || o.castShadow) { if (o.layers.mask === HIDE49) o.layers.mask = o.userData.lp49s.mask; delete o.userData.lp49s; LP49.srcs.splice(i, 1); continue; }
+    if (o.layers.mask !== HIDE49) { o.userData.lp49s.mask = o.layers.mask; o.layers.mask = HIDE49; }
+    o.userData.lp49v = 0;
+    if (!v || o.intensity <= 0) continue;
+    o.getWorldPosition(LP49.pos); const d = LP49.pos.distanceTo(F);
+    o.userData.lp49d = d; o.userData.lp49v = o.intensity * lp49Fall(o, Math.max(1.5, d - 10));   // best case anywhere in the ~10 m you can see
+    if (o.userData.lp49v > 1e-4) sc.push(o);
+  }
+  sc.sort(lp49Cmp);
+  const S = LP49.slots, nWant = Math.min(sc.length, S.length - 1), rate = Math.min(1, dt * 5);
+  for (let j = 0; j < S.length; j++) S[j].keep = false;
+  for (let i = 0; i < nWant; i++) for (let j = 0; j < S.length; j++) if (S[j].src === sc[i]) { S[j].keep = true; break; }
+  for (let i = 0; i < nWant; i++) {
+    const o = sc[i]; let has = false; for (let j = 0; j < S.length; j++) if (S[j].src === o) { has = true; break; } if (has) continue;
+    let f = null; for (let j = 0; j < S.length; j++) if (!S[j].src) { f = S[j]; break; }
+    if (!f) for (let j = 0; j < S.length; j++) if (!S[j].keep && (!f || S[j].w < f.w)) f = S[j];
+    if (f) { f.src = o; f.w = 0; f.keep = true; }
+  }
+  LP49.ambCol.setRGB(0, 0, 0);
+  for (const s of S) {
+    if (s.src && !s.keep) { s.w -= rate; if (s.w <= 0 || !s.src.userData.lp49s) { s.src = null; s.w = 0; } }
+    else if (s.src) s.w = Math.min(1, s.w + rate);
+    const l = s.l;
+    if (!s.src) { l.intensity = 0; continue; }
+    const o = s.src; o.getWorldPosition(l.position); l.color.copy(o.color); l.distance = o.distance; l.decay = o.decay; l.intensity = o.intensity * s.w;
+  }
+  // what the pool leaves out is far away: add it back as a soft even fill (half, as if lit from the side)
+  for (const o of sc) {
+    let w = 0; for (const s of S) if (s.src === o) { w = s.w; break; }
+    if (w >= 1) continue; const c = o.intensity * lp49Fall(o, Math.max(1.5, o.userData.lp49d)) * (1 - w) * 0.5;
+    LP49.ambCol.r += o.color.r * c; LP49.ambCol.g += o.color.g * c; LP49.ambCol.b += o.color.b * c;
+  }
+  const a = LP49.amb, m = Math.max(LP49.ambCol.r, LP49.ambCol.g, LP49.ambCol.b);
+  if (m > 0) { a.color.setRGB(LP49.ambCol.r / m, LP49.ambCol.g / m, LP49.ambCol.b / m); a.intensity = m; } else a.intensity = 0;
+}
+
+/* ---- SH49: the sun's shadow map is drawn only when something changed (HIGH); players keep their soft blob shadow ---- */
+const SH49 = { t: 0, dirty: true, tx: 1e9, tz: 1e9, n: 0 };
+const sh49On = () => P49.sh && sun.castShadow;
+function sh49Dirty() { SH49.dirty = true; }
+function sh49Snap(v) { return sh49On() ? Math.round(v / 12) * 12 : Math.round(v / 0.5) * 0.5; }
+function sh49Frame(dt) {
+  if (!sh49On()) { if (!renderer.shadowMap.autoUpdate && !SH49.ext) renderer.shadowMap.autoUpdate = true; return; }
+  renderer.shadowMap.autoUpdate = false; SH49.t += dt;
+  if (sun.target.position.x !== SH49.tx || sun.target.position.z !== SH49.tz) { SH49.tx = sun.target.position.x; SH49.tz = sun.target.position.z; SH49.dirty = true; }
+  if (SH49.t >= 0.34) SH49.dirty = true;   // doors and moving props: refresh ~3x a second
+  if (SH49.dirty) {
+    for (const p of game.players || []) if (p.mesh && !p.mesh.userData.sh49) { p.mesh.userData.sh49 = 1; p.mesh.traverse(o => { if (o.isMesh && o.castShadow) { o.castShadow = false; o.userData.cs49 = 1; } }); }
+    renderer.shadowMap.needsUpdate = true; SH49.dirty = false; SH49.t = 0; SH49.n++;
+  }
+}
+
+/* ---- PR49: adaptive pixel ratio (2 -> 1.5 -> 1 -> 0.75 under ~45 FPS, back up when there is room) ---- */
+const PR49 = { steps: [2, 1.5, 1, 0.75], s: 2, cur: 0, fr: 0, t0: 0, good: 0, last: 0, log: [], on: true, fps: 0 };
+function pr49Cap() { const d = devicePixelRatio || 1; return gfxLevel() === 'high' ? Math.min(d, TOUCH || innerWidth < 760 ? 1.5 : 2) : Math.min(d, 1); }
+function pr49Eff() { const cap = pr49Cap(); return P49.pr && PR49.on ? Math.min(cap, PR49.s) : cap; }
+function pr49Apply(force) { const pr = pr49Eff(); if (force || pr !== PR49.cur) { PR49.cur = pr; renderer.setPixelRatio(pr); composer.setPixelRatio(pr); onResize(); } }
+function pr49Frame() {
+  const now = performance.now();
+  if (!PR49.t0 || document.hidden) { PR49.t0 = now; PR49.fr = 0; return; }
+  PR49.fr++; const el = now - PR49.t0; if (el < 2000) return;
+  const fps = PR49.fr * 1000 / el; PR49.fps = fps; PR49.t0 = now; PR49.fr = 0;
+  if (!P49.pr || !PR49.on) return;
+  const eff = pr49Eff(), cap = pr49Cap();
+  if (fps < 45) { PR49.good = 0; const nx = PR49.steps.find(x => x < eff - 1e-3); if (nx) { PR49.s = nx; PR49.last = now; PR49.log.push([Math.round(fps), nx]); pr49Apply(); } }
+  else if (fps >= 57) { PR49.good++; if (PR49.good >= 3 && now - PR49.last > 15000) { const up = PR49.steps.slice().reverse().find(x => x > eff + 1e-3 && x <= cap + 1e-3); if (up) { PR49.s = up; PR49.last = now; PR49.good = 0; PR49.log.push([Math.round(fps), up]); pr49Apply(); } } }
+  else PR49.good = 0;
+}
+
+/* ---- per frame: called from renderStep (game scene) ---- */
+let mb49ScanT = 0, lp49ScanT = 0;
+function perf49Frame(dt) {
+  P49F++; pr49Frame();
+  if (game.state === 'menu' || game.state === 'lobby' || !game.player) return;
+  const now = performance.now();
+  if (P49.lp && now - lp49ScanT > 1000) { lp49ScanT = now; lp49Scan(); }
+  if (P49.mb && now - mb49ScanT > 1500) { mb49ScanT = now; mb49Scan(now); }
+  if (P49.lp) lp49Frame(dt);
+  if (MB49.lambs.size) mb49LambSync();
+  sh49Frame(dt);
+}
+let P49F = 0, mb49F = -1;
+scene.onBeforeRender = function () { if (mb49F === P49F) return; mb49F = P49F; if (MB49.batches.size) mb49Check(); };   // once per frame (security cams / PiP render the scene again)
+function perf49Quality() { PR49.cur = 0; pr49Apply(true); if (LP49.slots.length) lp49Ensure(); mb49LambAll(); sh49Dirty(); if (!sun.castShadow) for (const p of game.players || []) if (p.mesh && p.mesh.userData.sh49) { delete p.mesh.userData.sh49; p.mesh.traverse(o => { if (o.userData.cs49) { o.castShadow = true; delete o.userData.cs49; } }); } }
+Object.assign(game.helpers, { perf49: {
+  info: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, programs: renderer.info.programs ? renderer.info.programs.length : 0, geometries: renderer.info.memory.geometries,
+    batches: MB49.batches.size, mergedNow: [...MB49.batches.values()].reduce((a, b) => a + b.srcs.length, 0), merged: MB49.merged, unmerged: MB49.unmerged, rebuilds: MB49.rebuilds, lambert: [...MB49.batches.values()].filter(b => b.mesh && b.mesh.material.isMeshLambertMaterial).length,
+    pooled: LP49.srcs.length, slots: LP49.slots.length, slotsLit: LP49.slots.filter(s => s.src).length, amb: LP49.amb ? +LP49.amb.intensity.toFixed(3) : 0,
+    pr: PR49.cur, prCap: pr49Cap(), prLog: PR49.log.slice(-8), fps: Math.round(PR49.fps), shadowAuto: renderer.shadowMap.autoUpdate, shadowUpdates: SH49.n, flags: Object.assign({}, P49), tk: TK49L ? TK49L.length : 0 }),
+  set: (k, v) => { if (k in P49) { P49[k] = !!v; if (k === 'mb' && !v) mb49Clear(); if (k === 'lp' && !v) lp49Release(); if (k === 'lamb') mb49LambAll(); if (k === 'pr') pr49Apply(true); if (k === 'sh') sh49Dirty(); } return Object.assign({}, P49); },
+  adaptive: on => { PR49.on = !!on; if (!on) PR49.s = 2; pr49Apply(true); return PR49.cur; },
+  setPR: s => { PR49.s = s; pr49Apply(true); return PR49.cur; },
+  fakeFps: fps => { const eff = pr49Eff(); if (fps < 45) { const nx = PR49.steps.find(x => x < eff - 1e-3); if (nx) { PR49.s = nx; pr49Apply(); } } return PR49.cur; },
+  rescan: () => { mb49ScanT = 0; lp49ScanT = 0; },
+  dbg: () => { const ks = new Map(); let moving = 0, stable = 0; const ex = [];
+    for (const [o, pd] of MB49.pend) { if (!mb49Same(pd)) { moving++; continue; } stable++; const k = mb49Key(o); ks.set(k, (ks.get(k) || 0) + 1); }
+    const single = [...ks.entries()].filter(e => e[1] === 1).length; const sample = [...ks.keys()].slice(0, 40).map(k => k.replace(/:def.*?\|/, '|').replace(/(:[0-9.]+){4,}/g, ':~').slice(0, 140));
+    return { moving, stable, keys: ks.size, single, sample }; },
+  why: () => { const ex = mb49Excl(), r = {}; const inc = k => r[k] = (r[k] || 0) + 1;
+    scene.traverse(o => { if (!o.isMesh) return; if (o.userData.mb49) return inc('batchMesh'); if (MB49.owner.has(o)) return inc('merged'); if (MB49.black.has(o)) return inc('black'); if (visIn49(o, scene) !== 1) return inc('hidden');
+      const m = o.material; if (Array.isArray(m)) return inc('multiMat'); if (m.transparent || m.opacity < 1) return inc('transparent'); if (o.renderOrder) return inc('renderOrder'); if (o.onBeforeRender !== _o3BR) return inc('obr'); if (o.isInstancedMesh || o.isSkinnedMesh) return inc('inst');
+      if (!mb49Ok(o, ex)) return inc('excluded'); if (MB49.pend.has(o)) return inc('pending/singleton'); inc('other'); }); return r; },
+} });
+
+const CD49 = ['kill', 'sabotage', 'emergency', 'ping', 'engVent', 'vitals'];
 /* ============ Main loop ============ */
 const clock = new THREE.Clock();
 let hudAcc = 0, markerT = 0, fpsAcc = 0, fpsFrames = 0, lowFpsStreak = 0, reactorBeep = 0;
@@ -15950,7 +16265,7 @@ function loop() {
 function simStep(dt) {
   game.time += dt; markerT += dt;
   if (game.state === 'playing') {
-    for (const k of ['kill', 'sabotage', 'emergency', 'ping', 'engVent', 'vitals']) game.cooldowns[k] = Math.max(0, (game.cooldowns[k] || 0) - dt);
+    for (const k of CD49) game.cooldowns[k] = Math.max(0, (game.cooldowns[k] || 0) - dt);
     if (game.hns) { hnsTick(dt); if (game.state !== 'playing') return; }
     updatePlayer(dt);
     if (!NET.client) for (const p of game.players) if (p.isBot) { if (ADM.freeze || game.freeplay) { animate(p, false, dt); continue; } updateBot(p, dt); if (game.state !== 'playing') break; }
@@ -15975,11 +16290,12 @@ function renderStep(dt) {
   rolesV15Frame(dt);
   rpFrame();
   phoFrame();
-  hudAcc += dt; if (hudAcc > 0.1 && game.player && !['menu'].includes(game.state)) { hudAcc = 0; updateHUD(); }
+  hudAcc += dt; if (hudAcc > 0.1 && game.player && game.state !== 'menu') { hudAcc = 0; updateHUD(); }
   updateLighting(dt);
   // adaptive quality
   fpsAcc += clock.elapsedTime ? dt : 0; fpsFrames++;
   if (fpsAcc >= 3) { const fps = fpsFrames / fpsAcc; fpsAcc = 0; fpsFrames = 0; if (game.settings.autoQuality && game.settings.quality === 'high' && game.state === 'playing') { lowFpsStreak = fps < 28 ? lowFpsStreak + 1 : 0; if (lowFpsStreak >= 2) { game.settings.quality = 'low'; applyQuality(); toast('Graphics set to LOW for smoother play (change in Pause menu)'); } } }
+  perf49Frame(dt);
   const hi = game.settings.quality === 'high';
   if (game.state === 'lobby') {
     updateLobby(dt);
@@ -16635,7 +16951,7 @@ function svFrame(dt) {
 }
 function svEnsureHud() { try { svFrame(0); } catch (e) { if (!svFrame.w) { svFrame.w = 1; console.warn('sv frame', e); } } }
 V17F.push(dt => svEnsureHud());
-if (!svEnsureHud._i) svEnsureHud._i = setInterval(svEnsureHud, 250);
+if (!svEnsureHud._i) svEnsureHud._i = tk49(svEnsureHud, 250);
 /* ---- Roulette: spinning wheel ---- */
 let rlTick = [];
 function rlWheel() {
