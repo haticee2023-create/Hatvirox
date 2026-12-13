@@ -4188,7 +4188,7 @@ addEventListener('keydown', e => {
     if (e.code === 'KeyE') doUse();
     else if (e.code === 'KeyF') doReport();
     else if (e.code === 'KeyQ') doKill();
-    else if (e.code === 'KeyV') { if (fpvVentFirst()) doVent(); else fpvToggle(); }
+    else if (e.code === 'KeyV') { if (fpvVentFirst()) doVent(); }
     else if (e.code === 'KeyR') toggleSabMenu();
     else if (e.code === 'KeyG') playerPingPartner();
     else if (e.code === 'KeyC') openVitals();
@@ -4197,10 +4197,11 @@ addEventListener('keydown', e => {
     else if (sabMenuOpen() && /^Digit[1-4]$/.test(e.code)) doSabotage(SAB_TYPES[+e.code.slice(5) - 1]);
   }
 });
+addEventListener('mousemove', e => { if (document.pointerLockElement !== canvas || game.state !== 'playing') return; cam.yaw -= e.movementX * 0.004; FPV.pitch = Math.min(0.75, Math.max(-0.9, FPV.pitch - e.movementY * 0.003)); });
 addEventListener('keyup', e => { const nk = normKey(e); keys.delete(e.code); keys.delete(nk.main); if (nk.alt) keys.delete(nk.alt); });
 addEventListener('visibilitychange', () => keys.clear());
 addEventListener('blur', () => keys.clear());
-canvas.addEventListener('pointerdown', e => { canvas.focus({ preventScroll: true }); cam.downX = e.clientX; cam.downY = e.clientY; if (cam.drag === null) { cam.drag = e.pointerId; cam.lx = e.clientX; cam.ly = e.clientY; canvas.setPointerCapture(e.pointerId); } });
+canvas.addEventListener('pointerdown', e => { canvas.focus({ preventScroll: true }); cam.downX = e.clientX; cam.downY = e.clientY; if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.5 && game.state !== 'lobby') return; if (e.pointerType === 'mouse' && game.state === 'playing' && !document.pointerLockElement && canvas.requestPointerLock) { try { const q = canvas.requestPointerLock(); if (q && q.catch) q.catch(() => {}); } catch (er) {} } if (cam.drag === null) { cam.drag = e.pointerId; cam.lx = e.clientX; cam.ly = e.clientY; canvas.setPointerCapture(e.pointerId); } });
 canvas.addEventListener('pointermove', e => {
   if (e.pointerId !== cam.drag) return;
   if (fpvOn()) { cam.yaw -= (e.clientX - cam.lx) * 0.006; FPV.pitch = Math.min(0.75, Math.max(-0.9, FPV.pitch - (e.clientY - cam.ly) * 0.004)); }
@@ -4659,7 +4660,7 @@ function showReveal() {
   $('reveal').classList.remove('fburst'); if (hasFounderSet(me)) { void $('reveal').offsetWidth; $('reveal').classList.add('fburst'); }
   for (const p of game.players) if (hasFounderSet(p)) founderBurst(p);
   try { ldbMatchReset(); } catch (e) {} try { s27Reset(); } catch (e) {} try { s28Reveal(me); } catch (e) { imp ? SFX.lose() : SFX.win(); }
-  revealTimer = setTimeout(() => { if (game.state === 'reveal') { show('reveal', false); game.state = 'playing'; try { svEnsureHud(); } catch (e) {} toast(game.rlc ? (imp ? "Don't kill the Noisemaker! Get the crew to vote it out." : me.sub === 'noisemaker' ? "You are the Noisemaker: if the impostor kills you, the impostor loses, but if you're voted out, the crew loses!" : 'Protect the Noisemaker!') : game.sv ? (imp ? (game.sv === 'sns' ? 'Shift into your victim, then kill them!' : 'Every kill freezes you until the body dissolves!') : 'Finish your tasks. No meetings in this mode!') : me.sub === 'engineer' ? (TOUCH ? 'Engineer: tap VENT near a vent to use it!' : 'Engineer: press V near a vent to use it!') : me.sub === 'scientist' ? (TOUCH ? 'Scientist: tap VITALS to check who is alive!' : 'Scientist: press C to check the vitals!') : me.sub === 'viper' ? (TOUCH ? 'Viper: your victims dissolve! Use KILL, VENT, SABOTAGE' : 'Viper: your victims dissolve! Q kill, V vent, R sabotage') : imp ? (TOUCH ? 'Use KILL, VENT and SABOTAGE buttons!' : 'Q to kill, V to vent, R to sabotage!') : (TOUCH ? 'Go to the yellow markers and tap USE!' : 'Go to the yellow markers and press E!'), 3500); } }, 3000);
+  revealTimer = setTimeout(() => { if (game.state === 'reveal') { show('reveal', false); game.state = 'playing'; try { svEnsureHud(); } catch (e) {} void 0; } }, 3000);
 }
 
 /* ============ HUD, minimap & full map ============ */
@@ -4680,6 +4681,7 @@ function buildTaskList() {
   show('aReport', !game.hns && !game.sv);
   if (game.hns) hnsTaskList(me);
   if (game.rlc) rlcTaskList(me);
+  if (game.rlc || game.hns) { const tl = $('taskList'); [...tl.children].forEach(d => { if (!d.textContent.includes(':') || /−|Final hide|Ghost tasks|hider/i.test(d.textContent) && !d.classList.contains('done') && /−|Final hide|Ghost tasks are off|Find and catch/.test(d.textContent)) d.remove(); }); }   // v53: no mode hint lines
   try { tp48Apply(); tp48Last = ''; tp48Upd(); } catch (e) {}
 }
 function drawMap(ctx, W, H, big) {
@@ -4780,13 +4782,19 @@ function findUsable() {
 function findBody() {
   const me = game.player; if (!me.alive) return null;
   let best = null, bd = game.settings.reportRange;
-  for (const b of game.bodies) { const d = pdist(pos(me), b.pos); if (d < bd) { bd = d; best = b; } }
+  for (const b of game.bodies) { const d = pdist(pos(me), b.pos) + fpvFront(b.pos.x, b.pos.z, 100); if (d < bd) { bd = d; best = b; } }
   return best;
+}
+function fpvFront(x, z, slack) {   // v53: in first person, targets in front of the view come first
+  const P = pos(game.player), dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz);
+  if (d < 0.9) return 0;
+  const dot = (dx * -Math.sin(cam.yaw) + dz * -Math.cos(cam.yaw)) / d;
+  return dot > -0.25 ? 0 : (slack || 0);
 }
 function findVictim() {
   const me = game.player; let best = null, bd = game.settings.killRange;
   if (game.sv === 'sns' && me.disg != null) { const t = byId(me.disg); if (t && t.alive && t.role === 'crew' && pdist(pos(me), pos(t)) < bd) return t; }
-  for (const p of aliveCrew()) { if (game.hns && hnsHidden(p)) continue; const d = pdist(pos(me), pos(p)); if (d < bd) { bd = d; best = p; } }
+  for (const p of aliveCrew()) { if (game.hns && hnsHidden(p)) continue; const d = pdist(pos(me), pos(p)) + fpvFront(pos(p).x, pos(p).z, 100); if (d < bd) { bd = d; best = p; } }
   return best;
 }
 function nearVent() { const me = game.player; return VENTS.find(v => pdist(pos(me), v) < game.settings.ventRange); }
@@ -11158,7 +11166,7 @@ function hnsReveal() {
   show('reveal', false); show('hnsRole'); show('hud');
   try { uibKillFor(); } catch (e) {}
   try { ldbMatchReset(); } catch (e) {} try { s27Reset(); } catch (e) {} try { s28Reveal(me); } catch (e) { seek ? SFX.lose() : SFX.win(); }
-  revealTimer = setTimeout(() => { if (game.state === 'reveal') { show('hnsRole', false); show('reveal', false); game.state = 'playing'; toast(seek ? (TOUCH ? 'You are frozen… then tap KILL to catch hiders!' : 'You are frozen… then press Q to catch hiders!') : (TOUCH ? 'Run and hide! Tap USE for tasks, VENT to hide' : 'Run and hide! E for tasks, V to hide in a vent'), 3500); } }, 3500);
+  revealTimer = setTimeout(() => { if (game.state === 'reveal') { show('hnsRole', false); show('reveal', false); game.state = 'playing'; void 0; } }, 3500);
 }
 function hnsTaskList(me) {
   const L = hnsL(), H = game.hns, seek = me.role === 'impostor';
@@ -12317,15 +12325,15 @@ Object.assign(game.helpers, {
 const FPV_KEY = 'au3d_fpv';
 const FPV = { pref: (() => { try { return STORE.getItem(FPV_KEY) === '1'; } catch (e) { return false; } })(), hold: 0, pitch: -0.08, was: false, fovN: 55 };
 const fpMode = () => (['free', 'off', 'forced'].includes(game.lobbySettings.fpMode) ? game.lobbySettings.fpMode : 'free');
-const fpWanted = () => { const m = fpMode(); return m === 'forced' ? true : m === 'off' ? false : FPV.pref; };
+const fpWanted = () => true;   // v53: first person only
 function fpvOn() {
   const me = game.player;
-  return !!me && game.state === 'playing' && fpWanted() && !game.vent && !game.inVent && !me.ventAnim && !ADM.freeCam && !SPEC.on && !CAMV.open
-    && !isShown('killed') && game.time >= FPV.hold && !me.emo && !me.ejected;
+  return !!me && game.state === 'playing' && !ADM.freeCam && !CAMV.open;   // v53: first person only (vents, ghosts, spectator too)
 }
 const camD = () => (fpvOn() ? 2 : cam.dist);
 function fpvHold(s) { FPV.hold = Math.max(FPV.hold, game.time + s); }
 function fpvToggle() {
+  return;   // v53: no camera switch
   const m = fpMode();
   if (m === 'off') { toast('👁 First person is turned off for this game'); return; }
   if (m === 'forced') { toast('👁 First person is forced for this game'); return; }
@@ -12335,7 +12343,7 @@ function fpvToggle() {
 }
 function fpvSyncBtn() {
   const b = $('fpvBtn'); if (!b) return; const m = fpMode();
-  show('fpvBtn', !!game.player && ['playing', 'reveal'].includes(game.state) && m !== 'off');
+  show('fpvBtn', false);   // v53
   b.classList.toggle('on', fpWanted()); b.classList.toggle('lock', m === 'forced');
   b.title = m === 'forced' ? 'First person (forced by the host)' : 'First person (V)';
 }
@@ -12343,12 +12351,14 @@ function fpvSyncBtn() {
 function fpvVentFirst() { const me = game.player; if (!me || !me.alive) return !!game.vent; return !!game.vent || (!!nearVent() && (me.role === 'impostor' || me.sub === 'engineer' || !!game.hns)); }
 const FPV_EYE = new THREE.Vector3(), FPV_LOOK = new THREE.Vector3();
 function fpvCamera(dt) {
-  const me = game.player, P = pos(me), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), cp = Math.cos(FPV.pitch);
-  FPV_EYE.set(P.x - sy * 0.28, 1.5, P.z - cy * 0.28);
+  const me = specTarget() || game.player, P = pos(me), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), cp = Math.cos(FPV.pitch);
+  const inV = me === game.player && (game.vent || game.inVent);
+  const py = inV ? 0 : (P.y || 0);
+  FPV_EYE.set(P.x - sy * 0.28, py + (inV ? 0.55 : 1.5), P.z - cy * 0.28);
   FPV_LOOK.set(FPV_EYE.x - sy * cp * 10, FPV_EYE.y + Math.sin(FPV.pitch) * 10, FPV_EYE.z - cy * cp * 10);
   camera.position.copy(FPV_EYE); camera.lookAt(FPV_LOOK);
   camTarget.set(P.x, 1, P.z);
-  if (me.alive && !keysMoving()) faceTo(me, -sy, -cy, dt);
+  if (me === game.player && me.alive && !inV && !keysMoving()) faceTo(me, -sy, -cy, dt);
 }
 const keysMoving = () => Math.hypot(joy.x, joy.y) > 0.05 || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].some(k => keys.has(k));
 function fpvFrame() {
@@ -14109,7 +14119,7 @@ function tutAuto() {   // first launch only (not in automated test browsers)
   let seen = null; try { seen = STORE.getItem(TUT_KEY); } catch (e) {} if (seen) return false;
   const old = AU17_OLD;   // read at startup, before the default save is written
   if (old) { try { STORE.setItem(TUT_KEY, '1'); } catch (e) {} return false; }   // existing players get What's New instead
-  const t = setInterval(() => { if (game.state === 'menu' && isShown('mMain') && !isShown('tut17')) { clearInterval(t); openTutorial(); } }, 800);
+  return false;   // v53: no auto tutorial
   return true;
 }
 function initFreeplay17() {
@@ -14390,7 +14400,7 @@ for (const L of Object.keys(WN_L)) if (WN47[L]) WN_L[L].unshift(WN47[L]);
 // ---- 1. task panel: header (role + progress) stays, the rest folds on tap; remembered per orientation ----
 const tp48Short = () => innerWidth > innerHeight && innerHeight <= 520;
 const tp48Key = () => 'au3d_tp48_' + (tp48Short() ? 'l' : 'p');
-function tp48Collapsed() { let v = null; try { v = localStorage.getItem(tp48Key()); } catch (e) {} return v === '1'; }   // open by default (text visible); a tap folds it and the choice is remembered
+function tp48Collapsed() { let v = null; try { v = localStorage.getItem(tp48Key()); } catch (e) {} if (v === null) return TOUCH || tp48Short(); return v === '1'; }   // v53: collapsed by default on touch / short landscape
 function tp48Apply() {
   const p = $('taskPanel'), h = $('tpHead'); if (!p || !h) return;
   const c = tp48Collapsed(); p.classList.toggle('col48', c); h.setAttribute('aria-expanded', c ? 'false' : 'true'); $('tpChev').textContent = c ? '▸' : '▾';
@@ -14530,6 +14540,7 @@ function wnRender() {
 }
 function openWhatsNew(on = true) { if (on) wnRender(); show('wn17', on); if (on) $('wn17Body').scrollTop = 0; if (!on) try { STORE.setItem(WN_KEY, '1'); } catch (e) {} }
 function wnAuto() {   // existing players, first launch after the update (not in automated test browsers)
+  return false;   // v53: no auto What's New
   if (navigator.webdriver) return false;
   let seen = null; try { seen = STORE.getItem(WN_KEY); } catch (e) {} if (seen) return false;
   const old = AU17_OLD;   // read at startup, before the default save is written
@@ -16375,7 +16386,7 @@ function renderStep(dt) {
     phHide(true); camsRender(dt); phHide(false);
   } else {
     updateCamera(dt);
-    const me = game.player, hideMe = fpvOn() || (HNSI.on && HNSI.view === 'seeker'), mv = me.mesh.visible; if (hideMe) me.mesh.visible = false;
+    const me = game.player, hideMe = (fpvOn() && !SPEC.on) || (HNSI.on && HNSI.view === 'seeker'), mv = me.mesh.visible; if (hideMe) me.mesh.visible = false;
     phHide(true); if (hi) { renderPass.scene = scene; renderPass.camera = camera; composer.render(); } else renderer.render(scene, camera); phHide(false); phoAfterRender(); hnsPipRender();
     if (hideMe) me.mesh.visible = mv;
   }
@@ -17009,7 +17020,7 @@ function svFrame(dt) {
     let c = '';
     if (game.sv && me.alive && svFrozen(me)) { const s = Math.ceil(me.frzUntil - game.time); c = game.sv === 'vns' ? `🧊 FROZEN<br><small>until the body dissolves · ${s}s</small>` : `🧊 FROZEN ${s}s<br><small>${me.frzWhy === 'wrong' ? 'Wrong target!' : 'Look like your victim first'}</small>`; }
     if (chip.innerHTML !== c) chip.innerHTML = c; chip.classList.toggle('hidden', !c);
-    if (game.sv && game.svx && !game.svx.shown && game.state === 'playing') svShowRules();
+    if (game.sv && game.svx) game.svx.shown = true;   // v53: no auto rules popup
   }
   if (isShown('rlWheel') && (!game.rl || game.rl.done || game.state === 'menu' || game.state === 'lobby')) show('rlWheel', false);
 }
@@ -17090,6 +17101,37 @@ html.pb52on #pb52{display:flex}
 #pb52 .tx{font-size:clamp(26px,8vw,44px);font-weight:900;letter-spacing:1px;padding:0 18px;text-shadow:0 3px 0 #000}
 @keyframes pb52rot{0%,25%{transform:rotate(0deg)}60%,100%{transform:rotate(-90deg)}}
 </style>
+
+<style id="v53css">
+/* v53: fewer texts, smaller touch controls, first person only */
+#lbHint,#lbMoveHint,#roleTag{display:none!important}
+.vhint{display:none!important}
+#fpvBtn{display:none!important}
+.act{opacity:.78}
+#joy{opacity:.7}
+@media (orientation:landscape) and (max-height:520px){
+:root{--uib-size:44px;--uib-r:12px}
+#actions{right:max(4px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));gap:6px}
+.act{font-size:0!important;border-width:2px!important}
+.act .ic{font-size:20px!important;width:24px!important;height:24px!important;margin:0!important}
+.act .ic svg,.act .ic img{width:24px!important;height:24px!important}
+.act .k{display:none!important}
+.act .cd,.act.uib-cd::after{font-size:18px!important}
+#topRight{right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top))}
+#topRight .sqbtn,#topRight .uib-sq{width:34px!important;height:34px!important;min-width:44px;min-height:44px;box-sizing:border-box;opacity:.75;font-size:14px!important;padding:4px!important}
+#minimap{width:104px;height:62px;opacity:.85}
+body:not(.joy17) #joy{width:64px;height:64px;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}
+body:not(.joy17) #joyK{left:18px;top:18px;width:28px;height:28px}
+body.joy17 #hud #joy{width:calc(var(--joyS) * .6)!important;height:calc(var(--joyS) * .6)!important}
+#taskPanel{left:max(4px,env(safe-area-inset-left));top:max(4px,env(safe-area-inset-top));font-size:10.5px;padding:2px 5px}
+#taskPanel.col48{max-width:min(170px,28vw)}
+#tpHead{min-height:26px;font-size:10.5px}
+#lbBtns{right:max(6px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));gap:5px}
+#lbBtns .btn{font-size:11px;padding:6px 8px;min-height:36px;opacity:.85}
+#lbJoyWrap #joy{width:64px!important;height:64px!important}
+}
+</style>
+
 <div id="pb52" aria-live="polite"><div class="ic">📱</div><div class="tx">Rotate your phone</div></div>
 <script id="pb52js">
 /* v52: landscape only. Portrait (height > width) -> blocking overlay; offline single-player is paused, online keeps running. */
@@ -17129,6 +17171,28 @@ html.pb52on #pb52{display:flex}
   setInterval(apply, 250);
   apply();
   window.__pb52 = PB;
+})();
+</script>
+
+<script id="v53js">
+/* v53: player names only when close (about 4 m), fade in/out */
+(function () {
+  const NEAR = 4.0, FADE = 1.0;
+  function tick() {
+    try {
+      const g = window.game; if (!g || !g.players || !g.player) return;
+      const me = g.player, P = me.mesh.position, live = g.state === 'playing' || g.state === 'paused' || g.state === 'reveal';
+      for (const p of g.players) {
+        if (p === me || !p.tag) continue;
+        let a = 1;
+        if (live) { const q = p.mesh.position; const d = Math.hypot(q.x - P.x, q.z - P.z); a = Math.max(0, Math.min(1, (NEAR + FADE - d) / FADE)); }
+        if (p.tag.material) { p.tag.material.transparent = true; if (p.tag.material.opacity !== a) p.tag.material.opacity = a; }
+        if (p.rankSpr && p.rankSpr.material) { p.rankSpr.material.transparent = true; p.rankSpr.material.opacity = a; }
+      }
+    } catch (e) {}
+  }
+  setInterval(tick, 90);
+  window.__nt53 = () => (window.game && window.game.players || []).map(p => ({ n: p.name, o: p.tag && p.tag.material ? +p.tag.material.opacity.toFixed(2) : null, me: p === window.game.player }));
 })();
 </script>
 </body>
